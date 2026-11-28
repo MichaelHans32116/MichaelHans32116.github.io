@@ -1,0 +1,24 @@
+.mobile-bottom-nav {
+  padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+}
+
+@keyframes mobilePipIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+.mobile-tab-indicator {
+  animation: mobilePipIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-tab-indicator {
+    animation: none !important;
+  }
+}

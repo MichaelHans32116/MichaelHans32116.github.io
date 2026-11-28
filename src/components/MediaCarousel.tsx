@@ -69,6 +69,7 @@ export const MediaCarousel: React.FC<MediaCarouselProps> = ({
 
   return (
     <div
+      data-no-phase-swipe="true"
       className={`group/carousel relative flex items-center justify-center overflow-hidden ${stageClassName}`}
       onTouchStart={(e) => {
         if (!hasMultiple || e.touches.length !== 1) return

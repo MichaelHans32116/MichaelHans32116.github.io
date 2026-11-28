@@ -24,7 +24,7 @@ export const TOUR_STEPS_BY_PHASE: Record<PortfolioPhase, GuideTourStep[]> = {
       id: 'home-dock',
       targetSelector: '#tour-phase-dock',
       speaker: 'Hans',
-      text: 'Open Choose your tab here (or swipe left and right on mobile) for a 1-click jump to Deck, Experience, About Me, or Contact.',
+      text: 'Use the navigation dock below (or swipe left and right on mobile) to jump straight to Deck, Experience, About Me, or Contact.',
       fallbackSide: 'top',
       scrollTarget: false,
     },

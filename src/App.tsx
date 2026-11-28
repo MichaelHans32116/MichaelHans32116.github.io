@@ -18,11 +18,14 @@ import {
   TOUR_STEPS_BY_PHASE,
 } from './data'
 import { useDuelAudio } from './hooks/useDuelAudio'
+import { useIsMobileViewport } from './hooks/useIsMobileViewport'
 import { usePhaseSwipe } from './hooks/usePhaseSwipe'
 import { useThemeMode } from './hooks/useThemeMode'
 
 const DrawPhase = lazy(() => import('./components/draw/DrawPhase'))
 const PhaseCardTray = lazy(() => import('./components/tray/PhaseCardTray'))
+const MobileBottomNav = lazy(() => import('./components/mobile/MobileBottomNav'))
+const MobileHeaderMenu = lazy(() => import('./components/mobile/MobileHeaderMenu'))
 const DeckCardModal = lazy(() => import('./components/DeckCardModal'))
 const DuelGuideTour = lazy(() => import('./components/walkthrough/DuelGuideTour'))
 const HomeSection = lazy(() => import('./sections/HomeSection'))
@@ -51,6 +54,7 @@ export function App() {
     key: number
   } | null>(null)
 
+  const isMobile = useIsMobileViewport()
   const { theme, themeFlipDir, toggleTheme } = useThemeMode()
   const {
     sfxEnabled,
@@ -83,22 +87,32 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [])
 
-  const switchPhase = useCallback((nextPhase: PortfolioPhase) => {
-    setSelectedCard(null)
-    setPortfolioTourOpen(false)
-    setActivePhase(nextPhase)
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-    const meta = NAV_PHASES.find((p) => p.id === nextPhase)
-    if (meta) {
-      if (bannerTimerRef.current) {
-        window.clearTimeout(bannerTimerRef.current)
-      }
-      setPhaseBanner({ code: meta.code, banner: meta.banner, key: Date.now() })
-      bannerTimerRef.current = window.setTimeout(() => {
+  const switchPhase = useCallback(
+    (nextPhase: PortfolioPhase) => {
+      setSelectedCard(null)
+      setPortfolioTourOpen(false)
+      setActivePhase(nextPhase)
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+      if (isMobile) {
+        if (bannerTimerRef.current) {
+          window.clearTimeout(bannerTimerRef.current)
+        }
         setPhaseBanner(null)
-      }, 780)
-    }
-  }, [])
+        return
+      }
+      const meta = NAV_PHASES.find((p) => p.id === nextPhase)
+      if (meta) {
+        if (bannerTimerRef.current) {
+          window.clearTimeout(bannerTimerRef.current)
+        }
+        setPhaseBanner({ code: meta.code, banner: meta.banner, key: Date.now() })
+        bannerTimerRef.current = window.setTimeout(() => {
+          setPhaseBanner(null)
+        }, 780)
+      }
+    },
+    [isMobile],
+  )
 
   const currentPhaseIdx = NAV_PHASES.findIndex((p) => p.id === activePhase)
 
@@ -168,6 +182,19 @@ export function App() {
     if (stage === 'portfolio' && phaseContainerRef.current) {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       if (prefersReduced) return
+      if (isMobile) {
+        gsap.fromTo(
+          phaseContainerRef.current,
+          { opacity: 0 },
+          {
+            opacity: 1,
+            duration: 0.18,
+            ease: 'power1.out',
+            clearProps: 'opacity',
+          },
+        )
+        return
+      }
       gsap.fromTo(
         phaseContainerRef.current,
         { opacity: 0, y: 18, scale: 0.992 },
@@ -181,7 +208,7 @@ export function App() {
         },
       )
     }
-  }, [activePhase, stage])
+  }, [activePhase, isMobile, stage])
 
   useEffect(() => {
     if (stage !== 'portfolio' || activePhase !== 'main') return
@@ -248,12 +275,20 @@ export function App() {
       <ThemeFlipOverlay direction={themeFlipDir} />
 
       <Suspense fallback={null}>
-        <PhaseCardTray
-          activePhase={activePhase}
-          theme={theme}
-          onSelectPhase={handleSelectPhaseFromTray}
-          onReplayDraw={handleReplayDraw}
-        />
+        {isMobile ? (
+          <MobileBottomNav
+            activePhase={activePhase}
+            theme={theme}
+            onSelectPhase={handleSelectPhaseFromTray}
+          />
+        ) : (
+          <PhaseCardTray
+            activePhase={activePhase}
+            theme={theme}
+            onSelectPhase={handleSelectPhaseFromTray}
+            onReplayDraw={handleReplayDraw}
+          />
+        )}
       </Suspense>
 
       {swipeHint && (
@@ -289,7 +324,11 @@ export function App() {
             type="button"
             onClick={() => {
               duelSfx.playHover()
-              switchPhase('standby')
+              if (activePhase === 'standby') {
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              } else {
+                switchPhase('standby')
+              }
             }}
             aria-label="Michael Hans Home"
             className="flex items-center text-left transition hover:brightness-105 active:scale-[0.98]"
@@ -298,30 +337,34 @@ export function App() {
           </button>
 
           <div id="tour-controls" className="flex items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                duelSfx.playHover()
-                setPortfolioTourOpen(true)
-              }}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)] sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5"
-              title="Guided page tour"
-              aria-label="Start guided page tour"
-            >
-              <Compass className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Tour</span>
-            </button>
+            {!isMobile && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    duelSfx.playHover()
+                    setPortfolioTourOpen(true)
+                  }}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)] sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5"
+                  title="Guided page tour"
+                  aria-label="Start guided page tour"
+                >
+                  <Compass className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Tour</span>
+                </button>
 
-            <button
-              type="button"
-              onClick={handleReplayDraw}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)] sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5"
-              title="Return to Draw Phase (DP)"
-              aria-label="Return to Draw Phase"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Pull Card</span>
-            </button>
+                <button
+                  type="button"
+                  onClick={handleReplayDraw}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)] sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5"
+                  title="Return to Draw Phase (DP)"
+                  aria-label="Return to Draw Phase"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Pull Card</span>
+                </button>
+              </>
+            )}
 
             <ThemeFlipButton compact theme={theme} onToggle={toggleTheme} />
 
@@ -338,6 +381,18 @@ export function App() {
               onSelectTrack={selectBgmTrack}
               onToggleSfx={toggleSfx}
             />
+
+            {isMobile && (
+              <Suspense fallback={null}>
+                <MobileHeaderMenu
+                  onStartTour={() => {
+                    duelSfx.playHover()
+                    setPortfolioTourOpen(true)
+                  }}
+                  onReplayDraw={handleReplayDraw}
+                />
+              </Suspense>
+            )}
           </div>
         </div>
       </header>

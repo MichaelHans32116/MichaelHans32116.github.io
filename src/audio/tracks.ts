@@ -62,4 +62,6 @@ export const SFX_HOVER_SRC = '/sfx/card-hover.dat'
 export const SFX_PULL_SRC = '/sfx/card-pull.dat'
 export const SFX_REVEAL_SRC = '/sfx/card-reveal.dat'
 export const SFX_URLS = [SFX_HOVER_SRC, SFX_PULL_SRC, SFX_REVEAL_SRC] as const
-export const DEFAULT_BGM_VOLUME = 0.25
+export const DEFAULT_BGM_VOLUME = 0.3
+export const BGM_MAX_GAIN = 0.24
+export const SFX_MAX_GAIN = 0.55

@@ -11,6 +11,7 @@ import {
   writeStored,
 } from './storage'
 import {
+  BGM_MAX_GAIN,
   BGM_TRACKS,
   BgmMode,
   BgmTrackId,
@@ -18,6 +19,7 @@ import {
   PHASE_BGM_MAP,
   PortfolioAudioPhase,
   SFX_HOVER_SRC,
+  SFX_MAX_GAIN,
   SFX_PULL_SRC,
   SFX_REVEAL_SRC,
   SFX_URLS,
@@ -58,6 +60,12 @@ class DeckAudioEngine {
   constructor() {
     if (typeof window === 'undefined') return
     this.warmAssets()
+  }
+
+  private toBgmGain(uiVolume: number, boost = 1): number {
+    const clamped = Math.max(0, Math.min(1, uiVolume))
+    if (clamped <= 0) return 0
+    return Math.min(BGM_MAX_GAIN, Math.pow(clamped, 1.65) * BGM_MAX_GAIN * boost)
   }
 
   private warmAssets(): void {
@@ -204,11 +212,11 @@ class DeckAudioEngine {
 
     if (this.splashPlaying && this.splashGain && this.audioCtx) {
       this.splashGain.gain.cancelScheduledValues(now)
-      this.splashGain.gain.setValueAtTime(Math.min(1, clamped + 0.05), now)
+      this.splashGain.gain.setValueAtTime(this.toBgmGain(clamped, 1.08), now)
     }
     if (this.loopPlaying && this.loopGain && this.audioCtx) {
       this.loopGain.gain.cancelScheduledValues(now)
-      this.loopGain.gain.setValueAtTime(clamped, now)
+      this.loopGain.gain.setValueAtTime(this.toBgmGain(clamped), now)
     }
     if (!this.splashPlaying && !this.loopPlaying) {
       if (this.inSplashStage && !this.userPickedLoopOnSplash && !this.splashEnded) {
@@ -356,7 +364,10 @@ class DeckAudioEngine {
         const gain = this.audioCtx.createGain()
         source.buffer = buffer
         source.loop = false
-        gain.gain.setValueAtTime(Math.min(1, this.bgmVolume + 0.05), this.audioCtx.currentTime)
+        gain.gain.setValueAtTime(
+          this.toBgmGain(this.bgmVolume, 1.08),
+          this.audioCtx.currentTime,
+        )
         source.connect(gain)
         gain.connect(this.audioCtx.destination)
 
@@ -455,7 +466,7 @@ class DeckAudioEngine {
     }
     this.clearDuck()
     const now = this.audioCtx.currentTime
-    const ducked = Math.max(0.05, this.bgmVolume * 0.45)
+    const ducked = Math.max(0.012, this.toBgmGain(this.bgmVolume) * 0.42)
     this.splashGain.gain.cancelScheduledValues(now)
     this.splashGain.gain.setValueAtTime(this.splashGain.gain.value, now)
     this.splashGain.gain.linearRampToValueAtTime(ducked, now + 0.08)
@@ -466,7 +477,7 @@ class DeckAudioEngine {
         const t = this.audioCtx.currentTime
         this.splashGain.gain.cancelScheduledValues(t)
         this.splashGain.gain.setValueAtTime(this.splashGain.gain.value, t)
-        this.splashGain.gain.linearRampToValueAtTime(Math.min(1, this.bgmVolume + 0.05), t + 0.22)
+        this.splashGain.gain.linearRampToValueAtTime(this.toBgmGain(this.bgmVolume, 1.08), t + 0.22)
       }
     }, durationMs)
   }
@@ -540,7 +551,7 @@ class DeckAudioEngine {
         source.buffer = buffer
         source.loop = true
         gain.gain.setValueAtTime(0.0001, now)
-        gain.gain.linearRampToValueAtTime(this.bgmVolume, now + 0.42)
+        gain.gain.linearRampToValueAtTime(this.toBgmGain(this.bgmVolume), now + 0.42)
         source.connect(gain)
         gain.connect(this.audioCtx.destination)
 
@@ -618,7 +629,7 @@ class DeckAudioEngine {
 
   private play(src: string, volume = 0.85): void {
     if (!this.sfxEnabled || typeof window === 'undefined') return
-    const clampedVol = Math.max(0, Math.min(1, volume))
+    const clampedVol = Math.max(0, Math.min(1, volume)) * SFX_MAX_GAIN
     const ctx = this.ensureAudioContext()
     if (!ctx) return
 

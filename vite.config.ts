@@ -28,6 +28,7 @@ export default defineConfig({
           if (id.includes('/src/data/')) return 'portfolio-data'
           if (id.includes('/src/components/draw/')) return 'draw-phase'
           if (id.includes('/src/components/tray/')) return 'phase-tray'
+          if (id.includes('/src/components/mobile/')) return 'mobile-nav'
           if (id.includes('/src/components/walkthrough/')) return 'walkthrough-tour'
           if (id.includes('/src/components/DuelFieldBg')) return 'duel-field'
           if (

@@ -72,7 +72,7 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
             duelSfx.playHover()
             onChangeFilter('all')
           }}
-          className={`rounded-[2px] border px-3.5 py-2 text-xs font-medium transition ${
+          className={`hidden rounded-[2px] border px-3.5 py-2 text-xs font-medium transition md:inline-flex ${
             deckFilter === 'all'
               ? 'border-[var(--text-main)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
               : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-main)]'
@@ -82,12 +82,53 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
         </button>
       </div>
 
-      <div
-        id="tour-deck-boxes"
-        className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4"
-        role="tablist"
-        aria-label="Deck Boxes"
-      >
+      <div id="tour-deck-boxes">
+        {/* Mobile: compact 1-row filter chips so cards stay immediately visible above the fold */}
+        <div
+          data-no-phase-swipe="true"
+          role="tablist"
+          aria-label="Mobile Deck Filters"
+          className="flex gap-2 overflow-x-auto pb-1 md:hidden"
+        >
+          {(
+            [
+              { id: 'projects', label: 'Projects', count: trapCards.length },
+              { id: 'achievements', label: 'Achievements', count: spellCards.length },
+              { id: 'references', label: 'References', count: monsterCards.length },
+              { id: 'side', label: 'Side', count: SIDE_WORK_ARCHIVE.length },
+              { id: 'all', label: 'All', count: DECK_CARDS.length + SIDE_WORK_ARCHIVE.length },
+            ] as const
+          ).map((chip) => {
+            const isActive = deckFilter === chip.id
+            return (
+              <button
+                key={chip.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => {
+                  duelSfx.playHover()
+                  onChangeFilter(chip.id)
+                }}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition ${
+                  isActive
+                    ? 'border-[var(--text-main)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] shadow-xs'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                }`}
+              >
+                <span>{chip.label}</span>
+                <span className="font-mono-tech text-[10px] opacity-75">{chip.count}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Desktop: 4 compact 3D Yu-Gi-Oh! Deck Boxes */}
+        <div
+          className="hidden grid-cols-2 gap-2.5 sm:gap-3.5 md:grid lg:grid-cols-4"
+          role="tablist"
+          aria-label="Deck Boxes"
+        >
         {(
           [
             {
@@ -152,6 +193,7 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
             />
           )
         })}
+        </div>
       </div>
 
       <div id="tour-deck-cards" className="space-y-10 sm:space-y-14">
