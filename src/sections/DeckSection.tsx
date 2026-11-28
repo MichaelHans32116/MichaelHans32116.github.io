@@ -1,7 +1,8 @@
-import React from 'react'
-import { Download, ExternalLink, Github } from 'lucide-react'
+import React, { useMemo, useState } from 'react'
+import { Download, ExternalLink, Github, Maximize2 } from 'lucide-react'
 import { DeckCard } from '../components/DeckCard'
 import { DuelDeckBoxCard } from '../components/DuelDeckBoxCard'
+import { ZoomLightbox } from '../components/ZoomLightbox'
 import { duelSfx } from '../audio'
 import {
   DECK_BOX_COVERS,
@@ -28,6 +29,16 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
   spellCards,
   monsterCards,
 }) => {
+  const [sideZoomIdx, setSideZoomIdx] = useState<number | null>(null)
+  const sideLightboxItems = useMemo(
+    () =>
+      SIDE_WORK_ARCHIVE.map((item) => ({
+        src: item.image,
+        alt: item.title,
+        label: `${item.title} (${item.role})`,
+      })),
+    [],
+  )
   const renderDeckShelf = (title: string, cards: DeckCardItem[]) => (
     <section className="space-y-5 sm:space-y-6">
       <div className="flex items-baseline justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
@@ -238,18 +249,29 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
                     </span>
                   </div>
 
-                  <div className="relative aspect-[16/9] overflow-hidden rounded-[1px] border border-[var(--border-hover)] bg-[var(--bg-muted)]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      duelSfx.playHover()
+                      setSideZoomIdx(idx)
+                    }}
+                    aria-label={`Zoom ${item.title} screenshot`}
+                    className="relative aspect-[16/9] w-full cursor-zoom-in overflow-hidden rounded-[1px] border border-[var(--border-hover)] bg-[var(--bg-muted)] text-left"
+                  >
                     <img
                       src={item.image}
                       alt={item.title}
                       loading="lazy"
                       className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
                     />
+                    <span className="pointer-events-none absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-[2px] border border-white/20 bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
+                      <Maximize2 className="h-2.5 w-2.5" />
+                    </span>
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-all duration-500 group-hover:left-[150%]"
                     />
-                  </div>
+                  </button>
 
                   <div className="mt-2.5 flex flex-1 flex-col justify-between rounded-[1px] border border-[var(--border-subtle)] bg-[var(--bg-muted)]/45 p-3">
                     <div>
@@ -287,6 +309,13 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
           </section>
         )}
       </div>
+
+      <ZoomLightbox
+        open={sideZoomIdx !== null}
+        items={sideLightboxItems}
+        initialIndex={sideZoomIdx ?? 0}
+        onClose={() => setSideZoomIdx(null)}
+      />
     </div>
   )
 }

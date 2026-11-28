@@ -1,0 +1,24 @@
+@keyframes zoomLightboxIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.zoom-lightbox-enter {
+  animation: zoomLightboxIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zoom-lightbox-stage {
+  touch-action: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom-lightbox-enter {
+    animation: none !important;
+  }
+}

@@ -17,13 +17,19 @@ interface DuelFieldBgProps {
 
 const DESKTOP_MONSTER_X = [310, 476, 642, 808, 974]
 const DESKTOP_EMZ_X = [476, 974]
-const MOBILE_MONSTER_X = [166, 302, 438, 574, 710]
-const MOBILE_EMZ_X = [302, 574]
+const MOBILE_MONSTER_X = [164, 312, 460]
+const MOBILE_EMZ_X = [312]
 
 const MONSTER_SLOT_CARDS: Partial<Record<number, { src: string; label: string }>> = {
   0: { src: lyndonCard, label: 'Lyndon Lauren A. Balois' },
   1: { src: adeCard, label: 'Ade Salsona' },
   3: { src: angelicaCard, label: 'Angelica Evangelista' },
+}
+
+const MOBILE_MONSTER_SLOT_CARDS: Partial<Record<number, { src: string; label: string }>> = {
+  0: { src: lyndonCard, label: 'Lyndon Lauren A. Balois' },
+  1: { src: adeCard, label: 'Ade Salsona' },
+  2: { src: angelicaCard, label: 'Angelica Evangelista' },
 }
 
 const ST_SLOT_CARDS: Partial<Record<number, { src: string; label: string }>> = {
@@ -32,6 +38,12 @@ const ST_SLOT_CARDS: Partial<Record<number, { src: string; label: string }>> = {
   2: { src: topcitCard, label: 'TOPCIT Continuous Spell' },
   3: { src: hackforgovCard, label: 'HackForGov 5 Quick-Play Spell' },
   4: { src: gatepassCard, label: 'Moriroku GatePass Counter Trap' },
+}
+
+const MOBILE_ST_SLOT_CARDS: Partial<Record<number, { src: string; label: string }>> = {
+  0: { src: buildbidCard, label: 'BuildBid Continuous Trap' },
+  1: { src: insectraCard, label: 'InsecTra Counter Trap' },
+  2: { src: topcitCard, label: 'TOPCIT Continuous Spell' },
 }
 
 const SPLASH_CARD_SRCS = [
@@ -52,12 +64,12 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
   const [cardsReady, setCardsReady] = useState(0)
   const [isCompact, setIsCompact] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false
-    return window.matchMedia('(max-width: 639px)').matches
+    return window.matchMedia('(max-width: 767px)').matches
   })
 
   useEffect(() => {
     if (typeof window === 'undefined') return
-    const mq = window.matchMedia('(max-width: 639px)')
+    const mq = window.matchMedia('(max-width: 767px)')
     const sync = () => setIsCompact(mq.matches)
     sync()
     mq.addEventListener('change', sync)
@@ -94,22 +106,24 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
     }
   }, [isSplash])
 
-  const slotW = isCompact ? 124 : 132
-  const slotH = isCompact ? 166 : 182
-  const emzH = isCompact ? 148 : 168
+  const slotW = isCompact ? 136 : 132
+  const slotH = isCompact ? 192 : 182
+  const emzH = isCompact ? 176 : 168
   const arenaRect = isCompact
-    ? { x: 8, y: 14, w: 984, h: 552, rx: 12 }
+    ? { x: 8, y: 54, w: 744, h: 748, rx: 14 }
     : { x: 96, y: 84, w: 1248, h: 692, rx: 16 }
-  const horizonY = isCompact ? 196 : 210
-  const horizonX1 = isCompact ? 20 : 120
-  const horizonX2 = isCompact ? 980 : 1320
-  const emzY = isCompact ? 32 : 118
-  const row1Y = isCompact ? 212 : 326
-  const row2Y = isCompact ? 394 : 540
-  const fieldX = isCompact ? 20 : 132
-  const deckX = isCompact ? 856 : 1152
+  const horizonY = isCompact ? 314 : 210
+  const horizonX1 = isCompact ? 16 : 120
+  const horizonX2 = isCompact ? 744 : 1320
+  const emzY = isCompact ? 112 : 118
+  const row1Y = isCompact ? 342 : 326
+  const row2Y = isCompact ? 562 : 540
+  const fieldX = isCompact ? 16 : 132
+  const deckX = isCompact ? 608 : 1152
   const mmzX = isCompact ? MOBILE_MONSTER_X : DESKTOP_MONSTER_X
   const emzX = isCompact ? MOBILE_EMZ_X : DESKTOP_EMZ_X
+  const monsterMap = isCompact ? MOBILE_MONSTER_SLOT_CARDS : MONSTER_SLOT_CARDS
+  const stMap = isCompact ? MOBILE_ST_SLOT_CARDS : ST_SLOT_CARDS
 
   const cx = slotW / 2
   const cy = slotH / 2
@@ -154,6 +168,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
   return (
     <div
       aria-hidden="true"
+      data-field-mode={isCompact ? 'speed-duel-3x3' : 'master-rule-5x5'}
       data-cards-ready={isSplash ? (cardsReady > 0 ? 'true' : 'false') : undefined}
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
@@ -182,8 +197,8 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
         }}
       >
         <svg
-          viewBox={isCompact ? '0 0 1000 580' : '0 0 1440 860'}
-          className={isCompact ? 'h-auto w-[96%] max-w-[600px]' : 'h-full w-full max-w-[1520px]'}
+          viewBox={isCompact ? '0 0 760 880' : '0 0 1440 860'}
+          className={isCompact ? 'h-auto w-[96%] max-w-[460px]' : 'h-full w-full max-w-[1520px]'}
           preserveAspectRatio={isCompact ? 'xMidYMid meet' : 'xMidYMid slice'}
         >
           {/* Outer Arena Framing Lines */}
@@ -321,11 +336,11 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
             )}
           </g>
 
-          {/* Center Anchor for Monster + Spell/Trap Rows */}
+          {/* Center Anchor for Monster + Spell/Trap Rows (5x5 Desktop / 3x3 Speed Duel Mobile) */}
           <g id={isSplash ? 'duel-field-cards-anchor' : undefined}>
-            {/* 5 Main Monster Zones */}
+            {/* Main Monster Zones */}
             {mmzX.map((x, idx) => {
-              const placed = isSplash ? MONSTER_SLOT_CARDS[idx] : undefined
+              const placed = isSplash ? monsterMap[idx] : undefined
               return (
                 <g key={`mmz-${x}`} transform={`translate(${x}, ${row1Y})`}>
                   <rect
@@ -360,9 +375,9 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
               )
             })}
 
-            {/* 5 Spell / Trap Zones (+ Left Blue Pendulum & Right Red Pendulum Markers) */}
+            {/* Spell / Trap Zones (+ Left Blue Pendulum & Right Red Pendulum Markers) */}
             {mmzX.map((x, idx) => {
-              const placed = isSplash ? ST_SLOT_CARDS[idx] : undefined
+              const placed = isSplash ? stMap[idx] : undefined
               return (
                 <g key={`stz-${x}`} transform={`translate(${x}, ${row2Y})`}>
                   <rect
@@ -389,7 +404,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
                       strokeWidth="1.6"
                     />
                   )}
-                  {idx === 4 && (
+                  {idx === mmzX.length - 1 && (
                     <polygon
                       points={`${cx + 20},${cy} ${cx - 16},${cy - 24} ${cx - 16},${cy + 24}`}
                       fill="none"

@@ -9,6 +9,11 @@ const customGlob = import.meta.glob('../cards/custom/*.{png,jpg,jpeg,webp}', {
   import: 'default',
 }) as Record<string, string>
 
+const mobileGlob = import.meta.glob('../cards/mobile/*.webp', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>
+
 const templateGlob = import.meta.glob('../cards/templates/*.{png,jpg,jpeg,webp}', {
   eager: true,
   import: 'default',
@@ -21,6 +26,19 @@ function findCustomCardUrl(id: string): string | undefined {
     if (stem === id.toLowerCase()) return url
   }
   return undefined
+}
+
+function findMobileCardUrl(id: string): string | undefined {
+  for (const [path, url] of Object.entries(mobileGlob)) {
+    const filename = path.split('/').pop()?.toLowerCase() || ''
+    const stem = filename.replace(/\.[^.]+$/, '')
+    if (stem === id.toLowerCase()) return url
+  }
+  return undefined
+}
+
+export function getDeckCardImageUrl(id: string): string | undefined {
+  return findCustomCardUrl(id)
 }
 
 function findTemplateUrl(category: CardCategory): string | undefined {
@@ -57,10 +75,11 @@ export const DeckCard: React.FC<DeckCardProps> = ({
   const noiseFilterId = useId().replace(/:/g, '')
 
   const customUrl = findCustomCardUrl(item.id)
+  const mobileUrl = findMobileCardUrl(item.id)
   const templateUrl = !customUrl ? findTemplateUrl(item.category) : undefined
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (disableTilt || !cardRef.current) return
+    if (disableTilt || e.pointerType !== 'mouse' || !cardRef.current) return
     const rect = cardRef.current.getBoundingClientRect()
     const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
     const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
@@ -189,13 +208,15 @@ export const DeckCard: React.FC<DeckCardProps> = ({
         }`}
         style={{ boxShadow: 'var(--card-shadow)' }}
       >
-        {/* PRIORITY 1: Hans's exact downloaded Cardmaker PNG (pure image, zero rounded border!) */}
+        {/* PRIORITY 1: Hans's exact downloaded Cardmaker PNG (pure image, crisp responsive srcSet) */}
         {customUrl && (
           <div className="relative h-full w-full overflow-hidden rounded-[2px]">
             <img
               src={customUrl}
+              srcSet={mobileUrl ? `${mobileUrl} 640w, ${customUrl} 1388w` : undefined}
+              sizes="(max-width: 767px) 82vw, 310px"
               alt={item.title}
-              className="h-[103%] w-full object-cover object-top"
+              className="card-crisp-img h-[103%] w-full object-cover object-top"
               draggable={false}
             />
           </div>

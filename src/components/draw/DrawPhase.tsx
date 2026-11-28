@@ -148,11 +148,11 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
         ? deckRect.width
         : Math.min(220, vw * 0.49)
 
-    const isCompact = vw < 640
+    const isCompact = vw < 768
     const sliceScale = Math.max(Math.min(vw, 1520) / 1440, vh / 860) * 1.04
     let targetX = isCompact ? vw * 0.87 : vw / 2 + 498 * sliceScale * 1.02
-    let targetY = isCompact ? vh * 0.61 : vh / 2 + 201 * sliceScale * 0.92
-    let targetW = isCompact ? vw * 0.11 : 132 * sliceScale
+    let targetY = isCompact ? vh * 0.68 : vh / 2 + 201 * sliceScale * 0.92
+    let targetW = isCompact ? vw * 0.16 : 132 * sliceScale
 
     const minSlotPx = isCompact ? 24 : 30
     if (slotEl) {

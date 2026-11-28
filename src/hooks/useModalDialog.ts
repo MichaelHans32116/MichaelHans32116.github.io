@@ -44,6 +44,7 @@ export function useModalDialog({
     if (!open) return
 
     const onKey = (e: KeyboardEvent) => {
+      if (document.body.dataset.lightboxOpen === 'true') return
       if (e.key === 'Escape') {
         e.preventDefault()
         onClose()

@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Download, ExternalLink, Github, Lock, Smartphone, X } from 'lucide-react'
+import { Download, ExternalLink, Github, Lock, Smartphone, X, ZoomIn } from 'lucide-react'
 import { duelSfx } from '../audio'
 import { DeckCardItem } from '../data'
 import { useModalDialog } from '../hooks/useModalDialog'
-import { DeckCard } from './DeckCard'
+import { DeckCard, getDeckCardImageUrl } from './DeckCard'
 import { CarouselSlide, MediaCarousel } from './MediaCarousel'
+import { ZoomLightbox } from './ZoomLightbox'
 
 interface DeckCardModalProps {
   item: DeckCardItem | null
@@ -15,11 +16,15 @@ interface DeckCardModalProps {
 export const DeckCardModal: React.FC<DeckCardModalProps> = ({ item, onClose }) => {
   const [videoFailed, setVideoFailed] = useState(false)
   const [mediaIdx, setMediaIdx] = useState(0)
+  const [cardZoomOpen, setCardZoomOpen] = useState(false)
 
   useEffect(() => {
     setVideoFailed(false)
     setMediaIdx(0)
+    setCardZoomOpen(false)
   }, [item?.id])
+
+  const cardFullUrl = item ? getDeckCardImageUrl(item.id) : undefined
 
   const mediaList: CarouselSlide[] = useMemo(() => {
     if (!item) return []
@@ -94,8 +99,26 @@ export const DeckCardModal: React.FC<DeckCardModalProps> = ({ item, onClose }) =
 
         <aside className="flex shrink-0 flex-col items-center justify-center border-b border-[var(--border-subtle)] bg-[var(--bg-muted)]/45 p-4 md:min-h-0 md:overflow-y-auto md:border-b-0 md:border-r md:p-7">
           <div className="w-[min(210px,58vw)] sm:w-[236px] md:w-full">
-            <DeckCard item={item} disableTilt />
+            <DeckCard
+              item={item}
+              disableTilt
+              onClick={cardFullUrl ? () => setCardZoomOpen(true) : undefined}
+            />
           </div>
+          {cardFullUrl && (
+            <button
+              type="button"
+              onClick={() => {
+                duelSfx.playHover()
+                setCardZoomOpen(true)
+              }}
+              aria-label={`Zoom ${item.title} card`}
+              className="mt-2.5 inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] shadow-xs transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)]"
+            >
+              <ZoomIn className="h-3 w-3" />
+              <span>Tap card to zoom</span>
+            </button>
+          )}
         </aside>
 
         <div className="min-h-0 flex-1 p-4 sm:p-7 lg:p-10 md:overflow-y-auto md:overscroll-contain">
@@ -191,6 +214,16 @@ export const DeckCardModal: React.FC<DeckCardModalProps> = ({ item, onClose }) =
           </div>
         </div>
       </div>
+
+      <ZoomLightbox
+        open={cardZoomOpen && Boolean(cardFullUrl)}
+        items={
+          cardFullUrl
+            ? [{ src: cardFullUrl, alt: item.title, label: `${item.title} (${item.typeTag})` }]
+            : []
+        }
+        onClose={() => setCardZoomOpen(false)}
+      />
     </div>,
     document.body,
   )

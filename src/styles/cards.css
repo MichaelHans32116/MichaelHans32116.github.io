@@ -13,24 +13,36 @@
   --card-scale: 1;
   container-type: inline-size;
   border-radius: 2px;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y)) scale(var(--card-scale));
+  transform: none;
+  will-change: auto;
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
-  will-change: transform;
 }
 
 .holo-card[data-interacting='true'] {
   --card-scale: 1.025;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y)) scale(var(--card-scale));
+  will-change: transform;
   transition: transform 60ms linear, box-shadow 180ms ease;
 }
 
 .holo-flipper {
-  transform-style: preserve-3d;
   transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: auto;
+}
+
+.holo-flipper[data-flipping='true'],
+.holo-flipper[data-flipped='true'] {
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .holo-flipper[data-flipped='true'] {
   transform: rotateY(180deg);
+}
+
+.card-crisp-img {
+  image-rendering: -webkit-optimize-contrast;
 }
 
 .holo-face {

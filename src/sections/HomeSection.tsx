@@ -1,7 +1,8 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { FileDown, Github, Mail, Phone } from 'lucide-react'
-import { HoloYugiohCard } from '../components/HoloYugiohCard'
+import { backCardUrl, frontCardUrl, HoloYugiohCard } from '../components/HoloYugiohCard'
 import { TechToolkit } from '../components/TechToolkit'
+import { ZoomLightbox } from '../components/ZoomLightbox'
 import { EDUCATION_INFO, PROFILE, STANDOUT_HIGHLIGHTS } from '../data'
 
 interface HomeSectionProps {
@@ -10,14 +11,16 @@ interface HomeSectionProps {
 }
 
 export const HomeSection: React.FC<HomeSectionProps> = ({ onOpenCard, onGoContact }) => {
+  const [aceZoomOpen, setAceZoomOpen] = useState(false)
+
   return (
     <div className="space-y-10 sm:space-y-14 lg:space-y-16">
       <section className="grid items-center gap-6 sm:gap-10 lg:grid-cols-[308px_1fr] lg:gap-12">
         <div
           id="tour-hero-card"
-          className="mx-auto w-[min(238px,66vw)] sm:w-[276px] lg:w-[308px]"
+          className="mx-auto w-[min(276px,76vw)] sm:w-[284px] lg:w-[308px]"
         >
-          <HoloYugiohCard flippable />
+          <HoloYugiohCard flippable showFlipButton onInspect={() => setAceZoomOpen(true)} />
         </div>
 
         <div className="min-w-0 space-y-4 text-left sm:space-y-5">
@@ -127,6 +130,19 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onOpenCard, onGoContac
       <div className="border-t border-[var(--border-subtle)] pt-8 sm:pt-12">
         <TechToolkit onOpenCard={onOpenCard} />
       </div>
+
+      <ZoomLightbox
+        open={aceZoomOpen}
+        items={[
+          {
+            src: frontCardUrl,
+            flipSrc: backCardUrl,
+            alt: 'Michael Hans Magbojos Yu-Gi-Oh Developer Card',
+            label: 'Michael Hans Magbojos (LINK-8 Ace Card)',
+          },
+        ]}
+        onClose={() => setAceZoomOpen(false)}
+      />
     </div>
   )
 }

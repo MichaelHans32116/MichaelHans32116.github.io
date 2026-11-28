@@ -226,7 +226,7 @@
 }
 
 .duel-field-perspective-mobile {
-  transform: perspective(1100px) rotateX(6deg);
+  transform: perspective(920px) rotateX(15deg);
   transform-origin: center 54%;
 }
 
