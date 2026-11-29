@@ -35,7 +35,8 @@ export default defineConfig({
             id.includes('/src/components/DeckCard') ||
             id.includes('/src/components/HoloYugiohCard') ||
             id.includes('/src/components/MediaCarousel') ||
-            id.includes('/src/components/ZoomLightbox')
+            id.includes('/src/components/ZoomLightbox') ||
+            id.includes('/src/hooks/useCardHoloTilt')
           ) {
             return 'card-viewer'
           }

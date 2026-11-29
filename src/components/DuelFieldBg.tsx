@@ -108,16 +108,18 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
 
   const slotW = isCompact ? 136 : 132
   const slotH = isCompact ? 192 : 182
-  const emzH = isCompact ? 176 : 168
+  const emzH = isCompact ? 96 : 168
   const arenaRect = isCompact
-    ? { x: 8, y: 54, w: 744, h: 748, rx: 14 }
+    ? { x: 8, y: 38, w: 744, h: 726, rx: 14 }
     : { x: 96, y: 84, w: 1248, h: 692, rx: 16 }
-  const horizonY = isCompact ? 314 : 210
+  const horizonY = isCompact ? 248 : 210
   const horizonX1 = isCompact ? 16 : 120
   const horizonX2 = isCompact ? 744 : 1320
-  const emzY = isCompact ? 112 : 118
-  const row1Y = isCompact ? 342 : 326
-  const row2Y = isCompact ? 562 : 540
+  const emzY = isCompact ? 198 : 118
+  const row0Y = 58
+  const row0H = 128
+  const row1Y = isCompact ? 318 : 326
+  const row2Y = isCompact ? 540 : 540
   const fieldX = isCompact ? 16 : 132
   const deckX = isCompact ? 608 : 1152
   const mmzX = isCompact ? MOBILE_MONSTER_X : DESKTOP_MONSTER_X
@@ -154,11 +156,13 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
 
   const cornerMarksD = `M 10 24 L 10 10 L 24 10 M ${slotW - 24} 10 L ${slotW - 10} 10 L ${slotW - 10} 24 M 10 ${slotH - 24} L 10 ${slotH - 10} L 24 ${slotH - 10} M ${slotW - 24} ${slotH - 10} L ${slotW - 10} ${slotH - 10} L ${slotW - 10} ${slotH - 24}`
 
-  const perspectiveClass = isSplash
-    ? isCompact
+  const perspectiveClass = isCompact
+    ? isSplash
       ? 'duel-field-perspective-mobile opacity-100'
-      : 'duel-field-perspective opacity-100'
-    : 'opacity-[0.26]'
+      : 'duel-field-perspective-mobile opacity-[0.34]'
+    : isSplash
+      ? 'duel-field-perspective opacity-100'
+      : 'opacity-[0.26]'
 
   const maskValue =
     isSplash || isCompact
@@ -198,7 +202,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
       >
         <svg
           viewBox={isCompact ? '0 0 760 880' : '0 0 1440 860'}
-          className={isCompact ? 'h-auto w-[96%] max-w-[460px]' : 'h-full w-full max-w-[1520px]'}
+          className={isCompact ? 'h-auto w-[104%] max-w-[500px]' : 'h-full w-full max-w-[1520px]'}
           preserveAspectRatio={isCompact ? 'xMidYMid meet' : 'xMidYMid slice'}
         >
           {/* Outer Arena Framing Lines */}
@@ -215,16 +219,59 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
             opacity="0.7"
           />
 
+          {/* Distant Opponent Ghost 3-Zone Row (Mobile Speed Duel semi-side perspective) */}
+          {isCompact && (
+            <g opacity="0.45">
+              {MOBILE_MONSTER_X.map((x) => (
+                <g key={`opp-${x}`} transform={`translate(${x}, ${row0Y})`}>
+                  <rect
+                    x="6"
+                    y="0"
+                    width={slotW - 12}
+                    height={row0H}
+                    rx="4"
+                    fill="none"
+                    stroke="var(--zone-monster)"
+                    strokeWidth="1.5"
+                  />
+                  <rect
+                    x={cx - 24}
+                    y={row0H / 2 - 24}
+                    width="48"
+                    height="48"
+                    rx="2"
+                    fill="none"
+                    stroke="var(--zone-deck)"
+                    strokeWidth="0.9"
+                    opacity="0.65"
+                  />
+                </g>
+              ))}
+            </g>
+          )}
+
           {/* Center Horizon / Field Divider */}
           <line
             x1={horizonX1}
             y1={horizonY}
             x2={horizonX2}
             y2={horizonY}
-            stroke="var(--border-subtle)"
-            strokeWidth="1"
-            opacity="0.6"
+            stroke={isCompact ? 'var(--accent-silver)' : 'var(--border-subtle)'}
+            strokeWidth={isCompact ? '1.6' : '1'}
+            opacity={isCompact ? '0.45' : '0.6'}
           />
+          {isCompact && (
+            <line
+              x1={horizonX1 + 24}
+              y1={horizonY + 5}
+              x2={horizonX2 - 24}
+              y2={horizonY + 5}
+              stroke="var(--zone-monster)"
+              strokeWidth="0.9"
+              strokeDasharray="8 6"
+              opacity="0.55"
+            />
+          )}
 
           {/* Extra Monster Zones (Slots 2 & 4) */}
           {emzX.map((x) => (

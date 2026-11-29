@@ -1,7 +1,8 @@
-import React, { useId, useRef, useState } from 'react'
+import React, { useId } from 'react'
 import { Award, ClipboardCheck, ShieldCheck, UserCheck } from 'lucide-react'
 import { duelSfx } from '../audio'
 import { CardCategory, DeckCardItem } from '../data'
+import { useCardHoloTilt } from '../hooks/useCardHoloTilt'
 import '../styles/cards.css'
 
 const customGlob = import.meta.glob('../cards/custom/*.{png,jpg,jpeg,webp}', {
@@ -70,47 +71,19 @@ export const DeckCard: React.FC<DeckCardProps> = ({
   className = '',
   disableTilt = false,
 }) => {
-  const cardRef = useRef<HTMLDivElement>(null)
-  const [interacting, setInteracting] = useState(false)
   const noiseFilterId = useId().replace(/:/g, '')
+  const { cardRef, interacting, tiltHandlers, consumeDragSuppression } = useCardHoloTilt({
+    disableTilt,
+    maxRotX: 14,
+    maxRotY: 16,
+  })
 
   const customUrl = findCustomCardUrl(item.id)
   const mobileUrl = findMobileCardUrl(item.id)
   const templateUrl = !customUrl ? findTemplateUrl(item.category) : undefined
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (disableTilt || e.pointerType !== 'mouse' || !cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-    const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
-
-    const rotY = (px - 0.5) * 16
-    const rotX = (0.5 - py) * 14
-    const bgX = 25 + px * 50
-    const bgY = 25 + py * 50
-
-    const el = cardRef.current
-    el.style.setProperty('--pointer-x', `${(px * 100).toFixed(1)}%`)
-    el.style.setProperty('--pointer-y', `${(py * 100).toFixed(1)}%`)
-    el.style.setProperty('--bg-x', `${bgX.toFixed(1)}%`)
-    el.style.setProperty('--bg-y', `${bgY.toFixed(1)}%`)
-    el.style.setProperty('--rotate-x', `${rotX.toFixed(2)}deg`)
-    el.style.setProperty('--rotate-y', `${rotY.toFixed(2)}deg`)
-    el.style.setProperty('--holo-opacity', '1')
-    if (!interacting) setInteracting(true)
-  }
-
-  const handlePointerLeave = () => {
-    if (!cardRef.current) return
-    const el = cardRef.current
-    el.style.setProperty('--rotate-x', '0deg')
-    el.style.setProperty('--rotate-y', '0deg')
-    el.style.setProperty('--holo-opacity', '0')
-    setInteracting(false)
-  }
-
   const handleClick = () => {
-    if (!onClick) return
+    if (consumeDragSuppression() || !onClick) return
     duelSfx.playHover()
     onClick()
   }
@@ -191,8 +164,8 @@ export const DeckCard: React.FC<DeckCardProps> = ({
       <div
         ref={cardRef}
         data-interacting={interacting ? 'true' : 'false'}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
+        data-no-phase-swipe={!disableTilt ? 'true' : undefined}
+        {...tiltHandlers}
         onClick={handleClick}
         role={onClick ? 'button' : undefined}
         tabIndex={onClick ? 0 : undefined}
@@ -203,7 +176,7 @@ export const DeckCard: React.FC<DeckCardProps> = ({
           }
         }}
         aria-label={onClick ? `Inspect ${item.title}` : item.title}
-        className={`${disableTilt ? '' : 'holo-card '}relative aspect-[59/86] w-full select-none overflow-hidden rounded-[2px] ${
+        className={`${disableTilt ? '' : 'holo-card touch-pan-y '}relative aspect-[59/86] w-full select-none overflow-hidden rounded-[2px] ${
           onClick ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-silver)]' : ''
         }`}
         style={{ boxShadow: 'var(--card-shadow)' }}

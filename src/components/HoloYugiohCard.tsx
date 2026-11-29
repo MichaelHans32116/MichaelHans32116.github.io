@@ -4,6 +4,7 @@ import { duelSfx } from '../audio'
 import frontCardUrl from '../cards/Michael Hans Magbojos-yugioh-card.jpeg'
 import backCardUrl from '../cards/back-image-yugioh.jpg'
 import frontCardMobileUrl from '../cards/mobile/michael-hans-ace.webp'
+import { useCardHoloTilt } from '../hooks/useCardHoloTilt'
 import '../styles/cards.css'
 
 export { frontCardUrl, frontCardMobileUrl, backCardUrl }
@@ -25,48 +26,21 @@ export const HoloYugiohCard: React.FC<HoloYugiohCardProps> = ({
   onInspect,
   showFlipButton = false,
 }) => {
-  const cardRef = useRef<HTMLDivElement>(null)
   const flipTimerRef = useRef<number | null>(null)
-  const [interacting, setInteracting] = useState(false)
   const [flipped, setFlipped] = useState(showBackFirst)
   const [flipping, setFlipping] = useState(false)
+
+  const { cardRef, interacting, tiltHandlers, consumeDragSuppression } = useCardHoloTilt({
+    disableTilt,
+    maxRotX: 22,
+    maxRotY: 24,
+  })
 
   useEffect(() => {
     return () => {
       if (flipTimerRef.current) window.clearTimeout(flipTimerRef.current)
     }
   }, [])
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (disableTilt || e.pointerType !== 'mouse' || !cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-    const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
-
-    const rotY = (px - 0.5) * 24
-    const rotX = (0.5 - py) * 22
-    const bgX = 25 + px * 50
-    const bgY = 25 + py * 50
-
-    const el = cardRef.current
-    el.style.setProperty('--pointer-x', `${(px * 100).toFixed(1)}%`)
-    el.style.setProperty('--pointer-y', `${(py * 100).toFixed(1)}%`)
-    el.style.setProperty('--bg-x', `${bgX.toFixed(1)}%`)
-    el.style.setProperty('--bg-y', `${bgY.toFixed(1)}%`)
-    el.style.setProperty('--rotate-x', `${rotX.toFixed(2)}deg`)
-    el.style.setProperty('--rotate-y', `${rotY.toFixed(2)}deg`)
-    el.style.setProperty('--holo-opacity', '1')
-    if (!interacting) setInteracting(true)
-  }
-
-  const handlePointerLeave = () => {
-    if (!cardRef.current) return
-    const el = cardRef.current
-    el.style.setProperty('--rotate-x', '0deg')
-    el.style.setProperty('--rotate-y', '0deg')
-    el.style.setProperty('--holo-opacity', '0')
-    setInteracting(false)
-  }
 
   const triggerFlip = () => {
     if (!flippable) return
@@ -78,6 +52,7 @@ export const HoloYugiohCard: React.FC<HoloYugiohCardProps> = ({
   }
 
   const handleClick = () => {
+    if (consumeDragSuppression()) return
     if (onInspect) {
       duelSfx.playHover()
       onInspect()
@@ -93,8 +68,8 @@ export const HoloYugiohCard: React.FC<HoloYugiohCardProps> = ({
       <div
         ref={cardRef}
         data-interacting={interacting ? 'true' : 'false'}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
+        data-no-phase-swipe={!disableTilt ? 'true' : undefined}
+        {...tiltHandlers}
         onClick={handleClick}
         role={interactive ? 'button' : undefined}
         tabIndex={interactive ? 0 : undefined}
@@ -112,6 +87,8 @@ export const HoloYugiohCard: React.FC<HoloYugiohCardProps> = ({
               : 'Michael Hans Magbojos card'
         }
         className={`holo-card relative aspect-[59/86] w-full select-none ${
+          !disableTilt ? 'touch-pan-y ' : ''
+        }${
           interactive
             ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-silver)]'
             : ''
