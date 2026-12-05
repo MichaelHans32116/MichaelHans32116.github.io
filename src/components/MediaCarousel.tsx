@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react'
 import { duelSfx } from '../audio'
+import { captureOriginRect, OriginRect } from '../motion/tokens'
 import { LightboxImageItem, ZoomLightbox } from './ZoomLightbox'
 
 export interface CarouselSlide {
@@ -33,6 +34,7 @@ export const MediaCarousel: React.FC<MediaCarouselProps> = ({
   onVideoError,
 }) => {
   const [pressedArrow, setPressedArrow] = useState<'prev' | 'next' | null>(null)
+  const [zoomOrigin, setZoomOrigin] = useState<OriginRect | null>(null)
   const [zoomOpen, setZoomOpen] = useState(false)
   const touchStartRef = useRef<{ x: number; y: number } | null>(null)
   const pressTimerRef = useRef<number | null>(null)
@@ -66,9 +68,10 @@ export const MediaCarousel: React.FC<MediaCarouselProps> = ({
     imageSlides.findIndex((img) => img.src === activeSlide.src),
   )
 
-  const openZoom = () => {
+  const openZoom = (originEl?: HTMLElement | null) => {
     if (!canZoom) return
     duelSfx.playHover()
+    setZoomOrigin(captureOriginRect(originEl ?? null))
     setZoomOpen(true)
   }
 
@@ -131,7 +134,7 @@ export const MediaCarousel: React.FC<MediaCarouselProps> = ({
             key={activeSlide.src}
             src={activeSlide.src}
             alt={activeSlide.label ? `${altPrefix} (${activeSlide.label})` : altPrefix}
-            onClick={openZoom}
+            onClick={(e) => openZoom(e.currentTarget)}
             className={`ygo-media-fade h-auto w-auto max-w-full object-contain ${
               canZoom ? 'cursor-zoom-in' : ''
             } ${imgClassName}`}
@@ -147,7 +150,7 @@ export const MediaCarousel: React.FC<MediaCarouselProps> = ({
         {canZoom && (
           <button
             type="button"
-            onClick={openZoom}
+            onClick={(e) => openZoom(e.currentTarget)}
             aria-label="Zoom image"
             title="Zoom image"
             className="absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-[2px] border border-white/20 bg-black/60 px-2 py-1 text-[10.5px] font-medium text-white/95 backdrop-blur-xs transition hover:border-white/55 hover:bg-black/85"
@@ -204,6 +207,7 @@ export const MediaCarousel: React.FC<MediaCarouselProps> = ({
 
       <ZoomLightbox
         open={zoomOpen}
+        originRect={zoomOrigin}
         items={imageSlides}
         initialIndex={currentZoomIdx}
         onClose={() => setZoomOpen(false)}

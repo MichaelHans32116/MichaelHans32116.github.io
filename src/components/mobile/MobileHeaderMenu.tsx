@@ -40,7 +40,7 @@ export function MobileHeaderMenu({ onStartTour, onReplayDraw }: MobileHeaderMenu
         aria-label="More options"
         aria-expanded={open}
         title="More options"
-        className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)]"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
       >
         <MoreHorizontal className="h-4 w-4" />
       </button>
@@ -49,7 +49,7 @@ export function MobileHeaderMenu({ onStartTour, onReplayDraw }: MobileHeaderMenu
         <div
           role="menu"
           aria-label="Mobile quick actions"
-          className="ygo-modal-summon absolute right-0 top-full z-50 mt-2 w-48 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-xl"
+          className="ygo-modal-summon absolute right-0 top-full z-50 mt-2 w-48 rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] p-1.5 shadow-xl"
         >
           <button
             type="button"
@@ -59,9 +59,9 @@ export function MobileHeaderMenu({ onStartTour, onReplayDraw }: MobileHeaderMenu
               setOpen(false)
               onStartTour()
             }}
-            className="flex w-full items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[var(--text-main)] transition hover:bg-[var(--bg-muted)]"
+            className="flex w-full items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-surface-muted)]"
           >
-            <Compass className="h-3.5 w-3.5 shrink-0 text-[var(--accent-silver)]" />
+            <Compass className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent-primary)]" />
             <span>Guided Tour</span>
           </button>
 
@@ -74,9 +74,9 @@ export function MobileHeaderMenu({ onStartTour, onReplayDraw }: MobileHeaderMenu
               duelSfx.playHover()
               onReplayDraw()
             }}
-            className="flex w-full items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[var(--text-main)] transition hover:bg-[var(--bg-muted)]"
+            className="flex w-full items-center gap-2.5 rounded-[2px] px-2.5 py-2 text-left text-xs font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-surface-muted)]"
           >
-            <RotateCcw className="h-3.5 w-3.5 shrink-0 text-[var(--accent-silver)]" />
+            <RotateCcw className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent-primary)]" />
             <span>Replay Draw Phase</span>
           </button>
         </div>

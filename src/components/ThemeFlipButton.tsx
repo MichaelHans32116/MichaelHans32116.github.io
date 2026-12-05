@@ -15,7 +15,7 @@ export function ThemeFlipButton({ theme, onToggle, compact = false }: ThemeFlipB
       onClick={onToggle}
       title={isDark ? 'Flip card to Light Mode' : 'Flip card to Dark Mode'}
       aria-label="Toggle theme"
-      className={`group relative inline-flex items-center justify-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition hover:border-[var(--accent-silver)] hover:text-[var(--text-main)] ${
+      className={`group relative inline-flex items-center justify-center rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] transition hover:border-[var(--color-accent-primary)] hover:text-[var(--color-text-primary)] ${
         compact ? 'h-8 w-8' : 'h-8 w-8 shadow-sm sm:h-9 sm:w-9'
       }`}
       style={{ perspective: 400 }}
@@ -41,7 +41,7 @@ export function ThemeFlipButton({ theme, onToggle, compact = false }: ThemeFlipB
             transform: 'rotateY(180deg)',
           }}
         >
-          <Sun className="h-3.5 w-3.5 text-[var(--accent-silver)]" />
+          <Sun className="h-3.5 w-3.5 text-[var(--color-accent-primary)]" />
         </span>
       </span>
     </button>

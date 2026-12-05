@@ -33,13 +33,13 @@ export function useCardHoloTilt({
       const bgY = 25 + py * 50
 
       const el = cardRef.current
-      el.style.setProperty('--pointer-x', `${(px * 100).toFixed(1)}%`)
-      el.style.setProperty('--pointer-y', `${(py * 100).toFixed(1)}%`)
-      el.style.setProperty('--bg-x', `${bgX.toFixed(1)}%`)
-      el.style.setProperty('--bg-y', `${bgY.toFixed(1)}%`)
-      el.style.setProperty('--rotate-x', `${rotX.toFixed(2)}deg`)
-      el.style.setProperty('--rotate-y', `${rotY.toFixed(2)}deg`)
-      el.style.setProperty('--holo-opacity', '1')
+      el.style.setProperty('--card-pointer-x', `${(px * 100).toFixed(1)}%`)
+      el.style.setProperty('--card-pointer-y', `${(py * 100).toFixed(1)}%`)
+      el.style.setProperty('--card-foil-x', `${bgX.toFixed(1)}%`)
+      el.style.setProperty('--card-foil-y', `${bgY.toFixed(1)}%`)
+      el.style.setProperty('--card-tilt-x', `${rotX.toFixed(2)}deg`)
+      el.style.setProperty('--card-tilt-y', `${rotY.toFixed(2)}deg`)
+      el.style.setProperty('--card-holo-opacity', '1')
       setInteracting(true)
     },
     [disableTilt, maxRotX, maxRotY],
@@ -48,9 +48,9 @@ export function useCardHoloTilt({
   const resetTilt = useCallback(() => {
     if (!cardRef.current) return
     const el = cardRef.current
-    el.style.setProperty('--rotate-x', '0deg')
-    el.style.setProperty('--rotate-y', '0deg')
-    el.style.setProperty('--holo-opacity', '0')
+    el.style.setProperty('--card-tilt-x', '0deg')
+    el.style.setProperty('--card-tilt-y', '0deg')
+    el.style.setProperty('--card-holo-opacity', '0')
     setInteracting(false)
   }, [])
 

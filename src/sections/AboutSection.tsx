@@ -70,10 +70,10 @@ export const AboutSection: React.FC = () => {
               ref={modalRef}
               tabIndex={-1}
               onClick={(e) => e.stopPropagation()}
-              className="ygo-modal-summon relative flex max-h-[84dvh] w-[min(1040px,94vw)] flex-col overflow-y-auto overscroll-contain rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl focus:outline-none md:grid md:h-[min(74dvh,590px)] md:grid-cols-[1.32fr_1fr] md:grid-rows-[minmax(0,1fr)] md:overflow-hidden"
+              className="ygo-modal-summon relative flex max-h-[84dvh] w-[min(1040px,94vw)] flex-col overflow-y-auto overscroll-contain rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] shadow-2xl focus:outline-none md:grid md:h-[min(74dvh,590px)] md:grid-cols-[1.32fr_1fr] md:grid-rows-[minmax(0,1fr)] md:overflow-hidden"
             >
-              <div className="sticky top-0 z-20 flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-3.5 py-2.5 backdrop-blur-md md:hidden">
-                <span className="min-w-0 truncate text-xs font-semibold text-[var(--text-main)]">
+              <div className="sticky top-0 z-20 flex shrink-0 items-center justify-between gap-2 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)]/95 px-3.5 py-2.5 backdrop-blur-md md:hidden">
+                <span className="min-w-0 truncate text-xs font-semibold text-[var(--color-text-primary)]">
                   {activeDeck.title}
                 </span>
 
@@ -84,13 +84,13 @@ export const AboutSection: React.FC = () => {
                     closeModal()
                   }}
                   aria-label="Close deck details"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)]"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="min-h-0 border-b border-[var(--border-subtle)] bg-[var(--bg-muted)]/45 md:border-b-0 md:border-r">
+              <div className="min-h-0 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/45 md:border-b-0 md:border-r">
                 <MediaCarousel
                   slides={photoSlides}
                   activeIdx={activePhotoIdx}
@@ -102,10 +102,10 @@ export const AboutSection: React.FC = () => {
               </div>
 
               <div className="flex min-h-0 flex-col">
-                <div className="hidden shrink-0 items-start justify-between gap-4 border-b border-[var(--border-subtle)] px-6 py-4 md:flex">
+                <div className="hidden shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border-subtle)] px-6 py-4 md:flex">
                   <h2
                     id="life-deck-modal-title"
-                    className="font-editorial text-2xl leading-tight text-[var(--text-main)]"
+                    className="font-editorial text-2xl leading-tight text-[var(--color-text-primary)]"
                   >
                     {activeDeck.title}
                   </h2>
@@ -117,7 +117,7 @@ export const AboutSection: React.FC = () => {
                       closeModal()
                     }}
                     aria-label="Close deck details"
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-muted)] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)]"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -125,20 +125,20 @@ export const AboutSection: React.FC = () => {
 
                 <div className="min-h-0 flex-1 space-y-4 p-4 sm:p-6 md:overflow-y-auto md:overscroll-contain">
                   <div className="md:hidden">
-                    <h2 className="font-editorial text-xl leading-tight text-[var(--text-main)]">
+                    <h2 className="font-editorial text-xl leading-tight text-[var(--color-text-primary)]">
                       {activeDeck.title}
                     </h2>
                   </div>
 
-                  <p className="text-[13.5px] leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+                  <p className="text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] sm:text-[15px]">
                     {activeDeck.story}
                   </p>
 
-                  <div className="space-y-1.5 border-t border-[var(--border-subtle)] pt-4">
-                    <h3 className="text-sm font-semibold text-[var(--text-main)] sm:text-[15px]">
+                  <div className="space-y-1.5 border-t border-[var(--color-border-subtle)] pt-4">
+                    <h3 className="text-sm font-semibold text-[var(--color-text-primary)] sm:text-[15px]">
                       {activePhoto.title}
                     </h3>
-                    <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13.5px]">
+                    <p className="text-xs leading-relaxed text-[var(--color-text-secondary)] sm:text-[13.5px]">
                       {activePhoto.caption}
                     </p>
                   </div>
@@ -152,14 +152,14 @@ export const AboutSection: React.FC = () => {
 
   return (
     <div className="space-y-10 sm:space-y-12">
-      <section className="space-y-2.5 border-b border-[var(--border-subtle)] pb-5 sm:pb-6">
-        <p className="font-mono-tech text-[11px] font-semibold tracking-[0.16em] text-[var(--accent-silver)] uppercase">
+      <section className="space-y-2.5 border-b border-[var(--color-border-subtle)] pb-5 sm:pb-6">
+        <p className="font-mono-tech text-[11px] font-semibold tracking-[0.16em] text-[var(--color-accent-primary)] uppercase">
           MAIN PHASE 2
         </p>
-        <h1 className="font-editorial text-[2rem] leading-tight text-[var(--text-main)] sm:text-[42px]">
+        <h1 className="font-editorial text-[2rem] leading-tight text-[var(--color-text-primary)] sm:text-[42px]">
           Outside the IDE.
         </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[15px]">
+        <p className="max-w-2xl text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-[15px]">
           Away from work, my weekends go to church piano, barangay outreach, food trips with friends, my dog Yuki, pickleball, chess, and Genshin co-op. Open any deck box to flip through the photos.
         </p>
       </section>

@@ -14,7 +14,7 @@ interface HoloYugiohCardProps {
   disableTilt?: boolean
   className?: string
   showBackFirst?: boolean
-  onInspect?: () => void
+  onInspect?: (originEl: HTMLElement | null) => void
   showFlipButton?: boolean
 }
 
@@ -55,7 +55,7 @@ export const HoloYugiohCard: React.FC<HoloYugiohCardProps> = ({
     if (consumeDragSuppression()) return
     if (onInspect) {
       duelSfx.playHover()
-      onInspect()
+      onInspect(cardRef.current)
       return
     }
     triggerFlip()
@@ -90,7 +90,7 @@ export const HoloYugiohCard: React.FC<HoloYugiohCardProps> = ({
           !disableTilt ? 'touch-pan-y ' : ''
         }${
           interactive
-            ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-silver)]'
+            ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-primary)]'
             : ''
         }`}
       >
@@ -127,18 +127,18 @@ export const HoloYugiohCard: React.FC<HoloYugiohCardProps> = ({
       </div>
 
       {onInspect && (
-        <div className="mt-2 flex items-center justify-center gap-2">
+        <div className="mt-2.5 flex items-center justify-center gap-2">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation()
               duelSfx.playHover()
-              onInspect()
+              onInspect(cardRef.current)
             }}
             aria-label="Zoom Hero Ace Card"
-            className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] shadow-xs transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)]"
+            className="ui-pressable inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] px-3 py-1.5 text-[11px] font-medium text-[var(--color-text-secondary)] shadow-xs hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
           >
-            <ZoomIn className="h-3 w-3" />
+            <ZoomIn className="h-3.5 w-3.5" />
             <span>Zoom card</span>
           </button>
 
@@ -150,9 +150,9 @@ export const HoloYugiohCard: React.FC<HoloYugiohCardProps> = ({
                 triggerFlip()
               }}
               aria-label="Flip Ace card"
-              className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] shadow-xs transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)]"
+              className="ui-pressable inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] px-3 py-1.5 text-[11px] font-medium text-[var(--color-text-secondary)] shadow-xs hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
             >
-              <RefreshCw className="h-3 w-3" />
+              <RefreshCw className="h-3.5 w-3.5" />
               <span>Flip</span>
             </button>
           )}

@@ -21,6 +21,7 @@ import { useDuelAudio } from './hooks/useDuelAudio'
 import { useIsMobileViewport } from './hooks/useIsMobileViewport'
 import { usePhaseSwipe } from './hooks/usePhaseSwipe'
 import { useThemeMode } from './hooks/useThemeMode'
+import { captureOriginRect, MOTION_DURATION_SEC, MOTION_EASE, OriginRect, prefersReducedMotion } from './motion/tokens'
 
 const DrawPhase = lazy(() => import('./components/draw/DrawPhase'))
 const PhaseCardTray = lazy(() => import('./components/tray/PhaseCardTray'))
@@ -43,10 +44,13 @@ const NAV_PHASES: { id: PortfolioPhase; code: string; label: string; banner: str
 ]
 
 export function App() {
-  const [stage, setStage] = useState<'draw' | 'portfolio'>('draw')
+  const [activeStage, setActiveStage] = useState<'draw' | 'portfolio'>('draw')
   const [activePhase, setActivePhase] = useState<PortfolioPhase>('standby')
   const [deckFilter, setDeckFilter] = useState<DeckCategory>('projects')
-  const [selectedCard, setSelectedCard] = useState<DeckCardItem | null>(null)
+  const [selectedCardModal, setSelectedCardModal] = useState<{
+    item: DeckCardItem
+    originRect: OriginRect | null
+  } | null>(null)
   const [portfolioTourOpen, setPortfolioTourOpen] = useState(false)
   const [phaseBanner, setPhaseBanner] = useState<{
     code: string
@@ -76,20 +80,20 @@ export function App() {
   const handleEnterPortfolio = useCallback(() => {
     duelSfx.leaveSplashStage()
     setActivePhase('standby')
-    setStage('portfolio')
+    setActiveStage('portfolio')
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [])
 
   const handleReplayDraw = useCallback(() => {
-    setSelectedCard(null)
+    setSelectedCardModal(null)
     setPortfolioTourOpen(false)
-    setStage('draw')
+    setActiveStage('draw')
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [])
 
   const switchPhase = useCallback(
     (nextPhase: PortfolioPhase) => {
-      setSelectedCard(null)
+      setSelectedCardModal(null)
       setPortfolioTourOpen(false)
       setActivePhase(nextPhase)
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
@@ -108,7 +112,7 @@ export function App() {
         setPhaseBanner({ code: meta.code, banner: meta.banner, key: Date.now() })
         bannerTimerRef.current = window.setTimeout(() => {
           setPhaseBanner(null)
-        }, 780)
+        }, 720)
       }
     },
     [isMobile],
@@ -129,7 +133,7 @@ export function App() {
   const { swipeHint, clearSwipeHint, swipeHandlers } = usePhaseSwipe({
     currentIdx: currentPhaseIdx,
     phases: NAV_PHASES,
-    disabled: Boolean(selectedCard) || portfolioTourOpen,
+    disabled: Boolean(selectedCardModal) || portfolioTourOpen,
     onStep: stepPortfolioPhase,
   })
 
@@ -151,7 +155,7 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    if (stage !== 'portfolio' || activePhase !== 'standby') return
+    if (activeStage !== 'portfolio' || activePhase !== 'standby') return
     let seen = false
     try {
       seen = window.localStorage.getItem(PORTFOLIO_TOUR_KEY) === 'done'
@@ -163,7 +167,7 @@ export function App() {
       setPortfolioTourOpen(true)
     }, 600)
     return () => window.clearTimeout(timer)
-  }, [activePhase, stage])
+  }, [activePhase, activeStage])
 
   useEffect(() => {
     return () => {
@@ -172,23 +176,22 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    if (stage === 'portfolio') {
+    if (activeStage === 'portfolio') {
       duelSfx.setPhaseBgm(activePhase)
       setActiveTrackId(duelSfx.getActiveTrackId())
     }
-  }, [activePhase, setActiveTrackId, stage])
+  }, [activePhase, activeStage, setActiveTrackId])
 
   useEffect(() => {
-    if (stage === 'portfolio' && phaseContainerRef.current) {
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (prefersReduced) return
+    if (activeStage === 'portfolio' && phaseContainerRef.current) {
+      if (prefersReducedMotion()) return
       if (isMobile) {
         gsap.fromTo(
           phaseContainerRef.current,
           { opacity: 0 },
           {
             opacity: 1,
-            duration: 0.18,
+            duration: MOTION_DURATION_SEC.fast,
             ease: 'power1.out',
             clearProps: 'opacity',
           },
@@ -197,53 +200,62 @@ export function App() {
       }
       gsap.fromTo(
         phaseContainerRef.current,
-        { opacity: 0, y: 18, scale: 0.992 },
+        { opacity: 0, y: 14, scale: 0.994 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.36,
-          ease: 'power3.out',
+          duration: MOTION_DURATION_SEC.ui,
+          ease: MOTION_EASE.gsapOut,
           clearProps: 'transform',
         },
       )
     }
-  }, [activePhase, isMobile, stage])
+  }, [activePhase, activeStage, isMobile])
 
   useEffect(() => {
-    if (stage !== 'portfolio' || activePhase !== 'main') return
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) return
+    if (activeStage !== 'portfolio' || activePhase !== 'main') return
+    if (prefersReducedMotion()) return
     const slots = document.querySelectorAll('.ygo-deck-slot')
     if (slots.length === 0) return
     gsap.fromTo(
       slots,
-      { opacity: 0, y: 22, scale: 0.96 },
+      { opacity: 0, y: 18, scale: 0.96 },
       {
         opacity: 1,
         y: 0,
         scale: 1,
-        duration: 0.36,
-        stagger: 0.045,
-        ease: 'power3.out',
+        duration: MOTION_DURATION_SEC.ui,
+        stagger: MOTION_DURATION_SEC.staggerStep,
+        ease: MOTION_EASE.gsapOut,
         clearProps: 'transform',
       },
     )
-  }, [activePhase, deckFilter, stage])
+  }, [activePhase, activeStage, deckFilter])
 
   const trapCards = useMemo(() => DECK_CARDS.filter((c) => c.category === 'projects'), [])
   const spellCards = useMemo(() => DECK_CARDS.filter((c) => c.category === 'achievements'), [])
   const monsterCards = useMemo(() => DECK_CARDS.filter((c) => c.category === 'references'), [])
 
-  const openCardById = useCallback((cardId: string) => {
-    const found = DECK_CARDS.find((c) => c.id === cardId)
-    if (found) {
-      duelSfx.playHover()
-      setSelectedCard(found)
-    }
+  const handleOpenCard = useCallback((card: DeckCardItem, originEl?: HTMLElement | null) => {
+    duelSfx.playHover()
+    setSelectedCardModal({
+      item: card,
+      originRect: captureOriginRect(originEl ?? null),
+    })
   }, [])
 
-  if (stage === 'draw') {
+  const handleOpenCardById = useCallback(
+    (cardId: string, originEl?: HTMLElement | null) => {
+      const found = DECK_CARDS.find((c) => c.id === cardId)
+      if (found) {
+        handleOpenCard(found, originEl)
+      }
+    },
+    [handleOpenCard],
+  )
+
+  if (activeStage === 'draw') {
     return (
       <>
         <ThemeFlipOverlay direction={themeFlipDir} />
@@ -269,7 +281,7 @@ export function App() {
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-main)]">
+    <div className="relative flex min-h-screen flex-col bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)]">
       <DuelFieldBg variant="arena" />
       <MobileHeaderMotion resetKey={activePhase} />
       <ThemeFlipOverlay direction={themeFlipDir} />
@@ -294,7 +306,7 @@ export function App() {
       {swipeHint && (
         <div
           aria-hidden="true"
-          className={`pointer-events-none fixed top-1/2 z-50 -translate-y-1/2 rounded-[3px] border border-[var(--accent-silver)]/70 bg-[var(--bg-surface)]/92 px-3 py-1.5 font-mono-tech text-[11px] font-semibold text-[var(--text-main)] shadow-lg backdrop-blur-md ${
+          className={`pointer-events-none fixed top-1/2 z-50 -translate-y-1/2 rounded-[3px] border border-[var(--color-accent-primary)]/70 bg-[var(--color-surface-elevated)]/92 px-3 py-1.5 font-mono-tech text-[11px] font-semibold text-[var(--color-text-primary)] shadow-lg backdrop-blur-md ${
             swipeHint.dir === 'prev' ? 'left-3' : 'right-3'
           }`}
         >
@@ -306,10 +318,10 @@ export function App() {
         <div
           key={phaseBanner.key}
           aria-live="polite"
-          className="ygo-phase-banner pointer-events-none fixed left-1/2 top-16 z-40 -translate-x-1/2 rounded-[2px] border border-[var(--accent-silver)]/60 bg-[var(--bg-surface)]/92 px-5 py-1.5 shadow-md backdrop-blur-md"
+          className="ygo-phase-banner pointer-events-none fixed left-1/2 top-16 z-40 -translate-x-1/2 rounded-[2px] border border-[var(--color-accent-primary)]/60 bg-[var(--color-surface-elevated)]/92 px-5 py-1.5 shadow-md backdrop-blur-md"
         >
-          <span className="inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold tracking-[0.22em] text-[var(--text-main)] uppercase">
-            <span className="text-[var(--accent-silver)]">{phaseBanner.code}</span>
+          <span className="inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold tracking-[0.22em] text-[var(--color-text-primary)] uppercase">
+            <span className="text-[var(--color-accent-primary)]">{phaseBanner.code}</span>
             <span>{phaseBanner.banner}</span>
           </span>
         </div>
@@ -317,7 +329,7 @@ export function App() {
 
       <header
         id="portfolio-topbar"
-        className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/92 backdrop-blur-md"
+        className="sticky top-0 z-30 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-canvas)]/92 backdrop-blur-md"
       >
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3.5 py-2.5 sm:gap-4 sm:px-8 sm:py-3.5">
           <button
@@ -345,7 +357,7 @@ export function App() {
                     duelSfx.playHover()
                     setPortfolioTourOpen(true)
                   }}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)] sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-xs font-medium text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)] sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5"
                   title="Guided page tour"
                   aria-label="Start guided page tour"
                 >
@@ -356,7 +368,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={handleReplayDraw}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)] sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-xs font-medium text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)] sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5"
                   title="Return to Draw Phase (DP)"
                   aria-label="Return to Draw Phase"
                 >
@@ -405,7 +417,7 @@ export function App() {
           <Suspense fallback={null}>
             {activePhase === 'standby' && (
               <HomeSection
-                onOpenCard={openCardById}
+                onOpenCard={handleOpenCardById}
                 onGoContact={() => {
                   duelSfx.playHover()
                   switchPhase('end')
@@ -417,14 +429,14 @@ export function App() {
               <DeckSection
                 deckFilter={deckFilter}
                 onChangeFilter={setDeckFilter}
-                onSelectCard={setSelectedCard}
+                onSelectCard={handleOpenCard}
                 trapCards={trapCards}
                 spellCards={spellCards}
                 monsterCards={monsterCards}
               />
             )}
 
-            {activePhase === 'battle' && <ExperienceSection onOpenCard={openCardById} />}
+            {activePhase === 'battle' && <ExperienceSection onOpenCard={handleOpenCardById} />}
 
             {activePhase === 'main2' && <AboutSection />}
 
@@ -433,15 +445,19 @@ export function App() {
         </div>
       </main>
 
-      <footer className="relative z-10 border-t border-[var(--border-subtle)] py-5 pb-24 sm:py-6 sm:pb-24">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-1.5 px-5 text-center text-xs text-[var(--text-muted)] sm:flex-row sm:gap-2 sm:px-8 sm:text-left">
+      <footer className="relative z-10 border-t border-[var(--color-border-subtle)] py-5 pb-24 sm:py-6 sm:pb-24">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-1.5 px-5 text-center text-xs text-[var(--color-text-muted)] sm:flex-row sm:gap-2 sm:px-8 sm:text-left">
           <span>{PROFILE.fullName}</span>
           <span>@MichaelHans32116 &amp; @hans32116</span>
         </div>
       </footer>
 
       <Suspense fallback={null}>
-        <DeckCardModal item={selectedCard} onClose={() => setSelectedCard(null)} />
+        <DeckCardModal
+          item={selectedCardModal?.item ?? null}
+          originRect={selectedCardModal?.originRect ?? null}
+          onClose={() => setSelectedCardModal(null)}
+        />
         <DuelGuideTour
           open={portfolioTourOpen}
           steps={TOUR_STEPS_BY_PHASE[activePhase]}

@@ -27,9 +27,9 @@ export const LogoSplashOverlay: React.FC<LogoSplashOverlayProps> = ({ leaving, o
           >
             <defs>
               <linearGradient id="ygoFlameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="var(--logo-flame-top)" />
-                <stop offset="55%" stopColor="var(--logo-flame-mid)" />
-                <stop offset="100%" stopColor="var(--logo-flame-dark)" />
+                <stop offset="0%" stopColor="var(--color-brand-flame-top)" />
+                <stop offset="55%" stopColor="var(--color-brand-flame-mid)" />
+                <stop offset="100%" stopColor="var(--color-brand-flame-dark)" />
               </linearGradient>
               <linearGradient id="ygoSilverRim" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#f8fafc" />
@@ -40,7 +40,7 @@ export const LogoSplashOverlay: React.FC<LogoSplashOverlayProps> = ({ leaving, o
             <polygon
               points="24,96 76,34 114,56 168,14 218,52 280,10 342,52 392,14 446,56 484,34 536,96 474,116 502,156 402,130 342,162 280,126 218,162 158,130 58,156 86,116"
               fill="url(#ygoFlameGrad)"
-              stroke="var(--logo-stroke)"
+              stroke="var(--color-brand-stroke)"
               strokeWidth="8"
               strokeLinejoin="miter"
             />
@@ -57,7 +57,7 @@ export const LogoSplashOverlay: React.FC<LogoSplashOverlayProps> = ({ leaving, o
             <span
               className="relative select-none px-4 text-center text-[clamp(1.65rem,6.2vw,3.1rem)] font-black tracking-[0.06em] uppercase"
               style={{
-                fontFamily: 'var(--font-ygo-title)',
+                fontFamily: 'var(--font-family-card-title)',
                 color: '#f8fafc',
                 WebkitTextStroke: '1.8px #111111',
                 textShadow:

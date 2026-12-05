@@ -18,9 +18,9 @@ export const YgoBrandEmblem: React.FC<YgoBrandEmblemProps> = ({ className = '' }
     >
       <defs>
         <linearGradient id={flameId} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="var(--logo-flame-top)" />
-          <stop offset="55%" stopColor="var(--logo-flame-mid)" />
-          <stop offset="100%" stopColor="var(--logo-flame-dark)" />
+          <stop offset="0%" stopColor="var(--color-brand-flame-top)" />
+          <stop offset="55%" stopColor="var(--color-brand-flame-mid)" />
+          <stop offset="100%" stopColor="var(--color-brand-flame-dark)" />
         </linearGradient>
         <linearGradient id={rimId} x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#f8fafc" />
@@ -37,7 +37,7 @@ export const YgoBrandEmblem: React.FC<YgoBrandEmblemProps> = ({ className = '' }
       <polygon
         points="8,36 32,12 52,22 76,6 102,20 150,4 198,20 224,6 248,22 268,12 292,36 264,46 276,64 222,52 192,68 150,52 108,68 78,52 24,64 36,46"
         fill={`url(#${flameId})`}
-        stroke="var(--logo-stroke)"
+        stroke="var(--color-brand-stroke)"
         strokeWidth="4.5"
         strokeLinejoin="miter"
       />
@@ -53,7 +53,7 @@ export const YgoBrandEmblem: React.FC<YgoBrandEmblemProps> = ({ className = '' }
         x="150"
         y="43"
         textAnchor="middle"
-        fontFamily="var(--font-ygo-title)"
+        fontFamily="var(--font-family-card-title)"
         fontSize="24"
         fontWeight="900"
         letterSpacing="1.6"

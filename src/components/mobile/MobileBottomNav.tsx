@@ -346,7 +346,7 @@ export function MobileBottomNav({ activePhase, theme, onSelectPhase }: MobileBot
               duelSfx.playHover()
               setHandOpen(true)
             }}
-            className="group relative touch-none select-none pr-1.5 pt-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-silver)]"
+            className="group relative touch-none select-none pr-1.5 pt-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-primary)]"
           >
             {/* Layered stacked mini Yu-Gi-Oh! card backs peeking behind */}
             <span

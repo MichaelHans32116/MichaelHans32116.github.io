@@ -60,7 +60,7 @@ function findTemplateUrl(category: CardCategory): string | undefined {
 
 interface DeckCardProps {
   item: DeckCardItem
-  onClick?: () => void
+  onClick?: (originEl: HTMLElement | null) => void
   className?: string
   disableTilt?: boolean
 }
@@ -85,7 +85,7 @@ export const DeckCard: React.FC<DeckCardProps> = ({
   const handleClick = () => {
     if (consumeDragSuppression() || !onClick) return
     duelSfx.playHover()
-    onClick()
+    onClick(cardRef.current)
   }
 
   const renderBadgeArt = () => {
@@ -177,9 +177,9 @@ export const DeckCard: React.FC<DeckCardProps> = ({
         }}
         aria-label={onClick ? `Inspect ${item.title}` : item.title}
         className={`${disableTilt ? '' : 'holo-card touch-pan-y '}relative aspect-[59/86] w-full select-none overflow-hidden rounded-[2px] ${
-          onClick ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-silver)]' : ''
+          onClick ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-primary)]' : ''
         }`}
-        style={{ boxShadow: 'var(--card-shadow)' }}
+        style={{ boxShadow: 'var(--shadow-card-resting)' }}
       >
         {/* PRIORITY 1: Hans's exact downloaded Cardmaker PNG (pure image, crisp responsive srcSet) */}
         {customUrl && (

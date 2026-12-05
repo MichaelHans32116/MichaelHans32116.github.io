@@ -3,31 +3,39 @@
 }
 
 .holo-card {
-  --pointer-x: 50%;
-  --pointer-y: 50%;
-  --bg-x: 50%;
-  --bg-y: 50%;
-  --rotate-x: 0deg;
-  --rotate-y: 0deg;
-  --holo-opacity: 0;
-  --card-scale: 1;
+  --card-pointer-x: 50%;
+  --card-pointer-y: 50%;
+  --card-foil-x: 50%;
+  --card-foil-y: 50%;
+  --card-tilt-x: 0deg;
+  --card-tilt-y: 0deg;
+  --card-holo-opacity: 0;
+  --card-hover-scale: 1;
   container-type: inline-size;
   border-radius: 2px;
   transform: none;
   will-change: auto;
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+  transition:
+    transform var(--motion-duration-ui) var(--motion-ease-out),
+    box-shadow var(--motion-duration-ui) ease;
 }
 
 .holo-card[data-interacting='true'] {
-  --card-scale: 1.025;
+  --card-hover-scale: 1.025;
   transform-style: preserve-3d;
-  transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y)) scale(var(--card-scale));
+  transform: rotateX(var(--card-tilt-x)) rotateY(var(--card-tilt-y)) scale(var(--card-hover-scale));
   will-change: transform;
-  transition: transform 60ms linear, box-shadow 180ms ease;
+  transition: transform 60ms linear, box-shadow var(--motion-duration-fast) ease;
+}
+
+.holo-card:active {
+  --card-hover-scale: 0.985;
+  transform: scale(var(--card-hover-scale));
+  transition: transform var(--motion-duration-instant) var(--motion-ease-out);
 }
 
 .holo-flipper {
-  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--motion-duration-cinematic) var(--motion-ease-out);
   will-change: auto;
 }
 
@@ -56,7 +64,7 @@
 
 .holo-shine {
   pointer-events: none;
-  opacity: var(--holo-opacity);
+  opacity: var(--card-holo-opacity);
   transition: opacity 240ms ease;
   background-image:
     repeating-linear-gradient(
@@ -76,17 +84,17 @@
       transparent 6px
     );
   background-size: 240% 240%, 100% 100%;
-  background-position: var(--bg-x) var(--bg-y), 50% 50%;
+  background-position: var(--card-foil-x) var(--card-foil-y), 50% 50%;
   mix-blend-mode: color-dodge;
   filter: brightness(0.95) contrast(1.22);
 }
 
 .holo-glare {
   pointer-events: none;
-  opacity: calc(var(--holo-opacity) * 0.82);
+  opacity: calc(var(--card-holo-opacity) * 0.82);
   transition: opacity 240ms ease;
   background: radial-gradient(
-    farthest-corner circle at var(--pointer-x) var(--pointer-y),
+    farthest-corner circle at var(--card-pointer-x) var(--card-pointer-y),
     rgba(255, 255, 255, 0.44) 0%,
     rgba(255, 244, 214, 0.16) 28%,
     rgba(0, 0, 0, 0.16) 82%
@@ -102,7 +110,7 @@
   border-radius: 2px;
   padding: 3.1cqi;
   background: linear-gradient(155deg, #3c3f48 0%, #24272f 50%, #17191f 100%);
-  font-family: var(--font-ygo-body);
+  font-family: var(--font-family-card-body);
 }
 
 .ygo-real-inner {
@@ -153,7 +161,7 @@
 }
 
 .ygo-card-title {
-  font-family: var(--font-ygo-title);
+  font-family: var(--font-family-card-title);
   font-size: 5.3cqi;
   line-height: 1.05;
   font-weight: 800;
@@ -226,7 +234,7 @@
 }
 
 .ygo-st-badge {
-  font-family: var(--font-ygo-title);
+  font-family: var(--font-family-card-title);
   font-size: 3.7cqi;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -253,7 +261,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.8cqi 3.8%;
-  font-family: var(--font-sans);
+  font-family: var(--font-family-sans);
   font-size: 2.7cqi;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.88);
@@ -274,7 +282,7 @@
 }
 
 .ygo-lore-type {
-  font-family: var(--font-ygo-title);
+  font-family: var(--font-family-card-title);
   font-size: 3.3cqi;
   font-weight: 800;
   letter-spacing: 0.01em;
@@ -282,7 +290,7 @@
 }
 
 .ygo-lore-text {
-  font-family: var(--font-ygo-body);
+  font-family: var(--font-family-card-body);
   font-size: 3.75cqi;
   line-height: 1.22;
   font-weight: 600;
@@ -298,7 +306,7 @@
   border-top: 0.45cqi solid #4e3b28;
   padding-top: 0.7cqi;
   margin-top: 0.6cqi;
-  font-family: var(--font-ygo-title);
+  font-family: var(--font-family-card-title);
   font-size: 3.4cqi;
   font-weight: 800;
   color: #14110f;

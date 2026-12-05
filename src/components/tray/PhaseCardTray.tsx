@@ -216,7 +216,7 @@ export function PhaseCardTray({
               })
             }}
             aria-expanded={isOpen}
-            className={`pointer-events-auto group relative inline-flex items-center gap-2 rounded-t-[4px] border border-b-0 px-3.5 py-2 text-xs font-semibold tracking-wide backdrop-blur-md transition-all duration-200 sm:gap-3 sm:px-9 sm:py-3 sm:text-sm ${
+            className={`ui-pressable pointer-events-auto group relative inline-flex items-center gap-2 rounded-t-[4px] border border-b-0 px-3.5 py-2 text-xs font-semibold tracking-wide backdrop-blur-md sm:gap-3 sm:px-9 sm:py-3 sm:text-sm ${
               isLight
                 ? 'border-[#94a3b8] bg-[#ffffff]/96 text-[#181a1f] shadow-[0_-8px_24px_rgba(15,23,42,0.12)] hover:border-[#475569] hover:bg-[#f8fafc]'
                 : 'border-[#94a3b8]/70 bg-[#0d1322]/96 text-slate-100 shadow-[0_-8px_24px_rgba(0,0,0,0.28)] hover:border-[#f1f5f9] hover:bg-[#131b30]'
@@ -375,8 +375,8 @@ export function PhaseCardTray({
                           tabIndex={isOpen ? 0 : -1}
                           onClick={() => commitPhase(item)}
                           onMouseEnter={() => setHighlightedIdx(cardIndex)}
-                          style={{ animationDelay: `${sliceIdx * 45}ms` }}
-                          className={`ygo-card-deal-in group relative flex w-[min(156px,46vw)] shrink-0 flex-col overflow-hidden rounded-[2px] border text-left transition-all duration-200 sm:w-[148px] lg:w-[158px] ${cardStateClass}`}
+                          style={{ animationDelay: `${sliceIdx * 40}ms` }}
+                          className={`ygo-card-deal-in ui-pressable group relative flex w-[min(156px,46vw)] shrink-0 flex-col overflow-hidden rounded-[2px] border text-left sm:w-[148px] lg:w-[158px] ${cardStateClass}`}
                         >
                           <PhaseCardVisual
                             item={item}

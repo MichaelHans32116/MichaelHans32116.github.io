@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { MOTION_DURATION_SEC, MOTION_EASE } from '../../motion/tokens'
 import { PhaseCardItem, PortfolioPhase } from './phaseCards'
 import { PhaseCardVisual } from './PhaseCardVisual'
 
@@ -33,6 +34,7 @@ export function PhaseTransitionPortal({
   const irisOverlayRef = useRef<SVGSVGElement>(null)
   const irisMaskCircleRef = useRef<SVGCircleElement>(null)
   const irisRingRef = useRef<SVGCircleElement>(null)
+  const activeTimelineRef = useRef<gsap.core.Timeline | null>(null)
   const onSelectPhaseRef = useRef(onSelectPhase)
   const onReplayDrawRef = useRef(onReplayDraw)
   const onDoneRef = useRef(onDone)
@@ -67,53 +69,72 @@ export function PhaseTransitionPortal({
     const maxR = Math.ceil(Math.hypot(centerX, centerY)) + 20
     const dx = centerX - (startRect.left + startRect.width / 2)
     const dy = centerY - (startRect.top + startRect.height / 2)
-    const targetScale = Math.min(1.9, (vh * 0.48) / Math.max(180, startRect.height))
+    const arcMidX = dx * 0.45
+    const arcMidY = dy * 0.55 - 44
+    const arcBankZ = Math.max(-9, Math.min(9, -dx * 0.02))
+    const targetScale = Math.min(1.82, (vh * 0.44) / Math.max(180, startRect.height))
 
     gsap.set(dimEl, { opacity: 0 })
-    gsap.set(raysEl, { opacity: 0, scale: 0.65 })
-    gsap.set(cardEl, { x: 0, y: 0, scale: 1, opacity: 1 })
+    gsap.set(raysEl, { opacity: 0, scale: 0.7 })
+    gsap.set(cardEl, { x: 0, y: 0, scale: 1, rotateZ: 0, opacity: 1 })
     gsap.set(irisEl, { opacity: 0 })
     gsap.set([maskCircleEl, ringEl], { attr: { r: 0 } })
     gsap.set(ringEl, { opacity: 0 })
 
-    let switched = false
+    let phaseSwitched = false
     const tl = gsap.timeline({
       onComplete: () => {
+        activeTimelineRef.current = null
         onDoneRef.current()
       },
     })
+    activeTimelineRef.current = tl
 
-    tl.to(dimEl, { opacity: 1, duration: 0.28, ease: 'power2.out' }, 0)
-      .to(raysEl, { opacity: 1, scale: 1, duration: 0.38, ease: 'power2.out' }, 0.08)
+    // Doherty Threshold (< 400ms): arc flight (~0.22s) -> immediate switch (~0.24s) -> fast iris reveal
+    tl.to(dimEl, { opacity: 0.9, duration: MOTION_DURATION_SEC.fast, ease: MOTION_EASE.gsapOut }, 0)
+      .to(raysEl, { opacity: 1, scale: 1, duration: 0.2, ease: MOTION_EASE.gsapOut }, 0.02)
       .to(
         cardEl,
         {
-          x: dx,
-          y: dy,
-          scale: targetScale,
-          duration: 0.42,
-          ease: 'back.out(1.26)',
+          keyframes: [
+            {
+              x: arcMidX,
+              y: arcMidY,
+              scale: 1 + (targetScale - 1) * 0.56,
+              rotateZ: arcBankZ,
+              duration: 0.11,
+              ease: 'power2.out',
+            },
+            {
+              x: dx,
+              y: dy,
+              scale: targetScale,
+              rotateZ: 0,
+              duration: 0.11,
+              ease: MOTION_EASE.gsapSpring,
+            },
+          ],
         },
         0,
       )
-      .to(cardEl, { duration: 0.14 })
-      .to(cardEl, { scale: 2.65, opacity: 0, duration: 0.25, ease: 'power2.in' }, 'seal')
-      .to(raysEl, { opacity: 0, scale: 1.35, duration: 0.24, ease: 'power2.in' }, 'seal')
-      .to(irisEl, { opacity: 1, duration: 0.22, ease: 'power2.inOut' }, 'seal')
+      .to(cardEl, { scale: 2.15, opacity: 0, duration: 0.14, ease: MOTION_EASE.gsapAnticipate }, 'seal')
+      .to(raysEl, { opacity: 0, scale: 1.25, duration: 0.14, ease: MOTION_EASE.gsapAnticipate }, 'seal')
+      .to(irisEl, { opacity: 1, duration: 0.12, ease: MOTION_EASE.gsapInOut }, 'seal')
       .call(() => {
-        if (switched) return
-        switched = true
+        if (phaseSwitched) return
+        phaseSwitched = true
         if (item.id === 'draw') onReplayDrawRef.current()
         else onSelectPhaseRef.current(item.id)
       })
       .set(dimEl, { opacity: 0 })
       .set(ringEl, { opacity: 0.95 })
-      .to([maskCircleEl, ringEl], { attr: { r: maxR }, duration: 0.56, ease: 'power3.inOut' }, 'iris')
-      .to(ringEl, { opacity: 0, duration: 0.42, ease: 'power2.out' }, 'iris+=0.14')
+      .to([maskCircleEl, ringEl], { attr: { r: maxR }, duration: 0.22, ease: MOTION_EASE.gsapInOut }, 'iris')
+      .to(ringEl, { opacity: 0, duration: 0.16, ease: MOTION_EASE.gsapOut }, 'iris+=0.06')
 
     return () => {
       tl.kill()
-      if (!switched) {
+      activeTimelineRef.current = null
+      if (!phaseSwitched) {
         if (item.id === 'draw') onReplayDrawRef.current()
         else onSelectPhaseRef.current(item.id)
       }
@@ -123,7 +144,14 @@ export function PhaseTransitionPortal({
   if (!transition) return null
 
   return (
-    <div ref={portalRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[70]">
+    <div
+      ref={portalRef}
+      aria-hidden="true"
+      onClick={() => {
+        activeTimelineRef.current?.progress(1)
+      }}
+      className="pointer-events-auto fixed inset-0 z-[70] cursor-pointer"
+    >
       <div ref={dimRef} className="absolute inset-0 bg-black/55 backdrop-blur-[2px]" />
 
       <svg

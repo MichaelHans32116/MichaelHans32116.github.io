@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, RefreshCw, RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { duelSfx } from '../audio'
+import { computeOriginCssPercent, OriginRect } from '../motion/tokens'
 import '../styles/lightbox.css'
 
 export interface LightboxImageItem {
@@ -15,6 +16,7 @@ interface ZoomLightboxProps {
   open: boolean
   items: LightboxImageItem[]
   initialIndex?: number
+  originRect?: OriginRect | null
   onClose: () => void
 }
 
@@ -25,13 +27,35 @@ function clampScale(next: number): number {
   return Math.max(MIN_SCALE, Math.min(MAX_SCALE, Math.round(next * 100) / 100))
 }
 
+function getOffsetBounds(scale: number, vw: number, vh: number) {
+  if (scale <= 1.01) return { maxX: 0, maxY: 0 }
+  return {
+    maxX: Math.max(120, ((scale - 1) * Math.min(vw, 900)) / 2 + 80),
+    maxY: Math.max(120, ((scale - 1) * Math.min(vh, 720)) / 2 + 80),
+  }
+}
+
 function clampOffset(x: number, y: number, scale: number, vw: number, vh: number) {
   if (scale <= 1.01) return { x: 0, y: 0 }
-  const maxX = Math.max(120, ((scale - 1) * Math.min(vw, 900)) / 2 + 80)
-  const maxY = Math.max(120, ((scale - 1) * Math.min(vh, 720)) / 2 + 80)
+  const { maxX, maxY } = getOffsetBounds(scale, vw, vh)
   return {
     x: Math.max(-maxX, Math.min(maxX, x)),
     y: Math.max(-maxY, Math.min(maxY, y)),
+  }
+}
+
+function applyRubberBand(value: number, limit: number): number {
+  if (Math.abs(value) <= limit) return value
+  const sign = value < 0 ? -1 : 1
+  return sign * (limit + (Math.abs(value) - limit) * 0.28)
+}
+
+function rubberBandOffset(x: number, y: number, scale: number, vw: number, vh: number) {
+  if (scale <= 1.01) return { x: 0, y: 0 }
+  const { maxX, maxY } = getOffsetBounds(scale, vw, vh)
+  return {
+    x: applyRubberBand(x, maxX),
+    y: applyRubberBand(y, maxY),
   }
 }
 
@@ -43,6 +67,7 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
   open,
   items,
   initialIndex = 0,
+  originRect = null,
   onClose,
 }) => {
   const [index, setIndex] = useState(initialIndex)
@@ -136,6 +161,11 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
   const current = items[index] ?? items[0]
   const displaySrc = flipped && current.flipSrc ? current.flipSrc : current.src
   const pct = Math.round(scale * 100)
+  const { originX, originY } = computeOriginCssPercent(
+    originRect,
+    typeof window !== 'undefined' ? window.innerWidth : 1440,
+    typeof window !== 'undefined' ? window.innerHeight : 900,
+  )
 
   const handleToggleDoubleZoom = () => {
     duelSfx.playHover()
@@ -184,7 +214,7 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
               updateScale(scale - 0.5)
             }}
             aria-label="Zoom out"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-white/15 bg-white/10 text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-35"
+            className="ui-pressable inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-white/15 bg-white/10 text-white hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-35"
           >
             <ZoomOut className="h-4 w-4" />
           </button>
@@ -193,7 +223,7 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
             type="button"
             onClick={() => updateScale(1)}
             aria-label="Reset zoom to 100%"
-            className="min-w-[50px] rounded-[2px] border border-white/15 bg-white/10 px-2 py-1 text-center font-mono-tech text-[11px] font-semibold text-white transition hover:bg-white/20"
+            className="ui-pressable min-w-[54px] h-10 rounded-[2px] border border-white/15 bg-white/10 px-2.5 text-center font-mono-tech text-[11px] font-semibold text-white hover:bg-white/20"
           >
             {pct}%
           </button>
@@ -206,7 +236,7 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
               updateScale(scale + 0.5)
             }}
             aria-label="Zoom in"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-white/15 bg-white/10 text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-35"
+            className="ui-pressable inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-white/15 bg-white/10 text-white hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-35"
           >
             <ZoomIn className="h-4 w-4" />
           </button>
@@ -219,7 +249,7 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
                 updateScale(1)
               }}
               aria-label="Reset zoom"
-              className="hidden h-8 items-center gap-1 rounded-[2px] border border-white/15 bg-white/10 px-2.5 text-xs font-medium text-white transition hover:bg-white/20 sm:inline-flex"
+              className="ui-pressable hidden h-10 items-center gap-1 rounded-[2px] border border-white/15 bg-white/10 px-3 text-xs font-medium text-white hover:bg-white/20 sm:inline-flex"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset</span>
@@ -234,7 +264,7 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
                 setFlipped((prev) => !prev)
               }}
               aria-label="Flip card"
-              className="inline-flex h-8 items-center gap-1.5 rounded-[2px] border border-white/20 bg-white/12 px-2.5 text-xs font-medium text-white transition hover:bg-white/22"
+              className="ui-pressable inline-flex h-10 items-center gap-1.5 rounded-[2px] border border-white/20 bg-white/12 px-3 text-xs font-medium text-white hover:bg-white/22"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{flipped ? 'Front' : 'Flip'}</span>
@@ -248,7 +278,7 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
               onClose()
             }}
             aria-label="Close zoom viewer"
-            className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-white/20 bg-white/14 text-white transition hover:bg-white/25"
+            className="ui-pressable ml-1 inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-white/20 bg-white/14 text-white hover:bg-white/25"
           >
             <X className="h-4 w-4" />
           </button>
@@ -280,7 +310,7 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
           const dx = e.clientX - dragStartRef.current.x
           const dy = e.clientY - dragStartRef.current.y
           setOffset(
-            clampOffset(
+            rubberBandOffset(
               dragStartRef.current.origX + dx,
               dragStartRef.current.origY + dy,
               scale,
@@ -292,10 +322,12 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
         onPointerUp={() => {
           dragStartRef.current = null
           setDragging(false)
+          setOffset((prev) => clampOffset(prev.x, prev.y, scale, window.innerWidth, window.innerHeight))
         }}
         onPointerCancel={() => {
           dragStartRef.current = null
           setDragging(false)
+          setOffset((prev) => clampOffset(prev.x, prev.y, scale, window.innerWidth, window.innerHeight))
         }}
         onTouchStart={(e) => {
           if (e.touches.length === 2) {
@@ -339,7 +371,7 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
             const dx = t.clientX - dragStartRef.current.x
             const dy = t.clientY - dragStartRef.current.y
             setOffset(
-              clampOffset(
+              rubberBandOffset(
                 dragStartRef.current.origX + dx,
                 dragStartRef.current.origY + dy,
                 scale,
@@ -353,7 +385,9 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
           pinchStartRef.current = null
           dragStartRef.current = null
           setDragging(false)
+          setOffset((prev) => clampOffset(prev.x, prev.y, scale, window.innerWidth, window.innerHeight))
         }}
+        style={{ '--origin-x': originX, '--origin-y': originY } as React.CSSProperties}
         className={`zoom-lightbox-stage zoom-lightbox-enter relative flex min-h-0 flex-1 items-center justify-center overflow-hidden p-3 sm:p-8 ${
           scale > 1.01 ? (dragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-zoom-in'
         }`}
@@ -368,7 +402,7 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
           }}
           style={{
             transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
-            transition: dragging ? 'none' : 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
+            transition: dragging ? 'none' : 'transform var(--motion-duration-ui) var(--motion-ease-spring)',
           }}
           className="card-crisp-img max-h-[82dvh] max-w-[94vw] rounded-[2px] object-contain shadow-[0_24px_70px_rgba(0,0,0,0.7)] select-none sm:max-h-[84dvh] sm:max-w-[88vw]"
           draggable={false}

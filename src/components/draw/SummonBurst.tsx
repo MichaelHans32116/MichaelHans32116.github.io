@@ -33,8 +33,8 @@ export const SummonBurst: React.FC<SummonBurstProps> = ({ burstKey }) => {
               height: `${spark.size}px`,
               backgroundColor: spark.color,
               boxShadow: `0 0 10px ${spark.color}`,
-              '--spark-angle': spark.angle,
-              '--spark-dist': spark.dist,
+              '--burst-spark-angle': spark.angle,
+              '--burst-spark-distance': spark.dist,
             } as React.CSSProperties
           }
         />

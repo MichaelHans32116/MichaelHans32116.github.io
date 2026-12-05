@@ -17,22 +17,28 @@ export const TurnBannerOverlay: React.FC<TurnBannerOverlayProps> = ({ leaving, t
           className="ygo-turn-line h-[1.5px] w-full"
           style={{
             background:
-              'linear-gradient(90deg, transparent 0%, var(--accent-silver) 28%, var(--accent-silver-bright) 50%, var(--accent-silver) 72%, transparent 100%)',
+              'linear-gradient(90deg, transparent 0%, var(--color-accent-primary) 28%, var(--color-accent-bright) 50%, var(--color-accent-primary) 72%, transparent 100%)',
           }}
         />
 
-        <div className="relative flex items-center justify-center overflow-hidden px-3 py-1">
+        <div
+          className={`relative flex items-center justify-center overflow-hidden px-5 py-1.5 ${
+            theme === 'light'
+              ? 'rounded-[4px] bg-[#0b101d]/76 shadow-[0_14px_34px_rgba(15,23,42,0.34)]'
+              : ''
+          }`}
+        >
           <h1
             className="ygo-turn-text relative select-none text-center text-[clamp(2.1rem,7.8vw,4rem)] font-black uppercase"
             style={{
-              fontFamily: 'var(--font-ygo-title)',
+              fontFamily: 'var(--font-family-card-title)',
               background: 'linear-gradient(180deg, #ffffff 0%, #e2e8f0 48%, #94a3b8 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               filter:
                 theme === 'dark'
                   ? 'drop-shadow(0 3px 0 #05070d) drop-shadow(0 0 22px rgba(226,232,240,0.42))'
-                  : 'drop-shadow(0 2px 0 rgba(15,23,42,0.72)) drop-shadow(0 8px 20px rgba(15,23,42,0.22))',
+                  : 'drop-shadow(0 2px 0 rgba(5,7,13,0.9)) drop-shadow(0 6px 18px rgba(0,0,0,0.45))',
             }}
           >
             YOUR TURN!
@@ -45,7 +51,7 @@ export const TurnBannerOverlay: React.FC<TurnBannerOverlayProps> = ({ leaving, t
           className="ygo-turn-line h-[1.5px] w-full"
           style={{
             background:
-              'linear-gradient(90deg, transparent 0%, var(--accent-silver) 28%, var(--accent-silver-bright) 50%, var(--accent-silver) 72%, transparent 100%)',
+              'linear-gradient(90deg, transparent 0%, var(--color-accent-primary) 28%, var(--color-accent-bright) 50%, var(--color-accent-primary) 72%, transparent 100%)',
           }}
         />
       </div>

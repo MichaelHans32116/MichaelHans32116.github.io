@@ -86,71 +86,71 @@ export const ContactSection: React.FC = () => {
       <div className="grid gap-7 sm:gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
         <div className="space-y-5 sm:space-y-6">
           <div className="space-y-2.5 sm:space-y-3">
-            <p className="font-mono-tech text-[11px] font-semibold tracking-[0.16em] text-[var(--accent-silver)] uppercase">
+            <p className="font-mono-tech text-[11px] font-semibold tracking-[0.16em] text-[var(--color-accent-primary)] uppercase">
               END PHASE
             </p>
-            <h1 className="font-editorial text-[2rem] leading-tight text-[var(--text-main)] sm:text-[42px]">
+            <h1 className="font-editorial text-[2rem] leading-tight text-[var(--color-text-primary)] sm:text-[42px]">
               Your turn. Let&rsquo;s build.
             </h1>
-            <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="max-w-md text-sm leading-relaxed text-[var(--color-text-secondary)]">
               Looking for a 600-hour OJT intern or help on a web or backend system? Send a message here and I&rsquo;ll get back to you.
             </p>
-            <div className="space-y-0.5 font-mono-tech text-xs text-[var(--text-muted)]">
+            <div className="space-y-0.5 font-mono-tech text-xs text-[var(--color-text-muted)]">
               <p>{PROFILE.ojtWindow}</p>
               <p>{PROFILE.location}</p>
             </div>
           </div>
 
-          <div className="space-y-3 border-t border-[var(--border-subtle)] pt-5 text-sm">
-            <div className="flex items-center gap-3 text-[var(--text-main)]">
-              <Github className="h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
+          <div className="space-y-3 border-t border-[var(--color-border-subtle)] pt-5 text-sm">
+            <div className="flex items-center gap-3 text-[var(--color-text-primary)]">
+              <Github className="h-4 w-4 shrink-0 text-[var(--color-text-secondary)]" />
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span>GitHub:</span>
                 <a
                   href={PROFILE.githubMain}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono-tech text-xs font-medium underline decoration-[var(--border-hover)] underline-offset-4 hover:decoration-[var(--accent-silver)]"
+                  className="font-mono-tech text-xs font-medium underline decoration-[var(--color-border-hover)] underline-offset-4 hover:decoration-[var(--color-accent-primary)]"
                 >
                   @MichaelHans32116
                 </a>
-                <span className="text-[var(--text-muted)]">/</span>
+                <span className="text-[var(--color-text-muted)]">/</span>
                 <a
                   href={PROFILE.githubAlt}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono-tech text-xs font-medium underline decoration-[var(--border-hover)] underline-offset-4 hover:decoration-[var(--accent-silver)]"
+                  className="font-mono-tech text-xs font-medium underline decoration-[var(--color-border-hover)] underline-offset-4 hover:decoration-[var(--color-accent-primary)]"
                 >
                   @hans32116
                 </a>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 text-[var(--text-main)]">
-              <Linkedin className="h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
+            <div className="flex items-center gap-3 text-[var(--color-text-primary)]">
+              <Linkedin className="h-4 w-4 shrink-0 text-[var(--color-text-secondary)]" />
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 underline decoration-[var(--border-hover)] underline-offset-4 hover:decoration-[var(--accent-silver)]"
+                className="inline-flex items-center gap-1.5 underline decoration-[var(--color-border-hover)] underline-offset-4 hover:decoration-[var(--color-accent-primary)]"
               >
                 <span>LinkedIn: {PROFILE.shortName}</span>
-                <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
+                <ExternalLink className="h-3 w-3 text-[var(--color-text-muted)]" />
               </a>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 text-[var(--text-main)] sm:gap-3">
-              <Mail className="h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
+            <div className="flex flex-wrap items-center gap-2.5 text-[var(--color-text-primary)] sm:gap-3">
+              <Mail className="h-4 w-4 shrink-0 text-[var(--color-text-secondary)]" />
               <a
                 href={`mailto:${PROFILE.emailPersonal}`}
-                className="break-all font-mono-tech text-xs font-medium underline decoration-[var(--border-hover)] underline-offset-4 hover:decoration-[var(--accent-silver)]"
+                className="break-all font-mono-tech text-xs font-medium underline decoration-[var(--color-border-hover)] underline-offset-4 hover:decoration-[var(--color-accent-primary)]"
               >
                 {PROFILE.emailPersonal}
               </a>
               <button
                 type="button"
                 onClick={() => copyValue('email', PROFILE.emailPersonal)}
-                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)]"
+                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
               >
                 {copiedField === 'email' ? (
                   <Check className="h-3 w-3 text-emerald-600" />
@@ -161,11 +161,11 @@ export const ContactSection: React.FC = () => {
               </button>
             </div>
 
-            <div className="flex items-center gap-3 text-[var(--text-main)]">
-              <Phone className="h-4 w-4 shrink-0 text-[var(--accent-silver)]" />
+            <div className="flex items-center gap-3 text-[var(--color-text-primary)]">
+              <Phone className="h-4 w-4 shrink-0 text-[var(--color-accent-primary)]" />
               <a
                 href={`tel:${PROFILE.phoneTel}`}
-                className="font-mono-tech text-xs font-medium underline decoration-[var(--border-hover)] underline-offset-4 hover:decoration-[var(--accent-silver)]"
+                className="font-mono-tech text-xs font-medium underline decoration-[var(--color-border-hover)] underline-offset-4 hover:decoration-[var(--color-accent-primary)]"
               >
                 {PROFILE.phone}
               </a>
@@ -176,7 +176,7 @@ export const ContactSection: React.FC = () => {
                 href={PROFILE.resumeUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-main)] transition hover:border-[var(--border-hover)]"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] px-4 py-2 text-xs font-semibold text-[var(--color-text-primary)] transition hover:border-[var(--color-border-hover)]"
               >
                 <FileDown className="h-3.5 w-3.5" />
                 <span>Resume PDF</span>
@@ -188,12 +188,12 @@ export const ContactSection: React.FC = () => {
         <form
           id="tour-contact-form"
           onSubmit={handleSendContactMessage}
-          className="space-y-4 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-7"
+          className="space-y-4 rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] p-4 sm:p-7"
         >
           <div className="space-y-1.5">
             <label
               htmlFor="contact-name"
-              className="block font-mono-tech text-xs font-medium text-[var(--text-secondary)]"
+              className="block font-mono-tech text-xs font-medium text-[var(--color-text-secondary)]"
             >
               Name
             </label>
@@ -203,14 +203,14 @@ export const ContactSection: React.FC = () => {
               value={contactName}
               onChange={(e) => setContactName(e.target.value)}
               placeholder="Your name..."
-              className="w-full rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-muted)]/55 px-3.5 py-2.5 text-base text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-silver)] focus:outline-none sm:text-sm"
+              className="w-full rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/55 px-3.5 py-2.5 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent-primary)] focus:outline-none sm:text-sm"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="contact-email"
-              className="block font-mono-tech text-xs font-medium text-[var(--text-secondary)]"
+              className="block font-mono-tech text-xs font-medium text-[var(--color-text-secondary)]"
             >
               Email
             </label>
@@ -220,14 +220,14 @@ export const ContactSection: React.FC = () => {
               value={contactEmail}
               onChange={(e) => setContactEmail(e.target.value)}
               placeholder="Your email..."
-              className="w-full rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-muted)]/55 px-3.5 py-2.5 text-base text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-silver)] focus:outline-none sm:text-sm"
+              className="w-full rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/55 px-3.5 py-2.5 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent-primary)] focus:outline-none sm:text-sm"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="contact-message"
-              className="block font-mono-tech text-xs font-medium text-[var(--text-secondary)]"
+              className="block font-mono-tech text-xs font-medium text-[var(--color-text-secondary)]"
             >
               Message
             </label>
@@ -237,7 +237,7 @@ export const ContactSection: React.FC = () => {
               value={contactMessage}
               onChange={(e) => setContactMessage(e.target.value)}
               placeholder="Your message..."
-              className="w-full resize-y rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-muted)]/55 px-3.5 py-2.5 text-base text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-silver)] focus:outline-none sm:text-sm"
+              className="w-full resize-y rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/55 px-3.5 py-2.5 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent-primary)] focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -245,8 +245,8 @@ export const ContactSection: React.FC = () => {
             <p
               className={`rounded-[2px] border px-3 py-2 text-xs ${
                 contactStatus === 'sent'
-                  ? 'border-emerald-500/45 bg-emerald-500/10 text-[var(--text-main)]'
-                  : 'border-[var(--accent-silver)]/45 bg-[var(--bg-muted)] text-[var(--text-secondary)]'
+                  ? 'border-emerald-500/45 bg-emerald-500/10 text-[var(--color-text-primary)]'
+                  : 'border-[var(--color-accent-primary)]/45 bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)]'
               }`}
             >
               {contactNotice}
@@ -257,7 +257,7 @@ export const ContactSection: React.FC = () => {
             <button
               type="submit"
               disabled={contactSending}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[var(--btn-primary-bg)] px-5 py-2.5 text-xs font-semibold text-[var(--btn-primary-text)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[var(--color-action-primary-bg)] px-5 py-2.5 text-xs font-semibold text-[var(--color-action-primary-fg)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               <Send className="h-3.5 w-3.5" />
               <span>{contactSending ? 'Sending...' : 'Send Message'}</span>
@@ -271,7 +271,7 @@ export const ContactSection: React.FC = () => {
               )}&body=${encodeURIComponent(contactMessage.trim())}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-3.5 py-2.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-main)] sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] px-3.5 py-2.5 text-xs font-medium text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)] sm:w-auto"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               <span>Open in Gmail Web</span>

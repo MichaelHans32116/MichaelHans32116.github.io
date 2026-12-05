@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import cardBackImg from '../cards/back-image-yugioh.jpg'
-import adAstraCard from '../cards/custom/ad-astra.jpeg'
-import buildbidCard from '../cards/custom/buildbid.jpeg'
-import dostCard from '../cards/custom/dost-scholar.jpeg'
-import gatepassCard from '../cards/custom/gatepass.jpeg'
-import hackforgovCard from '../cards/custom/hackforgov.jpeg'
-import insectraCard from '../cards/custom/insectra.jpeg'
-import adeCard from '../cards/custom/ref-ade.jpeg'
-import angelicaCard from '../cards/custom/ref-angelica.jpeg'
-import lyndonCard from '../cards/custom/ref-lyndon.jpeg'
-import topcitCard from '../cards/custom/topcit.jpeg'
+import adAstraCard from '../cards/mobile/ad-astra.webp'
+import buildbidCard from '../cards/mobile/buildbid.webp'
+import dostCard from '../cards/mobile/dost-scholar.webp'
+import gatepassCard from '../cards/mobile/gatepass.webp'
+import hackforgovCard from '../cards/mobile/hackforgov.webp'
+import insectraCard from '../cards/mobile/insectra.webp'
+import adeCard from '../cards/mobile/ref-ade.webp'
+import angelicaCard from '../cards/mobile/ref-angelica.webp'
+import lyndonCard from '../cards/mobile/ref-lyndon.webp'
+import topcitCard from '../cards/mobile/topcit.webp'
 
 interface DuelFieldBgProps {
   variant?: 'splash' | 'arena'
@@ -139,7 +139,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
         height={slotH - 8}
         rx="2"
         fill="#0b0d12"
-        stroke="var(--accent-silver)"
+        stroke="var(--color-accent-primary)"
         strokeWidth="1.2"
         strokeOpacity="0.65"
       />
@@ -174,6 +174,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
       aria-hidden="true"
       data-field-mode={isCompact ? 'speed-duel-3x3' : 'master-rule-5x5'}
       data-cards-ready={isSplash ? (cardsReady > 0 ? 'true' : 'false') : undefined}
+      style={{ contain: 'layout paint' }}
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
       {/* Subtle Playmat Micro-Dot Grid */}
@@ -188,7 +189,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 75% 58% at 50% 45%, var(--splash-aura-2) 0%, var(--splash-aura-1) 44%, transparent 78%)',
+            'radial-gradient(ellipse 75% 58% at 50% 45%, var(--color-splash-aura-secondary) 0%, var(--color-splash-aura-primary) 44%, transparent 78%)',
         }}
       />
 
@@ -213,7 +214,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
             height={arenaRect.h}
             rx={arenaRect.rx}
             fill="none"
-            stroke="var(--border-subtle)"
+            stroke="var(--color-border-subtle)"
             strokeWidth="1.2"
             strokeDasharray="6 10"
             opacity="0.7"
@@ -231,7 +232,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
                     height={row0H}
                     rx="4"
                     fill="none"
-                    stroke="var(--zone-monster)"
+                    stroke="var(--color-zone-monster)"
                     strokeWidth="1.5"
                   />
                   <rect
@@ -241,7 +242,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
                     height="48"
                     rx="2"
                     fill="none"
-                    stroke="var(--zone-deck)"
+                    stroke="var(--color-zone-deck)"
                     strokeWidth="0.9"
                     opacity="0.65"
                   />
@@ -256,7 +257,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
             y1={horizonY}
             x2={horizonX2}
             y2={horizonY}
-            stroke={isCompact ? 'var(--accent-silver)' : 'var(--border-subtle)'}
+            stroke={isCompact ? 'var(--color-accent-primary)' : 'var(--color-border-subtle)'}
             strokeWidth={isCompact ? '1.6' : '1'}
             opacity={isCompact ? '0.45' : '0.6'}
           />
@@ -266,7 +267,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
               y1={horizonY + 5}
               x2={horizonX2 - 24}
               y2={horizonY + 5}
-              stroke="var(--zone-monster)"
+              stroke="var(--color-zone-monster)"
               strokeWidth="0.9"
               strokeDasharray="8 6"
               opacity="0.55"
@@ -283,7 +284,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
                 height={emzH}
                 rx="4"
                 fill="none"
-                stroke="var(--zone-monster)"
+                stroke="var(--color-zone-monster)"
                 strokeWidth="1.8"
               />
               <rect
@@ -293,14 +294,14 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
                 height={emzH - 12}
                 rx="2"
                 fill="none"
-                stroke="var(--zone-deck)"
+                stroke="var(--color-zone-deck)"
                 strokeWidth="0.9"
                 strokeDasharray="4 4"
               />
               <path
                 d={`M ${cx - 10} ${emzH / 2} L ${cx} ${emzH / 2 - 14} L ${cx + 10} ${emzH / 2} L ${cx} ${emzH / 2 + 14} Z`}
                 fill="none"
-                stroke="var(--zone-monster)"
+                stroke="var(--color-zone-monster)"
                 strokeWidth="1.2"
               />
             </g>
@@ -315,7 +316,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
               height={slotH}
               rx="4"
               fill="none"
-              stroke="var(--zone-field)"
+              stroke="var(--color-zone-field)"
               strokeWidth="1.8"
             />
             <circle
@@ -323,13 +324,13 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
               cy={cy}
               r={isCompact ? 26 : 30}
               fill="none"
-              stroke="var(--zone-field)"
+              stroke="var(--color-zone-field)"
               strokeWidth="1.3"
             />
             <path
               d={`M ${cx} ${cy - 32} L ${cx + 9} ${cy - 9} L ${cx + 32} ${cy} L ${cx + 9} ${cy + 9} L ${cx} ${cy + 32} L ${cx - 9} ${cy + 9} L ${cx - 32} ${cy} L ${cx - 9} ${cy - 9} Z`}
               fill="none"
-              stroke="var(--zone-field)"
+              stroke="var(--color-zone-field)"
               strokeWidth="1.2"
             />
             {isSplash && renderSlotCard(adAstraCard, 1)}
@@ -344,7 +345,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
               height={slotH}
               rx="4"
               fill="none"
-              stroke="var(--zone-deck)"
+              stroke="var(--color-zone-deck)"
               strokeWidth="1.8"
             />
             <rect
@@ -354,7 +355,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
               height={slotH - 20}
               rx="2"
               fill="none"
-              stroke="var(--zone-deck)"
+              stroke="var(--color-zone-deck)"
               strokeWidth="1"
               strokeDasharray="5 4"
             />
@@ -363,7 +364,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
               cy={cy}
               r="18"
               fill="none"
-              stroke="var(--zone-deck)"
+              stroke="var(--color-zone-deck)"
               strokeWidth="1.1"
             />
             {isSplash && (
@@ -397,13 +398,13 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
                     height={slotH}
                     rx="4"
                     fill="none"
-                    stroke="var(--zone-monster)"
+                    stroke="var(--color-zone-monster)"
                     strokeWidth="1.8"
                   />
                   <path
                     d={cornerMarksD}
                     fill="none"
-                    stroke="var(--zone-monster)"
+                    stroke="var(--color-zone-monster)"
                     strokeWidth="1.5"
                   />
                   <rect
@@ -413,7 +414,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
                     height="80"
                     rx="2"
                     fill="none"
-                    stroke="var(--zone-monster)"
+                    stroke="var(--color-zone-monster)"
                     strokeWidth="0.9"
                     opacity="0.7"
                   />
@@ -434,20 +435,20 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
                     height={slotH}
                     rx="4"
                     fill="none"
-                    stroke="var(--zone-st)"
+                    stroke="var(--color-zone-spell-trap)"
                     strokeWidth="1.8"
                   />
                   <path
                     d={cornerMarksD}
                     fill="none"
-                    stroke="var(--zone-st)"
+                    stroke="var(--color-zone-spell-trap)"
                     strokeWidth="1.4"
                   />
                   {idx === 0 && (
                     <polygon
                       points={`${cx - 20},${cy} ${cx + 16},${cy - 24} ${cx + 16},${cy + 24}`}
                       fill="none"
-                      stroke="var(--zone-monster)"
+                      stroke="var(--color-zone-monster)"
                       strokeWidth="1.6"
                     />
                   )}
@@ -455,7 +456,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
                     <polygon
                       points={`${cx + 20},${cy} ${cx - 16},${cy - 24} ${cx - 16},${cy + 24}`}
                       fill="none"
-                      stroke="var(--zone-st)"
+                      stroke="var(--color-zone-spell-trap)"
                       strokeWidth="1.6"
                     />
                   )}
@@ -474,7 +475,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
               height={slotH}
               rx="4"
               fill="none"
-              stroke="var(--zone-deck)"
+              stroke="var(--color-zone-deck)"
               strokeWidth="1.6"
             />
             <circle
@@ -482,7 +483,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
               cy={cy}
               r={isCompact ? 24 : 28}
               fill="none"
-              stroke="var(--zone-deck)"
+              stroke="var(--color-zone-deck)"
               strokeWidth="1.2"
               strokeDasharray="6 4"
             />
@@ -499,7 +500,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
               height={slotH}
               rx="4"
               fill="none"
-              stroke={isSplash ? 'var(--accent-silver)' : 'var(--zone-deck)'}
+              stroke={isSplash ? 'var(--color-accent-primary)' : 'var(--color-zone-deck)'}
               strokeWidth={isSplash ? '2.2' : '1.9'}
               opacity={isSplash ? '0.9' : '1'}
             />
@@ -510,7 +511,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
               height={slotH - 16}
               rx="2"
               fill="none"
-              stroke={isSplash ? 'var(--accent-silver)' : 'var(--zone-deck)'}
+              stroke={isSplash ? 'var(--color-accent-primary)' : 'var(--color-zone-deck)'}
               strokeWidth="1.1"
               strokeDasharray={isSplash ? '5 4' : undefined}
               opacity={isSplash ? '0.75' : '1'}
@@ -521,7 +522,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
               rx={isCompact ? 20 : 22}
               ry={isCompact ? 30 : 34}
               fill="none"
-              stroke="var(--zone-deck)"
+              stroke="var(--color-zone-deck)"
               strokeWidth="1.2"
             />
           </g>

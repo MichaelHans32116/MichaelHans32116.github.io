@@ -42,10 +42,10 @@ export const DuelDeckBoxCard: React.FC<DuelDeckBoxCardProps> = ({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`group relative flex flex-col overflow-hidden rounded-[4px] border text-left transition-all duration-200 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-silver)] ${
+      className={`group relative flex flex-col overflow-hidden rounded-[4px] border text-left transition-all duration-200 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-primary)] ${
         active
-          ? 'border-[var(--accent-silver)] bg-[var(--bg-surface)] ring-2 ring-[var(--accent-silver)]/45 shadow-lg'
-          : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm hover:border-[var(--border-hover)] hover:shadow-md'
+          ? 'border-[var(--color-accent-primary)] bg-[var(--color-surface-elevated)] ring-2 ring-[var(--color-accent-primary)]/45 shadow-lg'
+          : 'border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] shadow-sm hover:border-[var(--color-border-hover)] hover:shadow-md'
       }`}
     >
       {/* Top accent strip */}
@@ -57,7 +57,7 @@ export const DuelDeckBoxCard: React.FC<DuelDeckBoxCardProps> = ({
 
       {/* Deck art backdrop + centered 3D Deck Box */}
       <div
-        className={`relative w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#0c101a] ${
+        className={`relative w-full overflow-hidden border-b border-[var(--color-border-subtle)] bg-[#0c101a] ${
           compact ? 'h-[76px] sm:h-[88px]' : 'aspect-[16/10]'
         }`}
       >
@@ -124,7 +124,7 @@ export const DuelDeckBoxCard: React.FC<DuelDeckBoxCardProps> = ({
       {/* Deck title, count summary & tagline */}
       <div className={compact ? 'px-2.5 py-2 sm:px-3 sm:py-2.5' : 'px-3.5 py-3'}>
         <div className="flex items-center justify-between gap-2">
-          <h3 className="truncate text-sm font-semibold text-[var(--text-main)] sm:text-[15px]">
+          <h3 className="truncate text-sm font-semibold text-[var(--color-text-primary)] sm:text-[15px]">
             {title}
           </h3>
           {compact && (
@@ -137,11 +137,11 @@ export const DuelDeckBoxCard: React.FC<DuelDeckBoxCardProps> = ({
             />
           )}
         </div>
-        <p className="mt-0.5 font-mono-tech text-[11px] text-[var(--text-secondary)]">
+        <p className="mt-0.5 font-mono-tech text-[11px] text-[var(--color-text-secondary)]">
           {countSummary}
         </p>
         {!compact && (
-          <p className="mt-1 line-clamp-2 text-xs leading-snug text-[var(--text-muted)]">
+          <p className="mt-1 line-clamp-2 text-xs leading-snug text-[var(--color-text-muted)]">
             {tagline}
           </p>
         )}
@@ -149,8 +149,8 @@ export const DuelDeckBoxCard: React.FC<DuelDeckBoxCardProps> = ({
 
       {!compact && (
         <div
-          className={`mt-auto flex items-center justify-between border-t border-[var(--border-subtle)] px-3.5 py-2 text-[11px] font-medium ${
-            active ? 'bg-[var(--bg-muted)] text-[var(--text-main)]' : 'bg-[var(--bg-muted)]/55 text-[var(--text-secondary)]'
+          className={`mt-auto flex items-center justify-between border-t border-[var(--color-border-subtle)] px-3.5 py-2 text-[11px] font-medium ${
+            active ? 'bg-[var(--color-surface-muted)] text-[var(--color-text-primary)]' : 'bg-[var(--color-surface-muted)]/55 text-[var(--color-text-secondary)]'
           }`}
         >
           <span className="inline-flex items-center gap-1.5">
@@ -161,7 +161,7 @@ export const DuelDeckBoxCard: React.FC<DuelDeckBoxCardProps> = ({
             />
             <span>{active ? 'Selected' : 'Deck Box'}</span>
           </span>
-          <span className="inline-flex items-center gap-0.5 font-semibold text-[var(--text-main)] transition-transform group-hover:translate-x-0.5">
+          <span className="inline-flex items-center gap-0.5 font-semibold text-[var(--color-text-primary)] transition-transform group-hover:translate-x-0.5">
             <span>{ctaLabel}</span>
             <ChevronRight className="h-3.5 w-3.5" />
           </span>

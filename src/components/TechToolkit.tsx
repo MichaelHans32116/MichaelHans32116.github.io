@@ -32,7 +32,7 @@ const BadgeSvg: React.FC<{ text: string }> = ({ text }) => (
       fontSize={text.length > 2 ? '8.5' : '11'}
       fontWeight="800"
       fontFamily="ui-monospace, monospace"
-      fill="var(--bg-canvas)"
+      fill="var(--color-surface-canvas)"
     >
       {text}
     </text>
@@ -50,7 +50,7 @@ const Shield5Svg: React.FC<{ label?: string }> = ({ label }) => (
         fontSize={label.length > 2 ? '7' : '11'}
         fontWeight="800"
         fontFamily="sans-serif"
-        fill="var(--bg-canvas)"
+        fill="var(--color-surface-canvas)"
       >
         {label}
       </text>
@@ -94,7 +94,7 @@ const NextSvg = () => (
     <circle cx="12" cy="12" r="10" fill="currentColor" />
     <path
       d="M8.5 16V8l8.2 10.5M15.5 8v5.2"
-      stroke="var(--bg-canvas)"
+      stroke="var(--color-surface-canvas)"
       strokeWidth="1.8"
       strokeLinecap="round"
       fill="none"
@@ -360,10 +360,10 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
   return (
     <section id="tour-toolkit" className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-mono-tech text-xs font-semibold tracking-[0.14em] text-[var(--accent-silver)] uppercase">
+        <h2 className="font-mono-tech text-xs font-semibold tracking-[0.14em] text-[var(--color-accent-primary)] uppercase">
           Technical Toolkit
         </h2>
-        <span className="text-xs text-[var(--text-muted)]">
+        <span className="text-xs text-[var(--color-text-muted)]">
           Tap any skill to inspect matching cards
         </span>
       </div>
@@ -373,7 +373,7 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
         <div id="tour-toolkit-skills" className="min-w-0 space-y-4 sm:space-y-5">
           {TOOLKIT_ROWS.map((row) => (
             <div key={row.category} className="space-y-2">
-              <h3 className="text-xs font-semibold tracking-wide text-[var(--text-main)] sm:text-sm">
+              <h3 className="text-xs font-semibold tracking-wide text-[var(--color-text-primary)] sm:text-sm">
                 {row.category}
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -391,8 +391,8 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
                       }}
                       className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 text-[12.5px] font-medium transition sm:px-3 sm:text-[13px] ${
                         isActive
-                          ? 'border-[var(--accent-silver)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] shadow-sm'
-                          : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-main)]'
+                          ? 'border-[var(--color-accent-primary)] bg-[var(--color-action-primary-bg)] text-[var(--color-action-primary-fg)] shadow-sm'
+                          : 'border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]'
                       }`}
                     >
                       {tool.icon}
@@ -402,7 +402,7 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
                           className={`rounded-[2px] px-1 py-0.5 font-mono-tech text-[10px] leading-none ${
                             isActive
                               ? 'bg-white/20 text-current'
-                              : 'bg-[var(--bg-muted)] text-[var(--text-muted)]'
+                              : 'bg-[var(--color-surface-muted)] text-[var(--color-text-muted)]'
                           }`}
                         >
                           {proofCount}
@@ -419,19 +419,19 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
         {/* Right: Dynamic Proof Panel updating cleanly on skill selection */}
         <div
           key={selectedSkill}
-          className="ygo-media-fade min-w-0 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 lg:sticky lg:top-20"
+          className="ygo-media-fade min-w-0 rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] p-4 sm:p-5 lg:sticky lg:top-20"
         >
-          <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-            <div className="flex items-center gap-2 text-[var(--text-main)]">
+          <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-3">
+            <div className="flex items-center gap-2 text-[var(--color-text-primary)]">
               {activeIcon}
               <h3 className="text-base font-semibold">{selectedSkill}</h3>
             </div>
-            <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2 py-0.5 font-mono-tech text-[10.5px] font-medium text-[var(--text-secondary)]">
+            <span className="rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] px-2 py-0.5 font-mono-tech text-[10.5px] font-medium text-[var(--color-text-secondary)]">
               {linkedCards.length} {linkedCards.length === 1 ? 'card' : 'cards'}
             </span>
           </div>
 
-          <p className="mt-3 text-[13px] leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+          <p className="mt-3 text-[13px] leading-relaxed text-[var(--color-text-secondary)] sm:text-sm">
             {activeProof.summary}
           </p>
 
@@ -441,17 +441,17 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
                 key={card.id}
                 type="button"
                 onClick={() => onOpenCard(card.id)}
-                className="group flex w-full items-center justify-between gap-3 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-muted)]/45 px-3 py-2.5 text-left transition hover:border-[var(--accent-silver)] hover:bg-[var(--bg-muted)]"
+                className="group flex w-full items-center justify-between gap-3 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/45 px-3 py-2.5 text-left transition hover:border-[var(--color-accent-primary)] hover:bg-[var(--color-surface-muted)]"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-[13.5px] font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-silver)]">
+                  <p className="truncate text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)]">
                     {card.title}
                   </p>
-                  <p className="truncate font-mono-tech text-[11px] text-[var(--text-muted)]">
+                  <p className="truncate font-mono-tech text-[11px] text-[var(--color-text-muted)]">
                     {card.subtitle}
                   </p>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--text-main)]" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--color-text-muted)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--color-text-primary)]" />
               </button>
             ))}
           </div>
