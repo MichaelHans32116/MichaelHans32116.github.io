@@ -35,6 +35,7 @@ export function PhaseTransitionPortal({
   const irisMaskCircleRef = useRef<SVGCircleElement>(null)
   const irisRingRef = useRef<SVGCircleElement>(null)
   const activeTimelineRef = useRef<gsap.core.Timeline | null>(null)
+  const startedAtRef = useRef(0)
   const onSelectPhaseRef = useRef(onSelectPhase)
   const onReplayDrawRef = useRef(onReplayDraw)
   const onDoneRef = useRef(onDone)
@@ -89,6 +90,7 @@ export function PhaseTransitionPortal({
       },
     })
     activeTimelineRef.current = tl
+    startedAtRef.current = performance.now()
 
     // Doherty Threshold (< 400ms): arc flight (~0.22s) -> immediate switch (~0.24s) -> fast iris reveal
     tl.to(dimEl, { opacity: 0.9, duration: MOTION_DURATION_SEC.fast, ease: MOTION_EASE.gsapOut }, 0)
@@ -148,7 +150,9 @@ export function PhaseTransitionPortal({
       ref={portalRef}
       aria-hidden="true"
       onClick={() => {
-        activeTimelineRef.current?.progress(1)
+        if (performance.now() - startedAtRef.current > 180) {
+          activeTimelineRef.current?.progress(1)
+        }
       }}
       className="pointer-events-auto fixed inset-0 z-[70] cursor-pointer"
     >

@@ -85,6 +85,7 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
   const drawSequenceTimelineRef = useRef<gsap.core.Timeline | null>(null)
   const deckGlideTimelineRef = useRef<gsap.core.Timeline | null>(null)
   const glideStartedRef = useRef(false)
+  const glideStartedAtRef = useRef(0)
   const logoTimerRef = useRef<number | null>(null)
   const lpStartedRef = useRef(false)
 
@@ -191,6 +192,7 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
   const startDeckGlide = useCallback(() => {
     if (glideStartedRef.current) return
     glideStartedRef.current = true
+    glideStartedAtRef.current = performance.now()
     setTurnLeaving(true)
 
     const stageEl = deckStageRef.current
@@ -205,13 +207,9 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
 
     window.setTimeout(() => {
       setIntroStep((prev) => (prev === 'your-turn' ? 'gliding' : prev))
-    }, 180)
+    }, 220)
 
     deckGlideTimelineRef.current?.kill()
-    const currentX = Number(gsap.getProperty(stageEl, 'x')) || 0
-    const currentY = Number(gsap.getProperty(stageEl, 'y')) || 0
-    const currentScale = Number(gsap.getProperty(stageEl, 'scale')) || 1
-
     const tl = gsap.timeline({
       onComplete: () => {
         setIntroStep('ready')
@@ -220,34 +218,20 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
           gsap.fromTo(
             hintEl,
             { opacity: 0, y: 12 },
-            { opacity: 1, y: 0, duration: MOTION_DURATION_SEC.ui, ease: MOTION_EASE.gsapOut },
+            { opacity: 1, y: 0, duration: 0.34, ease: 'power2.out' },
           )
         }
       },
     })
 
-    // Curved arc trajectory rather than straight-line translation
     tl.to(stageEl, {
-      keyframes: [
-        {
-          x: currentX * 0.45,
-          y: currentY * 0.45 - 52,
-          scale: currentScale + (1 - currentScale) * 0.55,
-          rotateX: 6,
-          rotateZ: -3,
-          duration: 0.28,
-          ease: 'power2.out',
-        },
-        {
-          x: 0,
-          y: 0,
-          scale: 1,
-          rotateX: 0,
-          rotateZ: 0,
-          duration: 0.3,
-          ease: MOTION_EASE.gsapOut,
-        },
-      ],
+      x: 0,
+      y: 0,
+      scale: 1,
+      rotateX: 0,
+      rotateZ: 0,
+      duration: 0.78,
+      ease: 'power3.inOut',
     })
 
     deckGlideTimelineRef.current = tl
@@ -283,7 +267,7 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
     if (introStep === 'your-turn') {
       timer = window.setTimeout(() => {
         startDeckGlide()
-      }, 950)
+      }, 1050)
     }
 
     return () => {
@@ -292,14 +276,7 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
     }
   }, [computeDeckOriginOffset, introStep, startDeckGlide])
 
-  const getPullThreshold = () =>
-    Math.min(
-      INTERACTION_THRESHOLD.pullDrawMaxPx,
-      Math.max(
-        INTERACTION_THRESHOLD.pullDrawMinPx,
-        window.innerHeight * INTERACTION_THRESHOLD.pullDrawViewportRatio,
-      ),
-    )
+  const getPullThreshold = () => Math.min(115, Math.max(70, window.innerHeight * 0.13))
 
   const runPullAndPopSequence = useCallback(
     (startX = 0, startY = 0, withAnticipation = false) => {
@@ -328,8 +305,6 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
       gsap.set(pulledEl, {
         x: startX,
         y: startY,
-        scaleX: 1,
-        scaleY: 1,
         z: startY > 0 ? 24 : 0,
         rotateX: startY > 0 ? -9 : 0,
         rotateZ: startX * 0.05,
@@ -337,9 +312,9 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
       })
       gsap.set(revealLayer, { opacity: 1 })
       gsap.set(popEl, {
-        y: window.innerHeight * 0.72,
-        scale: 0.74,
-        rotateX: 22,
+        y: window.innerHeight * 0.78,
+        scale: 0.72,
+        rotateX: 24,
         rotateZ: -3,
         opacity: 0,
       })
@@ -352,35 +327,31 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
 
       const tl = gsap.timeline()
 
-      // Anticipation wind-up + subtle squash on click/tap before the downward draw
       if (withAnticipation) {
         tl.to(pulledEl, {
-          y: -12,
-          scaleX: 1.03,
-          scaleY: 0.96,
+          y: -10,
+          rotateX: 4,
           duration: MOTION_DURATION_SEC.instant,
           ease: MOTION_EASE.gsapAnticipate,
         })
       }
 
       tl.to(pulledEl, {
-        y: window.innerHeight + 280,
+        y: window.innerHeight + 300,
         z: 48,
-        scaleX: 0.96,
-        scaleY: 1.04,
         rotateX: -14,
         x: startX * 1.35,
         rotateZ: startX >= 0 ? 7 : -7,
-        duration: 0.34,
-        ease: MOTION_EASE.gsapAnticipate,
+        duration: 0.4,
+        ease: 'power2.in',
       })
         .to(
           deckLayer,
           {
             opacity: 0,
             scale: 0.94,
-            duration: 0.18,
-            ease: MOTION_EASE.gsapOut,
+            duration: 0.22,
+            ease: 'power2.out',
           },
           '-=0.10',
         )
@@ -390,8 +361,8 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
           rotateX: 0,
           rotateZ: 0,
           opacity: 1,
-          duration: MOTION_DURATION_SEC.cinematic,
-          ease: 'back.out(1.6)',
+          duration: 0.78,
+          ease: 'back.out(1.65)',
           onStart: () => {
             duelSfx.playReveal()
           },
@@ -401,15 +372,15 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
             setBurstKey((k) => k + 1)
           },
           undefined,
-          '-=0.30',
+          '-=0.34',
         )
 
       if (flashEl) {
         tl.fromTo(
           flashEl,
           { xPercent: -140, opacity: 0.98 },
-          { xPercent: 160, opacity: 0, duration: 0.52, ease: MOTION_EASE.gsapOut },
-          '-=0.24',
+          { xPercent: 160, opacity: 0, duration: 0.62, ease: 'power2.out' },
+          '-=0.28',
         )
       }
 
@@ -419,8 +390,8 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
           gsap.to(actionsRef.current, {
             opacity: 1,
             y: 0,
-            duration: MOTION_DURATION_SEC.ui,
-            ease: MOTION_EASE.gsapOut,
+            duration: 0.34,
+            ease: 'power2.out',
           })
         }
       })
@@ -440,12 +411,6 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
     e.currentTarget.setPointerCapture(e.pointerId)
     if (pulledCardRef.current) {
       gsap.killTweensOf(pulledCardRef.current)
-      gsap.to(pulledCardRef.current, {
-        scaleX: 1.02,
-        scaleY: 0.97,
-        duration: MOTION_DURATION_SEC.instant,
-        ease: MOTION_EASE.gsapOut,
-      })
     }
   }
 
@@ -466,8 +431,6 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
     gsap.set(pulledCardRef.current, {
       x: clampedX,
       y: clampedY,
-      scaleX: 1,
-      scaleY: 1,
       z: lift * 26,
       rotateX: -lift * 10,
       rotateZ: clampedX * 0.06,
@@ -492,23 +455,19 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
       return
     }
 
-    // Click or quick tap triggers draw smoothly with anticipation wind-up
     if (Math.hypot(rawDx, rawDy) < INTERACTION_THRESHOLD.clickTapMaxDeltaPx) {
       runPullAndPopSequence(0, 0, true)
       return
     }
 
-    // Partial drag released early: rubber-band spring back
     setPullGestureState('tap-hint')
     gsap.to(pulledCardRef.current, {
       x: 0,
       y: 0,
-      scaleX: 1,
-      scaleY: 1,
       z: 0,
       rotateX: 0,
       rotateZ: 0,
-      duration: 0.42,
+      duration: 0.45,
       ease: MOTION_EASE.gsapElastic,
     })
 
@@ -640,11 +599,9 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
           return
         }
         if (introStep === 'gliding') {
-          deckGlideTimelineRef.current?.progress(1)
-          return
-        }
-        if (drawStage === 'animating') {
-          drawSequenceTimelineRef.current?.progress(1)
+          if (performance.now() - glideStartedAtRef.current > 250) {
+            deckGlideTimelineRef.current?.progress(1)
+          }
           return
         }
         if (drawStage === 'revealed') {
@@ -652,7 +609,7 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
         }
       }}
       className={`splash-canvas relative h-[100dvh] w-full overflow-hidden select-none ${
-        drawStage === 'revealed' || drawStage === 'animating' || introStep !== 'ready'
+        drawStage === 'revealed' || introStep === 'logo' || introStep === 'your-turn'
           ? 'cursor-pointer'
           : ''
       }`}
@@ -766,6 +723,7 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
 
             <div
               ref={pulledCardRef}
+              onClick={(e) => e.stopPropagation()}
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
