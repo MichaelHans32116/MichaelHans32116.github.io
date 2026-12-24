@@ -4,6 +4,10 @@ import codechumSirAdeImg from '../images/web/codechum-sir-ade.jpg'
 import codechumVictoryImg from '../images/web/codechum-victory.jpg'
 import hackforgovBeforeImg from '../images/web/hackforgov-before.jpg'
 import hackforgovNameImg from '../images/web/hackforgov-name.jpg'
+import hackforgovNationalsScoreboardImg from '../images/web/hackforgov-nationals-scoreboard.jpg'
+import hackforgovNationalsSoloImg from '../images/web/hackforgov-nationals-solo.jpg'
+import hackforgovNationalsStageImg from '../images/web/hackforgov-nationals-stage.jpg'
+import hackforgovNationalsTimelineImg from '../images/web/hackforgov-nationals-timeline.jpg'
 import hackforgovOfficialImg from '../images/web/hackforgov-official.jpg'
 import hackforgovTeamImg from '../images/web/hackforgov-team.jpg'
 import topcitExamImg from '../images/web/topcit-exam.jpg'
@@ -53,34 +57,42 @@ export const ACHIEVEMENT_CARDS: DeckCardItem[] = [
     ygoSetCode: 'ACHV-002',
     typeTag: 'Spell Card',
     title: 'DICT HackForGov 5 CTF',
-    subtitle: 'CALABARZON Top Individual Scorer',
+    subtitle: 'National 1st Runner-Up & CALABARZON #1',
     cardEffect:
-      'Named CALABARZON Top Individual Scorer in the Region IV-A Capture-The-Flag cybersecurity competition (Tagaytay, Cavite), earning a National Finals wildcard.',
+      'Placed 1st Runner-Up nationwide among 22+ teams at DICT HackForGov 5 National Finals (Team 0x0FFBY0N3, tied #1 score at 3,450 pts) after ranking CALABARZON Top Individual Scorer.',
     visualKind: 'screenshot',
     imageSrc: '/assets/achievements/hackforgov.jpg',
     previewImages: [
-      { src: hackforgovOfficialImg, label: 'Competition Action' },
-      { src: hackforgovTeamImg, label: 'Team Table' },
+      { src: hackforgovNationalsSoloImg, label: 'Nationals 1st Runner-Up Plaque' },
+      { src: hackforgovNationalsStageImg, label: 'Nationals Awarding Stage' },
+      { src: hackforgovNationalsScoreboardImg, label: 'Final Scoreboard (Tied #1 · 3,450 pts)' },
+      { src: hackforgovNationalsTimelineImg, label: 'Top 10 Teams Score Graph' },
+      { src: hackforgovOfficialImg, label: 'CALABARZON Regional Action' },
+      { src: hackforgovTeamImg, label: 'Regional Team Table' },
       { src: hackforgovBeforeImg, label: 'Before Round' },
       { src: hackforgovNameImg, label: 'Team Nameplate' },
-      { src: '/assets/achievements/hackforgov.jpg', label: 'Certificates' },
-      { src: '/assets/achievements/hackforgov-stage.jpg', label: 'Awarding Stage' },
+      { src: '/assets/achievements/hackforgov.jpg', label: 'Regional Certificates' },
+      { src: '/assets/achievements/hackforgov-stage.jpg', label: 'Regional Awarding' },
     ],
-    period: 'October 15, 2026',
-    roleOrIssuer: 'DICT Cybersecurity Bureau (Region IV-A)',
-    metricBadge: 'Top Individual',
+    period: 'Oct – Dec 17, 2026',
+    roleOrIssuer: 'DICT Cybersecurity Bureau / CERT-PH',
+    metricBadge: 'Natl 1st Runner-Up',
     details: {
-      headingA: 'Competition Overview',
+      headingA: 'National Finals & Regional Path',
       bodyA:
-        'Regional Capture-The-Flag contest testing web exploitation, forensics, cryptography, and reverse engineering under timed conditions at Splendido Tagaytay.',
+        'Earned a National Finals Wildcard as #1 Top Individual Scorer in DICT CALABARZON (Oct 15, 2026, Tagaytay), then represented Region IV-A as Team 0x0FFBY0N3 across 46 challenges (Web, OSINT, Binary/RE, Forensics, Stego, Misc) at Novotel Manila Araneta City, QC (Dec 17, 2026).',
       headingB: 'Result',
-      bodyB: 'Named Top Individual Scorer in CALABARZON (earning National Finals wildcard) and 7th overall as a team.',
+      bodyB:
+        'Placed 1st Runner-Up nationwide among 22+ regional champion and wildcard teams, tying Champion NullBytez at 3,450 pts (+145 pts over #3 MISF1Ts; decided on submission speed only).',
       bullets: [
-        'Top Individual CTF Scorer in Region IV-A',
-        'Security mindset applied directly to SQL RLS & API hardening',
+        '1st Runner-Up Nationwide · Team 0x0FFBY0N3 (3,450 pts, Dec 17, 2026)',
+        'CALABARZON #1 Top Individual CTF Scorer (Oct 15, 2026)',
+        'Published team post-competition forensics/OSINT/binary writeups on GitHub',
       ],
     },
-    links: [],
+    links: [
+      { label: 'Nationals Writeups (GitHub)', url: 'https://github.com/Llenoxinn/H4G5-Nationals', kind: 'github' },
+    ],
   },
   {
     id: 'isite-java',
@@ -157,9 +169,9 @@ export const ACHIEVEMENT_CARDS: DeckCardItem[] = [
     ygoSetCode: 'ACHV-004b',
     typeTag: 'Spell Card',
     title: 'AD-Astra Manuel Quezon',
-    subtitle: '100% Tuition, 5x President’s Lister',
+    subtitle: '100% Tuition + 50% Misc · 95.36% GWA',
     cardEffect:
-      'Scholarship granted by FAITH Colleges for academically competent qualifiers: 100% off tuition fees and 50% off miscellaneous fees while maintaining a GPA above 85.0%.',
+      'Merit scholarship by FAITH Colleges covering 100% tuition and 50% misc fees: 95.36% GWA (140 units, 0 failed), 5x President’s Lister, Dean’s Lister, Magna Cum Laude track.',
     visualKind: 'screenshot',
     imageSrc: '/assets/achievements/ad-astra.png',
     previewImages: [
@@ -168,19 +180,19 @@ export const ACHIEVEMENT_CARDS: DeckCardItem[] = [
       { src: adAstraMeetImg, label: 'Scholar Assembly' },
     ],
     period: 'September 2023 – Present',
-    roleOrIssuer: 'FAITH Colleges (Class of 2027)',
-    metricBadge: '100% Tuition Grant',
+    roleOrIssuer: 'FAITH Colleges (Class of 2027 Expected)',
+    metricBadge: '95.36% GWA',
     details: {
       headingA: 'Scholarship Grant',
       bodyA:
         'Awarded the Ad Astra Manuel Quezon Scholarship by FAITH Colleges on September 9, 2023 after passing the institutional scholarship evaluation.',
-      headingB: 'Academic Consistency & Scholar Community',
+      headingB: 'Academic Standing (Magna Cum Laude Track)',
       bodyB:
-        'Covers 100% of tuition fees and 50% of miscellaneous fees by keeping a GPA above 85.0%, with 5x President’s Lister honors and active scholar camp events.',
+        'Maintains a 95.36% cumulative GWA across 140 passed units (0 failed, 0 dropped), earning 5x President’s Lister (1Y1S–3Y1S) and Dean’s Lister (3Y2S) honors.',
       bullets: [
-        '100% tuition grant + 50% miscellaneous fee grant',
-        '5x President’s Lister at FAITH Colleges',
-        'Joined the Ad Astra scholar camp and assembly with fellow FAITH scholars',
+        '100% tuition grant + 50% miscellaneous fee grant (continuous AY 2023–2027)',
+        '95.36% cumulative GWA · 5x President’s Lister & Dean’s Lister',
+        'Key coursework: InfoSec 1 & 2 (97, 98), Networking 1 & 2 (94, 99), Cloud Sec (94), SysAdmin (95)',
       ],
     },
     links: [],

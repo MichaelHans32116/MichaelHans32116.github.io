@@ -38,7 +38,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onOpenCard, onGoContac
               {PROFILE.heroHeadline}
             </h1>
             <p className="max-w-2xl text-[14.5px] leading-[1.75] text-[var(--color-text-secondary)] sm:text-[15.5px]">
-              I&apos;m a full-stack developer and 4th-year DOST-SEI scholar at FAITH Colleges. I build database-heavy web and mobile apps with strict SQL security, shipped internal plant systems at Moriroku PH, and focus on keeping software practical for the people actually using it.
+              {PROFILE.heroBio}
             </p>
           </div>
 

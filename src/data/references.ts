@@ -96,7 +96,7 @@ export const REFERENCE_CARDS: DeckCardItem[] = [
     title: 'Angelica Evangelista',
     subtitle: 'Cybersecurity Specialist & HackForGov Coach',
     cardEffect:
-      'Cybersecurity Specialist, HackForGov 5 (2026) Coach, and InsecTra Capstone Panelist at FAITH Colleges. Can verify Region IV-A Top Individual CTF performance and capstone defense.',
+      'Cybersecurity Specialist, HackForGov 5 (2026) Coach, and InsecTra Capstone Panelist at FAITH Colleges. Mentored CALABARZON #1 Individual Scorer & National Finals 1st Runner-Up run.',
     visualKind: 'screenshot',
     imageSrc: '/assets/achievements/hackforgov-stage.jpg',
     supportingImage: '/assets/achievements/hackforgov-stage.jpg',
@@ -107,11 +107,11 @@ export const REFERENCE_CARDS: DeckCardItem[] = [
     details: {
       headingA: 'Relationship & Verification Scope',
       bodyA:
-        'Cybersecurity Specialist who coached Hans for DICT HackForGov 5 (2026) CTF and served as an InsecTra Capstone Defense Panelist at FAITH Colleges.',
+        'Cybersecurity Specialist who coached Hans for DICT HackForGov 5 (2026) Regional & National Finals and served as an InsecTra Capstone Defense Panelist at FAITH Colleges.',
       headingB: 'Contact Details',
       bodyB: 'Direct faculty/coach email available upon recruiter verification request.',
       bullets: [
-        'Can verify Region IV-A HackForGov 5 (2026) Top Individual Scorer performance',
+        'Can verify CALABARZON #1 Individual Scorer & National Finals 1st Runner-Up (3,450 pts) run',
         'Evaluated the InsecTra IoT/YOLO11/AWS capstone defense as an official panelist',
       ],
     },

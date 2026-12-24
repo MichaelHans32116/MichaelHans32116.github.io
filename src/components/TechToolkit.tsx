@@ -196,6 +196,8 @@ const TOOLKIT_ROWS: ToolkitRow[] = [
     category: 'Frameworks & Databases',
     items: [
       { name: 'ASP.NET Core', icon: <BadgeSvg text=".NET" /> },
+      { name: 'Dapper', icon: <BadgeSvg text="DPR" /> },
+      { name: 'JWT (HS256)', icon: <BadgeSvg text="JWT" /> },
       { name: 'Next.js', icon: <NextSvg /> },
       { name: 'React', icon: <ReactSvg /> },
       { name: 'React Native', icon: <ReactSvg /> },
@@ -212,6 +214,7 @@ const TOOLKIT_ROWS: ToolkitRow[] = [
     items: [
       { name: 'AWS', icon: <CloudSvg /> },
       { name: 'Azure', icon: <CloudSvg /> },
+      { name: 'Linux', icon: <BadgeSvg text="LNX" /> },
       { name: 'Docker', icon: <DockerSvg /> },
       { name: 'Nginx', icon: <BadgeSvg text="NGX" /> },
       { name: 'Git', icon: <GitSvg /> },
@@ -261,8 +264,16 @@ const SKILL_PROOFS: Record<string, SkillProofEntry> = {
     cardIds: ['isite-java', 'topcit'],
   },
   'ASP.NET Core': {
-    summary: 'Shipped REST APIs and JWT auth flows on .NET 8 during my 248-hour internship at Moriroku.',
+    summary: 'Shipped REST APIs, Dapper queries, and JWT auth flows on .NET 8 during my 248-hour internship at Moriroku.',
     cardIds: ['gatepass', 'hrad', 'howconnect'],
+  },
+  Dapper: {
+    summary: 'Micro-ORM used with 15 MariaDB stored procedures in Moriroku HRAD Ticketing for fast, parameterized SQL queries.',
+    cardIds: ['hrad'],
+  },
+  'JWT (HS256)': {
+    summary: 'Stateless role-scoped authentication & session hardening inside Moriroku HRAD Ticketing and CTF web exploitation.',
+    cardIds: ['hrad', 'hackforgov'],
   },
   'Next.js': {
     summary: 'Built the BuildBid marketplace frontend, routing, and API handlers.',
@@ -301,20 +312,24 @@ const SKILL_PROOFS: Record<string, SkillProofEntry> = {
     cardIds: ['howconnect', 'collabs'],
   },
   AWS: {
-    summary: 'Deployed InsecTra across EC2, Application Load Balancer, Auto Scaling, RDS, and S3.',
-    cardIds: ['insectra'],
+    summary: 'Deployed InsecTra across EC2/ALB/Auto Scaling/RDS/S3, HRAD across two EC2s, plus an ASG lab with 3s recovery.',
+    cardIds: ['insectra', 'hrad', 'collabs'],
   },
   Azure: {
     summary: 'Wired cloud SQL Server instances and app hosting for Gabay Halaman and StarQueen.',
     cardIds: ['collabs'],
   },
+  Linux: {
+    summary: 'Amazon Linux 2023 systemd deployments, Raspberry Pi IoT OS, and HackForGov 5 CTF forensics/binary triage.',
+    cardIds: ['hrad', 'collabs', 'insectra', 'hackforgov'],
+  },
   Docker: {
-    summary: 'Containerized both .NET 8 systems and MariaDB instances for predictable deployments.',
+    summary: 'Containerized both .NET 8 systems and MariaDB instances with Docker Compose + Nginx reverse proxy.',
     cardIds: ['gatepass', 'hrad'],
   },
   Nginx: {
-    summary: 'Configured reverse proxy routing in front of live API services on Linux servers.',
-    cardIds: ['insectra', 'gatepass'],
+    summary: 'Configured Nginx 1.27 reverse proxy in front of Dockerized HRAD services on AWS EC2 and InsecTra APIs.',
+    cardIds: ['hrad', 'insectra', 'gatepass'],
   },
   Git: {
     summary: 'Daily branch management, conflict resolution, and CI checks across team repos.',

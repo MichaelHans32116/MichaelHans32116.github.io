@@ -11,9 +11,9 @@ export const EXPERIENCE_HIGHLIGHTS: ExperienceHighlight[] = [
     period: 'June 8 – August 8, 2026 (248 Hours)',
     badge: 'Rated Outstanding',
     points: [
-      'Built the Gate Pass Request System in ASP.NET Core and MariaDB for employee and material passes, approval routing, digital signatures, A6 slips, and QR gate tracking.',
-      'Developed the HRAD Monitoring System and supported the internal IT ticketing workflow.',
-      'Resolved daily office and manufacturing IT helpdesk tickets covering internet, Wi-Fi, printers, local servers, and workstation setups.',
+      'Built the Gate Pass Request System (88 hrs, rated 1 - Outstanding) in ASP.NET Core 8, MariaDB & Docker for approvals, digital signatures, A6 slips, and QR gate scans.',
+      'Co-developed the HRAD Monitoring & Ticketing System (32 hrs, rated 1 - Outstanding) with ASP.NET Core 8, Dapper, 15 MariaDB stored procedures & JWT (HS256) auth.',
+      'Handled daily plant IT operations & helpdesk support (128 hrs, rated 1 - Outstanding) covering DNS, Wi-Fi, LAN/Cat6 cabling, printers, office PCs, and local servers.',
     ],
   },
   {

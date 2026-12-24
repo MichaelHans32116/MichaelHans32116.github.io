@@ -176,21 +176,21 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     period: 'June – August 2026',
     roleOrIssuer: 'Co-Builder at Moriroku Philippines, Inc.',
     metricBadge: '.NET 8 + MariaDB',
-    stack: ['C#', 'ASP.NET Core', '.NET 8', 'MariaDB', 'Docker', 'JWT Auth', 'Stored Procedures'],
+    stack: ['C#', 'ASP.NET Core 8', 'Dapper', 'MariaDB', 'Docker', 'Nginx 1.27', 'JWT (HS256)', 'AWS EC2'],
     details: {
       headingA: 'Problem Solved',
       bodyA:
-        'Internal HR and Admin service requests needed centralized status tracking, file uploads, and role-scoped routing.',
-      headingB: 'Architecture & Execution',
+        'Internal HR and Admin service requests needed centralized status tracking, file uploads, and role-scoped routing across plant departments.',
+      headingB: 'Architecture & Cloud Deployment',
       bodyB:
-        'Built with ASP.NET Core (.NET 8) API, MariaDB stored procedures and views, JWT authentication, and Docker containers.',
+        'Built with ASP.NET Core (.NET 8) API, Dapper, 15 MariaDB stored procedures and views, and JWT (HS256) auth. Deployed in Docker Compose behind Nginx 1.27 reverse proxy across two AWS EC2 instances.',
       bullets: [
-        'Department-level ticket routing, status tracking, and attachment uploads',
-        'Developed alongside IT/HRAD staff during internship',
+        'Department-level hashtag ticket routing, verifier workflows & file attachments (32 hrs, Rated Outstanding)',
+        'Docker Compose + Nginx 1.27 two-EC2 AWS deployment with repeatable rollout scripts',
       ],
     },
     links: [],
-    note: 'Sanitized demo preparing for AWS deploy',
+    note: 'AWS 2-EC2 Docker + Nginx architecture',
   },
   {
     id: 'howconnect',
@@ -244,10 +244,10 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     ygoTypeLine: 'Normal Trap Card',
     ygoSetCode: 'PROJ-006',
     typeTag: 'Trap Card',
-    title: 'Cloud & QA Collabs',
-    subtitle: 'Salinlahi, Gabay, StarQueen & HanapLokal',
+    title: 'Cloud, AWS & QA Collabs',
+    subtitle: 'AWS ASG/ALB Lab · Salinlahi, Gabay, StarQueen & HanapLokal',
     cardEffect:
-      'Azure/SQL database wiring, responsive UI bug fixes, and exploratory QA triage across four live collaborative Vercel web apps: Salinlahi, Gabay Halaman, StarQueen PMTS & HanapLokal.',
+      'AWS Auto Scaling/ALB/Placement Group architecture (3-second self-healing recovery), Azure/SQL deployments, responsive UI fixes & QA across Salinlahi, Gabay Halaman, StarQueen PMTS & HanapLokal.',
     visualKind: 'screenshot',
     imageSrc: '/assets/projects/salinlahi.png',
     previewImages: [
@@ -257,19 +257,19 @@ export const PROJECT_CARDS: DeckCardItem[] = [
       { src: '/assets/projects/hanaplokal.png', label: 'HanapLokal' },
     ],
     period: '2025 – 2026',
-    roleOrIssuer: 'Co-Author, Cloud DB & QA Support',
-    metricBadge: '4 Live Sites',
-    stack: ['Microsoft Azure', 'SQL Server', 'JavaScript', 'Responsive CSS', 'Manual QA', 'Vercel'],
+    roleOrIssuer: 'Cloud Infrastructure & Collaborative QA',
+    metricBadge: 'AWS 3s Recovery + 4 Sites',
+    stack: ['AWS (EC2, ALB, ASG, S3)', 'Amazon Linux 2023', 'Microsoft Azure', 'SQL Server', 'Manual QA', 'Vercel'],
     details: {
-      headingA: 'Transparent Role Attribution',
+      headingA: 'Cloud Resilience & Role Attribution',
       bodyA:
-        'Co-authored Azure/SQL deployments for Gabay Halaman & StarQueen PMTS, responsive UI fixes on Salinlahi, and QA bug hunting on HanapLokal.',
-      headingB: 'Live Deployments',
-      bodyB: 'All four collaborative apps remain deployed live on Vercel for review.',
+        'Configured an AWS Auto Scaling Group (min 2, max 4, CloudWatch CPU target), Application Load Balancer, Placement Groups, and S3 static frontend on Amazon Linux 2023, alongside Azure/SQL deployments and frontend QA across four Vercel team builds.',
+      headingB: 'Measured Recovery & Live Deployments',
+      bodyB: 'Measured 3-second self-healing instance replacement and 4-minute automatic scale-out under synthetic load, while keeping all four collaborative Vercel apps active.',
       bullets: [
-        'Salinlahi: client-side logic and responsive CSS fixes',
-        'Gabay Halaman & StarQueen PMTS: Azure DB setup and server deployment',
-        'HanapLokal: manual QA and bug hunting',
+        'AWS ASG/ALB/Placement Group lab: 3s instance recovery & 4-min scale-out (systemd Node API)',
+        'Gabay Halaman & StarQueen PMTS: Azure SQL database setup and server deployment',
+        'Salinlahi & HanapLokal: responsive CSS fixes, UI bug fixes, and manual QA triage',
       ],
     },
     links: [
