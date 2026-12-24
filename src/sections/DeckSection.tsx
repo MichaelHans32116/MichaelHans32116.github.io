@@ -105,11 +105,11 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
         >
           {(
             [
+              { id: 'all', label: 'All', count: DECK_CARDS.length + SIDE_WORK_ARCHIVE.length },
               { id: 'projects', label: 'Projects', count: trapCards.length },
               { id: 'achievements', label: 'Achievements', count: spellCards.length },
               { id: 'references', label: 'References', count: monsterCards.length },
               { id: 'side', label: 'Side', count: SIDE_WORK_ARCHIVE.length },
-              { id: 'all', label: 'All', count: DECK_CARDS.length + SIDE_WORK_ARCHIVE.length },
             ] as const
           ).map((chip) => {
             const isActive = deckFilter === chip.id

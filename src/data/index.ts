@@ -4,7 +4,13 @@ import { REFERENCE_CARDS } from './references'
 import { DeckCardItem } from './types'
 
 export * from './types'
-export { DECK_BOX_COVERS, EDUCATION_INFO, PROFILE, STANDOUT_HIGHLIGHTS } from './profile'
+export {
+  DECK_BOX_COVERS,
+  EDUCATION_INFO,
+  LATEST_ACHIEVEMENT_SPOTLIGHT,
+  PROFILE,
+  STANDOUT_HIGHLIGHTS,
+} from './profile'
 export { PROJECT_CARDS, SIDE_WORK_ARCHIVE } from './projects'
 export { ACHIEVEMENT_CARDS } from './achievements'
 export { REFERENCE_CARDS } from './references'

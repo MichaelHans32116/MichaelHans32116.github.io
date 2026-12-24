@@ -1,5 +1,8 @@
 import buildbidHomeImg from '../images/buildbid/01-home.png'
+import hackforgovNationalsScoreboardImg from '../images/web/hackforgov-nationals-scoreboard.jpg'
+import hackforgovNationalsSoloImg from '../images/web/hackforgov-nationals-solo.jpg'
 import hackforgovNationalsStageImg from '../images/web/hackforgov-nationals-stage.jpg'
+import hackforgovNationalsTimelineImg from '../images/web/hackforgov-nationals-timeline.jpg'
 import ojtMorirokuTeamImg from '../images/web/ojt-moriroku-team.jpg'
 import { StandoutHighlight } from './types'
 
@@ -29,6 +32,38 @@ export const PROFILE = {
   heroBio:
     "I'm a 4th-year BSIT student (95.36% GWA, Magna Cum Laude track) and DOST-SEI scholar at FAITH Colleges. I finished 1st Runner-Up nationwide at DICT HackForGov 5 National Finals (tied #1 at 3,450 pts), shipped internal ASP.NET Core & MariaDB systems rated Outstanding at Moriroku PH, and build practical database-heavy web, mobile, and AWS cloud apps.",
 }
+
+export const LATEST_ACHIEVEMENT_SPOTLIGHT = {
+  cardId: 'hackforgov',
+  eyebrow: 'Latest Achievement · Dec 17, 2026',
+  title: 'DICT HackForGov 5 National Finals: 1st Runner-Up',
+  metric: 'Tied #1 (3,450 pts) · 22+ Teams · Team 0x0FFBY0N3',
+  issuer: 'DICT CERT-PH · Novotel Manila Araneta City, QC',
+  summary:
+    'Qualified as CALABARZON #1 Top Individual Scorer and placed 1st Runner-Up nationwide across 46 Web, OSINT, Binary/RE, and Forensics challenges (tied #1 score with NullBytez).',
+  photos: [
+    {
+      src: hackforgovNationalsSoloImg,
+      alt: 'Michael Hans Magbojos holding the DICT HackForGov 5 National Finals 1st Runner-Up plaque',
+      label: 'Nationals 1st Runner-Up Plaque',
+    },
+    {
+      src: hackforgovNationalsStageImg,
+      alt: 'Team 0x0FFBY0N3 on the DICT HackForGov 5 National Finals awarding stage',
+      label: 'Nationals Awarding Stage',
+    },
+    {
+      src: hackforgovNationalsScoreboardImg,
+      alt: 'DICT HackForGov 5 National Finals scoreboard showing Team 0x0FFBY0N3 tied #1 at 3,450 pts',
+      label: 'Final Scoreboard (Tied #1 · 3,450 pts)',
+    },
+    {
+      src: hackforgovNationalsTimelineImg,
+      alt: 'DICT HackForGov 5 National Finals top 10 teams score timeline graph',
+      label: 'Top 10 Teams Score Graph',
+    },
+  ],
+} as const
 
 export const STANDOUT_HIGHLIGHTS: StandoutHighlight[] = [
   {

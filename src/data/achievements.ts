@@ -15,46 +15,12 @@ import { DeckCardItem } from './types'
 
 export const ACHIEVEMENT_CARDS: DeckCardItem[] = [
   {
-    id: 'topcit',
-    category: 'achievements',
-    ygoFrame: 'spell',
-    ygoSubHeader: '[Continuous Spell Card]',
-    ygoTypeLine: 'Continuous Spell Card',
-    ygoSetCode: 'ACHV-001',
-    typeTag: 'Spell Card',
-    title: 'TOPCIT Level 3',
-    subtitle: 'Score 410 / 1000 (#TL2603001540)',
-    cardEffect:
-      'IITP South Korea practical ICT certification (Score: 410/1000) verifying software architecture, SQL data management, networking, ethics & security.',
-    visualKind: 'screenshot',
-    imageSrc: '/assets/achievements/topcit-certificate.png',
-    previewImages: [
-      { src: '/assets/achievements/topcit-certificate.png', label: 'Official Certificate' },
-      { src: topcitExamImg, label: 'Exam Day' },
-    ],
-    period: 'July 23, 2026',
-    roleOrIssuer: 'IITP, Republic of Korea (Level 3)',
-    metricBadge: '410 / 1000',
-    details: {
-      headingA: 'Assessment Scope',
-      bodyA:
-        'Test of Practical Competency in ICT administered under IITP Korea evaluating software coding, data management, architecture, security, and project management.',
-      headingB: 'Verified Score',
-      bodyB: 'Achieved Level 3 certification (410 / 1000, Certificate #TL2603001540).',
-      bullets: [
-        'Evaluated across practical coding and systems architecture tasks',
-        'Official certificate attached for direct recruiter inspection',
-      ],
-    },
-    links: [],
-  },
-  {
     id: 'hackforgov',
     category: 'achievements',
     ygoFrame: 'spell',
     ygoSubHeader: '[Quick-Play Spell Card]',
     ygoTypeLine: 'Quick-Play Spell Card',
-    ygoSetCode: 'ACHV-002',
+    ygoSetCode: 'ACHV-001',
     typeTag: 'Spell Card',
     title: 'DICT HackForGov 5 CTF',
     subtitle: 'National 1st Runner-Up & CALABARZON #1',
@@ -93,6 +59,40 @@ export const ACHIEVEMENT_CARDS: DeckCardItem[] = [
     links: [
       { label: 'Nationals Writeups (GitHub)', url: 'https://github.com/Llenoxinn/H4G5-Nationals', kind: 'github' },
     ],
+  },
+  {
+    id: 'topcit',
+    category: 'achievements',
+    ygoFrame: 'spell',
+    ygoSubHeader: '[Continuous Spell Card]',
+    ygoTypeLine: 'Continuous Spell Card',
+    ygoSetCode: 'ACHV-002',
+    typeTag: 'Spell Card',
+    title: 'TOPCIT Level 3',
+    subtitle: 'Score 410 / 1000 (#TL2603001540)',
+    cardEffect:
+      'IITP South Korea practical ICT certification (Score: 410/1000) verifying software architecture, SQL data management, networking, ethics & security.',
+    visualKind: 'screenshot',
+    imageSrc: '/assets/achievements/topcit-certificate.png',
+    previewImages: [
+      { src: '/assets/achievements/topcit-certificate.png', label: 'Official Certificate' },
+      { src: topcitExamImg, label: 'Exam Day' },
+    ],
+    period: 'July 23, 2026',
+    roleOrIssuer: 'IITP, Republic of Korea (Level 3)',
+    metricBadge: '410 / 1000',
+    details: {
+      headingA: 'Assessment Scope',
+      bodyA:
+        'Test of Practical Competency in ICT administered under IITP Korea evaluating software coding, data management, architecture, security, and project management.',
+      headingB: 'Verified Score',
+      bodyB: 'Achieved Level 3 certification (410 / 1000, Certificate #TL2603001540).',
+      bullets: [
+        'Evaluated across practical coding and systems architecture tasks',
+        'Official certificate attached for direct recruiter inspection',
+      ],
+    },
+    links: [],
   },
   {
     id: 'isite-java',

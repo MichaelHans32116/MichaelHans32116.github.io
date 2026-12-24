@@ -46,7 +46,7 @@ const NAV_PHASES: { id: PortfolioPhase; code: string; label: string; banner: str
 export function App() {
   const [activeStage, setActiveStage] = useState<'draw' | 'portfolio'>('draw')
   const [activePhase, setActivePhase] = useState<PortfolioPhase>('standby')
-  const [deckFilter, setDeckFilter] = useState<DeckCategory>('projects')
+  const [deckFilter, setDeckFilter] = useState<DeckCategory>('all')
   const [selectedCardModal, setSelectedCardModal] = useState<{
     item: DeckCardItem
     originRect: OriginRect | null
