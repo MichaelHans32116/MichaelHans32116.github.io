@@ -65,6 +65,21 @@ export function MobileBottomNav({ activePhase, theme, onSelectPhase }: MobileBot
   }, [])
 
   useEffect(() => {
+    if (handOpen && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('mh-dismiss-tour'))
+    }
+  }, [handOpen])
+
+  useEffect(() => {
+    const onTourStart = () => {
+      setHandOpen(false)
+      setHoveredPhase(null)
+    }
+    window.addEventListener('mh-tour-start', onTourStart)
+    return () => window.removeEventListener('mh-tour-start', onTourStart)
+  }, [])
+
+  useEffect(() => {
     if (!handOpen) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {

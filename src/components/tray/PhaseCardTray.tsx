@@ -129,6 +129,18 @@ export function PhaseCardTray({
   )
 
   useEffect(() => {
+    if (isOpen && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('mh-dismiss-tour'))
+    }
+  }, [isOpen])
+
+  useEffect(() => {
+    const onTourStart = () => setIsOpen(false)
+    window.addEventListener('mh-tour-start', onTourStart)
+    return () => window.removeEventListener('mh-tour-start', onTourStart)
+  }, [])
+
+  useEffect(() => {
     if (!isOpen) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {

@@ -48,6 +48,9 @@ export const AboutSection: React.FC = () => {
 
   const openDeck = (idx: number, el?: HTMLElement | null) => {
     duelSfx.playHover()
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('mh-dismiss-tour'))
+    }
     setTriggerEl(el ?? null)
     setActivePhotoIdx(0)
     setActiveDeckIdx(idx)

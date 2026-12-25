@@ -145,6 +145,13 @@ export function App() {
     [clearSwipeHint, switchPhase],
   )
 
+  const startPortfolioTour = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('mh-tour-start'))
+    }
+    setPortfolioTourOpen(true)
+  }, [])
+
   const closePortfolioTour = useCallback(() => {
     setPortfolioTourOpen(false)
     try {
@@ -153,6 +160,13 @@ export function App() {
       // ignore storage failure
     }
   }, [])
+
+  useEffect(() => {
+    if (!portfolioTourOpen) return
+    const onDismissTour = () => closePortfolioTour()
+    window.addEventListener('mh-dismiss-tour', onDismissTour)
+    return () => window.removeEventListener('mh-dismiss-tour', onDismissTour)
+  }, [closePortfolioTour, portfolioTourOpen])
 
   useEffect(() => {
     if (activeStage !== 'portfolio' || activePhase !== 'standby') return
@@ -239,6 +253,12 @@ export function App() {
 
   const handleOpenCard = useCallback((card: DeckCardItem, originEl?: HTMLElement | null) => {
     duelSfx.playHover()
+    setPortfolioTourOpen(false)
+    try {
+      window.localStorage.setItem(PORTFOLIO_TOUR_KEY, 'done')
+    } catch {
+      // ignore storage failure
+    }
     setSelectedCardModal({
       item: card,
       originRect: captureOriginRect(originEl ?? null),
@@ -355,7 +375,7 @@ export function App() {
                   type="button"
                   onClick={() => {
                     duelSfx.playHover()
-                    setPortfolioTourOpen(true)
+                    startPortfolioTour()
                   }}
                   className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-xs font-medium text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)] sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5"
                   title="Guided page tour"
@@ -399,7 +419,7 @@ export function App() {
                 <MobileHeaderMenu
                   onStartTour={() => {
                     duelSfx.playHover()
-                    setPortfolioTourOpen(true)
+                    startPortfolioTour()
                   }}
                   onReplayDraw={handleReplayDraw}
                 />

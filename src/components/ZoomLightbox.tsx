@@ -83,6 +83,9 @@ export const ZoomLightbox: React.FC<ZoomLightboxProps> = ({
 
   useEffect(() => {
     if (!open) return
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('mh-dismiss-tour'))
+    }
     const safeIdx = Math.max(0, Math.min(items.length - 1, initialIndex))
     setIndex(safeIdx)
     setScale(1)
