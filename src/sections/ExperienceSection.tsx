@@ -9,9 +9,6 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenCard
   return (
     <div className="space-y-10 sm:space-y-14">
       <div className="space-y-2 border-b border-[var(--color-border-subtle)] pb-5 sm:pb-6">
-        <p className="font-mono-tech text-[11px] font-semibold tracking-[0.16em] text-[var(--color-accent-primary)] uppercase">
-          BATTLE PHASE
-        </p>
         <h1 className="font-editorial text-3xl text-[var(--color-text-primary)] sm:text-4xl">
           Experience &amp; Field Record
         </h1>
@@ -26,19 +23,17 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenCard
             key={exp.id}
             className="rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] p-5 sm:p-7"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono-tech text-xs text-[var(--color-text-muted)]">
+            <div className="space-y-1">
+              <h2 className="text-base font-semibold text-[var(--color-text-primary)] sm:text-lg">
+                {exp.role}
+              </h2>
+              <p className="text-sm text-[var(--color-text-secondary)]">
+                {exp.company}, {exp.location}
+              </p>
+              <p className="font-mono-tech text-xs text-[var(--color-text-muted)]">
                 {exp.period}
-              </span>
-              <span className="font-mono-tech text-[11px] font-semibold text-[var(--color-accent-primary)]">
-                {exp.badge}
-              </span>
+              </p>
             </div>
-            <h2 className="mt-2.5 text-base font-semibold text-[var(--color-text-primary)] sm:mt-3 sm:text-lg">
-              {exp.role}
-            </h2>
-            <p className="mt-0.5 text-sm text-[var(--color-text-secondary)]">{exp.company}</p>
-            <p className="text-xs text-[var(--color-text-muted)]">{exp.location}</p>
             <ul className="mt-4 space-y-2 text-[13px] leading-relaxed text-[var(--color-text-secondary)] sm:text-sm">
               {exp.points.map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5">

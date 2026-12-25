@@ -11,9 +11,9 @@ export const EXPERIENCE_HIGHLIGHTS: ExperienceHighlight[] = [
     period: 'June 8 – August 8, 2026 (248 Hours)',
     badge: 'Rated Outstanding',
     points: [
-      'Built the Gate Pass Request System (88 hrs, rated 1 - Outstanding) in ASP.NET Core 8, MariaDB & Docker for approvals, digital signatures, A6 slips, and QR gate scans.',
-      'Co-developed the HRAD Monitoring & Ticketing System (32 hrs, rated 1 - Outstanding) with ASP.NET Core 8, Dapper, 15 MariaDB stored procedures & JWT (HS256) auth.',
-      'Handled daily plant IT operations & helpdesk support (128 hrs, rated 1 - Outstanding) covering DNS, Wi-Fi, LAN/Cat6 cabling, printers, office PCs, and local servers.',
+      'Spent 88 hours building the Gate Pass Request System (rated 1, Outstanding) in ASP.NET Core 8, MariaDB, and Docker so plant supervisors could approve requests digitally and print A6 QR slips straight for the guard house.',
+      'Teamed up for 32 hours on the HRAD Monitoring & Ticketing System (rated 1, Outstanding), wiring ASP.NET Core 8, Dapper, 15 MariaDB stored procedures, and JWT (HS256) auth.',
+      'Covered 128 hours of daily plant IT ops and helpdesk support (rated 1, Outstanding), keeping DNS, Wi-Fi, Cat6/LAN runs, printers, office PCs, and local servers running smoothly.',
     ],
   },
   {
@@ -21,12 +21,12 @@ export const EXPERIENCE_HIGHLIGHTS: ExperienceHighlight[] = [
     role: 'Lead UI/UX & Full-Stack Infrastructure Developer',
     company: 'BuildBid (thebuildbid.com)',
     location: 'Calamba City, Laguna (Hybrid)',
-    period: 'June – August 2026',
+    period: 'June - August 2026',
     badge: 'Live Pilot',
     points: [
-      'Architected a sealed-bid construction marketplace with Next.js 16, React 19, TypeScript, Tailwind v4, and Supabase PostgreSQL.',
-      'Enforced rival bid secrecy and PII protection directly in SQL Row Level Security policies verified by automated probe scripts.',
-      'Delivered Leaflet/PSGC proximity search, Excel BOQ import (SheetJS), AI BOQ extraction, and GitHub Actions CI + Vitest.',
+      'Took BuildBid to live pilot as a sealed-bid construction marketplace on Next.js 16, React 19, TypeScript, Tailwind v4, and Supabase PostgreSQL.',
+      'Locked rival bid secrecy and private business contacts right inside SQL Row Level Security policies, then hammered them with automated probe scripts to be sure nothing leaked.',
+      'Shipped Leaflet/PSGC supplier proximity search, Excel BOQ import via SheetJS, AI BOQ extraction, and GitHub Actions CI with Vitest.',
     ],
   },
 ]

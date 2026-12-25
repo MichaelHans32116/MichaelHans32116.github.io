@@ -54,12 +54,12 @@ export const PROJECT_CARDS: DeckCardItem[] = [
       'Vitest + GitHub Actions',
     ],
     details: {
-      headingA: 'Problem Solved',
+      headingA: 'Why We Built It',
       bodyA:
-        'Contractors lose margin to middlemen and opaque pricing, while open bidding leaks rival supplier quotes and private business numbers.',
-      headingB: 'Architecture & Execution',
+        'Contractors lose real margin to middlemen and messy back-and-forth quotes, while open bidding exposes rival supplier prices and private business numbers.',
+      headingB: 'How It Works',
       bodyB:
-        'Built with Next.js 16, TypeScript, and Supabase PostgreSQL. Sealed-bid privacy, split awards, and PII guards run at the SQL RLS layer verified by direct API probes.',
+        'Built with Next.js 16, TypeScript, and Supabase PostgreSQL. Instead of trusting frontend checks, sealed-bid secrecy, split awards, and PII guards sit directly inside SQL Row Level Security policies verified by automated probe scripts.',
       bullets: [
         'Shipped from initial architecture through live pilot deployment on Vercel',
         'Leaflet + Philippine PSGC supplier geolocation proximity search',
@@ -102,12 +102,12 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     metricBadge: 'AWS + YOLO11',
     stack: ['Python', 'YOLO11', 'Raspberry Pi', 'AWS EC2', 'AWS ALB & Auto Scaling', 'AWS RDS & S3', 'React Native'],
     details: {
-      headingA: 'Problem Solved',
+      headingA: 'Why We Built It',
       bodyA:
-        'Melon fruit flies damage bitter gourd farms before manual checks catch population spikes.',
-      headingB: 'Architecture & Execution',
+        'By the time manual field checks spot melon fruit flies, bitter gourd crops have already taken the hit.',
+      headingB: 'How It Works',
       bodyB:
-        'Led our 3-member capstone team building a solar-powered IoT trap running trained YOLO11 models, syncing trap counts, weather logs, and field history to AWS and a companion mobile app.',
+        'I led our 3-member capstone team in building a solar-powered Raspberry Pi trap running trained YOLO11 vision models. It counts flies right in the field and streams counts, weather logs, and trap history up to AWS (ALB, Auto Scaling, RDS, and S3) and our companion mobile app.',
       bullets: [
         'Defended Nov 2026 after multi-module hardware & software UAT verification',
         'Multi-tier AWS backend with Application Load Balancer, Auto Scaling, RDS & S3',
@@ -140,12 +140,12 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     metricBadge: 'Outstanding',
     stack: ['C#', 'ASP.NET Core', '.NET 8', 'MariaDB', 'Docker', 'QR Tracking', 'Digital Signatures'],
     details: {
-      headingA: 'Problem Solved',
+      headingA: 'Why We Built It',
       bodyA:
-        'Paper gate slips slowed down supervisor sign-offs and complicated plant guard-house audit reconciliation.',
-      headingB: 'Architecture & Execution',
+        'Paper gate slips bottlenecked supervisor approvals and turned guard-house end-of-day audits into a slow manual chore.',
+      headingB: 'How It Works',
       bodyB:
-        'Containerized ASP.NET Core (.NET 8) REST API and web client backed by MariaDB, paired with a Python signature-compression service and QR scan logs.',
+        'We shipped a containerized ASP.NET Core (.NET 8) REST API and web portal backed by MariaDB, paired with a Python signature-compression service, printable A6 slips, and instant QR guard-house scans.',
       bullets: [
         'Multi-stage approval routing, digital signatures, and A6 print slips',
         'Resolved UAT bugs across approval visibility, signature capture, and session cleanup',
@@ -178,12 +178,12 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     metricBadge: '.NET 8 + MariaDB',
     stack: ['C#', 'ASP.NET Core 8', 'Dapper', 'MariaDB', 'Docker', 'Nginx 1.27', 'JWT (HS256)', 'AWS EC2'],
     details: {
-      headingA: 'Problem Solved',
+      headingA: 'Why We Built It',
       bodyA:
-        'Internal HR and Admin service requests needed centralized status tracking, file uploads, and role-scoped routing across plant departments.',
-      headingB: 'Architecture & Cloud Deployment',
+        'Internal HR and Admin requests were scattered, making it hard to track ticket status, file attachments, and department handoffs.',
+      headingB: 'How It Works',
       bodyB:
-        'Built with ASP.NET Core (.NET 8) API, Dapper, 15 MariaDB stored procedures and views, and JWT (HS256) auth. Deployed in Docker Compose behind Nginx 1.27 reverse proxy across two AWS EC2 instances.',
+        'We built it on ASP.NET Core (.NET 8), Dapper, 15 MariaDB stored procedures and views, and JWT (HS256) auth, then deployed it in Docker Compose behind Nginx 1.27 across two AWS EC2 instances.',
       bullets: [
         'Department-level hashtag ticket routing, verifier workflows & file attachments (32 hrs, Rated Outstanding)',
         'Docker Compose + Nginx 1.27 two-EC2 AWS deployment with repeatable rollout scripts',
@@ -216,12 +216,12 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     metricBadge: 'Web + Expo',
     stack: ['C#', '.NET 8', 'SQL Server', 'React Native', 'Expo', 'JavaScript', 'Vercel'],
     details: {
-      headingA: 'Problem Solved',
+      headingA: 'Why We Built It',
       bodyA:
-        'Coordinated web and mobile client applications for House of Worship Los Baños sharing a consistent SQL Server database and API contract.',
-      headingB: 'Architecture & Execution',
+        'My home church, House of Worship Los Baños, needed one reliable place for member records, attendance, events, finance, and worship team schedules across both web and mobile.',
+      headingB: 'How It Works',
       bodyB:
-        'Owned sprint management across three collaborated courses, SQL Server schema design, C# API endpoints, Vercel web portal, and Expo React Native mobile builds.',
+        'I ran sprints across three collaborated courses and wired a single C# (.NET 8) REST backend and normalized SQL Server database serving both our Vercel web portal and Expo React Native mobile app.',
       bullets: [
         'Unified REST backend serving both web and mobile clients',
         'Led sprint coordination and integration debugging',

@@ -11,7 +11,7 @@ export const TurnBannerOverlay: React.FC<TurnBannerOverlayProps> = ({ leaving, t
       data-leaving={leaving ? 'true' : 'false'}
       className="ygo-turn-banner pointer-events-none fixed inset-0 z-30 flex flex-col items-center justify-center px-6"
     >
-      <div className="relative flex w-[min(560px,88vw)] flex-col items-center gap-3 py-5">
+      <div className="relative flex w-[min(680px,92vw)] flex-col items-center gap-3 py-5">
         <div
           aria-hidden="true"
           className="ygo-turn-line h-[1.5px] w-full"
@@ -22,14 +22,14 @@ export const TurnBannerOverlay: React.FC<TurnBannerOverlayProps> = ({ leaving, t
         />
 
         <div
-          className={`relative flex items-center justify-center overflow-hidden px-5 py-1.5 ${
+          className={`relative flex items-center justify-center overflow-hidden px-6 py-2 ${
             theme === 'light'
               ? 'rounded-[4px] bg-[#0b101d]/76 shadow-[0_14px_34px_rgba(15,23,42,0.34)]'
               : ''
           }`}
         >
           <h1
-            className="ygo-turn-text relative select-none text-center text-[clamp(2.1rem,7.8vw,4rem)] font-black uppercase"
+            className="ygo-turn-text relative select-none whitespace-nowrap text-center text-[clamp(1.75rem,6.6vw,3.6rem)] font-black uppercase tracking-[0.14em]"
             style={{
               fontFamily: 'var(--font-family-card-title)',
               background: 'linear-gradient(180deg, #ffffff 0%, #e2e8f0 48%, #94a3b8 100%)',

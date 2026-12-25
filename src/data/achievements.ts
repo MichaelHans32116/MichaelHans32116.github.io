@@ -46,10 +46,10 @@ export const ACHIEVEMENT_CARDS: DeckCardItem[] = [
     details: {
       headingA: 'National Finals & Regional Path',
       bodyA:
-        'Earned a National Finals Wildcard as #1 Top Individual Scorer in DICT CALABARZON (Oct 15, 2026, Tagaytay), then represented Region IV-A as Team 0x0FFBY0N3 across 46 challenges (Web, OSINT, Binary/RE, Forensics, Stego, Misc) at Novotel Manila Araneta City, QC (Dec 17, 2026).',
+        'It started in Tagaytay on Oct 15, 2026, where I ranked #1 Top Individual Scorer in DICT CALABARZON to lock in a National Finals wildcard. On Dec 17, 2026, I walked into Novotel Manila Araneta City in QC with Team 0x0FFBY0N3 to face 22+ regional champion and wildcard teams across 46 Web, OSINT, Binary/RE, Forensics, Stego, and Misc challenges.',
       headingB: 'Result',
       bodyB:
-        'Placed 1st Runner-Up nationwide among 22+ regional champion and wildcard teams, tying Champion NullBytez at 3,450 pts (+145 pts over #3 MISF1Ts; decided on submission speed only).',
+        'We finished 1st Runner-Up nationwide after tying Champion NullBytez at 3,450 points (145 points clear of #3 MISF1Ts), decided purely on submission speed. We also published our post-competition writeups on GitHub so others can learn from the solves.',
       bullets: [
         '1st Runner-Up Nationwide · Team 0x0FFBY0N3 (3,450 pts, Dec 17, 2026)',
         'CALABARZON #1 Top Individual CTF Scorer (Oct 15, 2026)',
@@ -119,9 +119,9 @@ export const ACHIEVEMENT_CARDS: DeckCardItem[] = [
     details: {
       headingA: 'Competition Overview',
       bodyA:
-        'Nationwide timed Java programming competition measuring algorithmic accuracy, time complexity discipline, and edge-case handling.',
+        'Represented FAITH Colleges in a timed nationwide Java competition focused on clean algorithms, time complexity, and tricky edge cases.',
       headingB: 'Result',
-      bodyB: 'Earned a 100% perfect score (65/65 in 56:17) across all test cases and placed 6th overall nationwide.',
+      bodyB: 'Cleared every single test case for a perfect 65/65 (100%) in 56:17 and walked away 6th overall nationwide.',
       bullets: ['100% perfect test-case pass rate (65/65)', '6th place overall nationwide'],
     },
     links: [],
@@ -186,9 +186,9 @@ export const ACHIEVEMENT_CARDS: DeckCardItem[] = [
       headingA: 'Scholarship Grant',
       bodyA:
         'Awarded the Ad Astra Manuel Quezon Scholarship by FAITH Colleges on September 9, 2023 after passing the institutional scholarship evaluation.',
-      headingB: 'Academic Standing (Magna Cum Laude Track)',
+      headingB: 'Academic Standing',
       bodyB:
-        'Maintains a 95.36% cumulative GWA across 140 passed units (0 failed, 0 dropped), earning 5x President’s Lister (1Y1S–3Y1S) and Dean’s Lister (3Y2S) honors.',
+        "I've kept a 95.36% cumulative GWA across 140 passed units with zero failures or drops, earning 5x President's Lister (1Y1S-3Y1S) and Dean's Lister (3Y2S) honors along the Magna Cum Laude track.",
       bullets: [
         '100% tuition grant + 50% miscellaneous fee grant (continuous AY 2023–2027)',
         '95.36% cumulative GWA · 5x President’s Lister & Dean’s Lister',

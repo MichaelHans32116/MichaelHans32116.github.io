@@ -222,14 +222,9 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
         {(deckFilter === 'all' || deckFilter === 'side') && (
           <section className="space-y-5 border-t border-dashed border-[var(--color-border-hover)] pt-8 sm:space-y-6 sm:pt-10">
             <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-2.5">
-              <div>
-                <p className="font-mono-tech text-[10px] font-semibold tracking-[0.16em] text-[var(--color-accent-primary)] uppercase">
-                  SIDE DECK ZONE
-                </p>
-                <h2 className="mt-1 font-editorial text-xl leading-snug text-[var(--color-text-primary)] sm:text-2xl">
-                  Side Deck: Tools, Coursework &amp; Collaborations
-                </h2>
-              </div>
+              <h2 className="font-editorial text-xl leading-snug text-[var(--color-text-primary)] sm:text-2xl">
+                Side Deck: Tools, Coursework &amp; Collaborations
+              </h2>
               <span className="shrink-0 font-mono-tech text-xs text-[var(--color-text-muted)]">
                 {SIDE_WORK_ARCHIVE.length}
               </span>

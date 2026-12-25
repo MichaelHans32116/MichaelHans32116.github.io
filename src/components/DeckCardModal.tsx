@@ -181,21 +181,16 @@ export const DeckCardModal: React.FC<DeckCardModalProps> = ({ item, originRect =
 
         <div className="min-h-0 flex-1 p-4 sm:p-7 lg:p-10 md:overflow-y-auto md:overscroll-contain">
           <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-4 sm:pb-5">
-            <div className="min-w-0 flex-1 space-y-1.5">
+            <div className="min-w-0 flex-1 space-y-1">
               <h2
                 id="deck-modal-title"
                 className="font-editorial text-xl leading-snug text-[var(--color-text-primary)] sm:text-3xl"
               >
                 {item.title}
               </h2>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <p className="text-xs font-medium text-[var(--color-text-secondary)] sm:text-sm">
-                  {item.roleOrIssuer}
-                </p>
-                <span className="font-mono-tech text-[11px] text-[var(--color-text-muted)] sm:text-xs">
-                  {item.period}
-                </span>
-              </div>
+              <p className="text-xs text-[var(--color-text-muted)] sm:text-sm">
+                {item.roleOrIssuer}, {item.period}
+              </p>
             </div>
 
             <button

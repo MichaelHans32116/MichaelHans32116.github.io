@@ -153,9 +153,6 @@ export const AboutSection: React.FC = () => {
   return (
     <div className="space-y-10 sm:space-y-12">
       <section className="space-y-2.5 border-b border-[var(--color-border-subtle)] pb-5 sm:pb-6">
-        <p className="font-mono-tech text-[11px] font-semibold tracking-[0.16em] text-[var(--color-accent-primary)] uppercase">
-          MAIN PHASE 2
-        </p>
         <h1 className="font-editorial text-[2rem] leading-tight text-[var(--color-text-primary)] sm:text-[42px]">
           Outside the IDE.
         </h1>

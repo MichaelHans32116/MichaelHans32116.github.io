@@ -166,25 +166,12 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onOpenCard, onGoContac
             </div>
 
             <div className="flex flex-col justify-between gap-4">
-              <div className="space-y-2.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center rounded-[2px] bg-[var(--color-action-primary-bg)] px-2 py-0.5 font-mono-tech text-[10px] font-semibold tracking-[0.12em] text-[var(--color-action-primary-fg)] uppercase">
-                    {LATEST_ACHIEVEMENT_SPOTLIGHT.eyebrow}
-                  </span>
-                  <span className="font-mono-tech text-[11px] font-semibold text-[var(--color-accent-primary)]">
-                    {LATEST_ACHIEVEMENT_SPOTLIGHT.metric}
-                  </span>
-                </div>
-
+              <div className="space-y-3">
                 <h3 className="font-editorial text-xl leading-snug text-[var(--color-text-primary)] sm:text-2xl">
                   {LATEST_ACHIEVEMENT_SPOTLIGHT.title}
                 </h3>
 
-                <p className="text-xs font-medium text-[var(--color-text-muted)]">
-                  {LATEST_ACHIEVEMENT_SPOTLIGHT.issuer}
-                </p>
-
-                <p className="text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] sm:text-sm">
+                <p className="text-[13.5px] leading-[1.7] text-[var(--color-text-secondary)] sm:text-[14.5px]">
                   {LATEST_ACHIEVEMENT_SPOTLIGHT.summary}
                 </p>
               </div>

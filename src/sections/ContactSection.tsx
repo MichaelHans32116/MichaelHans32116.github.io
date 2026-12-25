@@ -86,9 +86,6 @@ export const ContactSection: React.FC = () => {
       <div className="grid gap-7 sm:gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
         <div className="space-y-5 sm:space-y-6">
           <div className="space-y-2.5 sm:space-y-3">
-            <p className="font-mono-tech text-[11px] font-semibold tracking-[0.16em] text-[var(--color-accent-primary)] uppercase">
-              END PHASE
-            </p>
             <h1 className="font-editorial text-[2rem] leading-tight text-[var(--color-text-primary)] sm:text-[42px]">
               Your turn. Let&rsquo;s build.
             </h1>

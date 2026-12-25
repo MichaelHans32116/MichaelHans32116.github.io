@@ -31,9 +31,9 @@ export const REFERENCE_CARDS: DeckCardItem[] = [
     roleOrIssuer: 'IT Senior Supervisor, Moriroku Philippines, Inc.',
     metricBadge: 'Supervisor',
     details: {
-      headingA: 'Relationship & Verification Scope',
+      headingA: 'How We Worked Together',
       bodyA:
-        'Direct IT Senior Supervisor during Hans’s 248-hour internship at Moriroku Philippines, Inc. in Laguna Technopark, Biñan.',
+        'Sir Lyndon was my direct IT Senior Supervisor during my 248-hour internship at Moriroku Philippines, Inc. in Laguna Technopark, Biñan.',
       headingB: 'Contact Information',
       bodyB: 'Official work email listed on resume: l.balois@moriroku.com.ph.',
       bullets: [
@@ -69,9 +69,9 @@ export const REFERENCE_CARDS: DeckCardItem[] = [
     roleOrIssuer: 'CodeChum–ISITE Coach & Capstone Panelist, FAITH Colleges',
     metricBadge: 'Coach & Panelist',
     details: {
-      headingA: 'Relationship & Verification Scope',
+      headingA: 'How We Worked Together',
       bodyA:
-        'Served as CodeChum–ISITE Java National Competition Coach and InsecTra Capstone Defense Panelist at FAITH Colleges, Tanauan City, Batangas.',
+        'Sir Ade coached me for the CodeChum-ISITE Java National Competition and sat on our InsecTra Capstone Defense panel at FAITH Colleges, Tanauan City, Batangas.',
       headingB: 'Contact Information',
       bodyB: 'Faculty email listed on resume: cssalsona@firstasia.edu.ph.',
       bullets: [
@@ -105,9 +105,9 @@ export const REFERENCE_CARDS: DeckCardItem[] = [
     roleOrIssuer: 'Cybersecurity Specialist, HackForGov 5 Coach & Panelist',
     metricBadge: 'CyberSec Coach',
     details: {
-      headingA: 'Relationship & Verification Scope',
+      headingA: 'How We Worked Together',
       bodyA:
-        'Cybersecurity Specialist who coached Hans for DICT HackForGov 5 (2026) Regional & National Finals and served as an InsecTra Capstone Defense Panelist at FAITH Colleges.',
+        'Ma’am Angelica coached our team for DICT HackForGov 5 (2026) Regional and National Finals and served on our InsecTra Capstone Defense panel at FAITH Colleges.',
       headingB: 'Contact Details',
       bodyB: 'Direct faculty/coach email available upon recruiter verification request.',
       bullets: [
