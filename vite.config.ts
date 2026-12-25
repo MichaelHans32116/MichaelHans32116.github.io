@@ -9,15 +9,13 @@ export default defineConfig({
     cssCodeSplit: true,
     rollupOptions: {
       output: {
-        entryFileNames: 'assets/js/app.js',
-        chunkFileNames: 'assets/js/[name].js',
+        entryFileNames: 'assets/js/[hash].js',
+        chunkFileNames: 'assets/js/[hash].js',
         assetFileNames: (assetInfo) => {
           const name = assetInfo.names?.[0] ?? assetInfo.name ?? ''
-          if (name.endsWith('.css')) {
-            return name === 'index.css' ? 'assets/css/theme.css' : 'assets/css/[name][extname]'
-          }
-          if (/\.(png|jpe?g|webp|gif|svg|ico)$/i.test(name)) return 'assets/images/[name][extname]'
-          return 'assets/media/[name][extname]'
+          if (name.endsWith('.css')) return 'assets/css/[hash][extname]'
+          if (/\.(png|jpe?g|webp|gif|svg|ico)$/i.test(name)) return 'assets/images/[hash][extname]'
+          return 'assets/media/[hash][extname]'
         },
         manualChunks(rawId) {
           const id = rawId.replace(/\\/g, '/')
