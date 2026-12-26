@@ -43,6 +43,8 @@ const NAV_PHASES: { id: PortfolioPhase; code: string; label: string; banner: str
   { id: 'end', code: 'EP', label: 'Contact', banner: 'END PHASE' },
 ]
 
+const getPhaseTourKey = (phase: PortfolioPhase) => `${PORTFOLIO_TOUR_KEY}:${phase}`
+
 export function App() {
   const [activeStage, setActiveStage] = useState<'draw' | 'portfolio'>('draw')
   const [activePhase, setActivePhase] = useState<PortfolioPhase>('standby')
@@ -155,11 +157,11 @@ export function App() {
   const closePortfolioTour = useCallback(() => {
     setPortfolioTourOpen(false)
     try {
-      window.localStorage.setItem(PORTFOLIO_TOUR_KEY, 'done')
+      window.localStorage.setItem(getPhaseTourKey(activePhase), 'done')
     } catch {
       // ignore storage failure
     }
-  }, [])
+  }, [activePhase])
 
   useEffect(() => {
     if (!portfolioTourOpen) return
@@ -169,19 +171,22 @@ export function App() {
   }, [closePortfolioTour, portfolioTourOpen])
 
   useEffect(() => {
-    if (activeStage !== 'portfolio' || activePhase !== 'standby') return
+    if (activeStage !== 'portfolio' || selectedCardModal) return
+    const phaseSteps = TOUR_STEPS_BY_PHASE[activePhase]
+    if (!phaseSteps || phaseSteps.length === 0) return
     let seen = false
     try {
-      seen = window.localStorage.getItem(PORTFOLIO_TOUR_KEY) === 'done'
+      seen = window.localStorage.getItem(getPhaseTourKey(activePhase)) === 'done'
     } catch {
       seen = false
     }
     if (seen) return
+    const delay = activePhase === 'standby' ? 600 : 680
     const timer = window.setTimeout(() => {
       setPortfolioTourOpen(true)
-    }, 600)
+    }, delay)
     return () => window.clearTimeout(timer)
-  }, [activePhase, activeStage])
+  }, [activePhase, activeStage, selectedCardModal])
 
   useEffect(() => {
     return () => {
@@ -251,19 +256,22 @@ export function App() {
   const spellCards = useMemo(() => DECK_CARDS.filter((c) => c.category === 'achievements'), [])
   const monsterCards = useMemo(() => DECK_CARDS.filter((c) => c.category === 'references'), [])
 
-  const handleOpenCard = useCallback((card: DeckCardItem, originEl?: HTMLElement | null) => {
-    duelSfx.playHover()
-    setPortfolioTourOpen(false)
-    try {
-      window.localStorage.setItem(PORTFOLIO_TOUR_KEY, 'done')
-    } catch {
-      // ignore storage failure
-    }
-    setSelectedCardModal({
-      item: card,
-      originRect: captureOriginRect(originEl ?? null),
-    })
-  }, [])
+  const handleOpenCard = useCallback(
+    (card: DeckCardItem, originEl?: HTMLElement | null) => {
+      duelSfx.playHover()
+      setPortfolioTourOpen(false)
+      try {
+        window.localStorage.setItem(getPhaseTourKey(activePhase), 'done')
+      } catch {
+        // ignore storage failure
+      }
+      setSelectedCardModal({
+        item: card,
+        originRect: captureOriginRect(originEl ?? null),
+      })
+    },
+    [activePhase],
+  )
 
   const handleOpenCardById = useCallback(
     (cardId: string, originEl?: HTMLElement | null) => {

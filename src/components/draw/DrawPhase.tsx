@@ -455,21 +455,34 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
       return
     }
 
-    if (Math.hypot(rawDx, rawDy) < INTERACTION_THRESHOLD.clickTapMaxDeltaPx) {
-      runPullAndPopSequence(0, 0, true)
-      return
-    }
-
+    const wasTap = Math.hypot(rawDx, rawDy) < INTERACTION_THRESHOLD.clickTapMaxDeltaPx
     setPullGestureState('tap-hint')
-    gsap.to(pulledCardRef.current, {
-      x: 0,
-      y: 0,
-      z: 0,
-      rotateX: 0,
-      rotateZ: 0,
-      duration: 0.45,
-      ease: MOTION_EASE.gsapElastic,
-    })
+    if (wasTap) {
+      duelSfx.playHover()
+      gsap.fromTo(
+        pulledCardRef.current,
+        { y: 14, rotateX: -4 },
+        {
+          x: 0,
+          y: 0,
+          z: 0,
+          rotateX: 0,
+          rotateZ: 0,
+          duration: 0.48,
+          ease: MOTION_EASE.gsapElastic,
+        },
+      )
+    } else {
+      gsap.to(pulledCardRef.current, {
+        x: 0,
+        y: 0,
+        z: 0,
+        rotateX: 0,
+        rotateZ: 0,
+        duration: 0.45,
+        ease: MOTION_EASE.gsapElastic,
+      })
+    }
 
     window.setTimeout(() => {
       setPullGestureState((prev) => (prev === 'tap-hint' ? 'none' : prev))
@@ -548,7 +561,7 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
       if (
         introStep === 'ready' &&
         drawStage === 'idle' &&
-        (e.code === 'ArrowDown' || e.code === 'Space' || e.code === 'Enter')
+        e.code === 'ArrowDown'
       ) {
         e.preventDefault()
         duelSfx.unlockAudio()
@@ -730,7 +743,7 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
               onPointerCancel={handlePointerUp}
               role="button"
               tabIndex={drawStage === 'idle' && introStep === 'ready' ? 0 : -1}
-              aria-label="Tap or pull card downward to draw"
+              aria-label="Pull card downward to draw"
               className={`relative z-10 h-full w-full touch-none overflow-hidden rounded-[2px] shadow-[0_14px_26px_-10px_rgba(0,0,0,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-primary)] ${
                 introStep === 'ready' ? 'cursor-grab active:cursor-grabbing' : 'cursor-default'
               }`}
@@ -771,8 +784,8 @@ export const DrawPhase: React.FC<DrawPhaseProps> = ({
               {pullGestureState === 'ready'
                 ? 'Release to draw!'
                 : pullGestureState === 'tap-hint'
-                ? 'Pull farther or tap'
-                : 'Tap or pull card'}
+                ? 'Pull card down to draw'
+                : 'Pull card down'}
             </p>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { GuideTourStep, PortfolioPhase } from './types'
 
-export const PORTFOLIO_TOUR_KEY = 'mh-portfolio-tour-v1'
+export const PORTFOLIO_TOUR_KEY = 'mh-portfolio-tour-v2'
 
 export const TOUR_STEPS_BY_PHASE: Record<PortfolioPhase, GuideTourStep[]> = {
   standby: [
