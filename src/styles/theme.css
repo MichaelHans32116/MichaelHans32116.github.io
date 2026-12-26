@@ -13,10 +13,10 @@
   --color-accent-primary: #525e6e;
   --color-accent-bright: #94a3b8;
   --color-accent-glow: rgba(148, 163, 184, 0.36);
-  --color-zone-monster: rgba(120, 114, 98, 0.14);
-  --color-zone-spell-trap: rgba(120, 114, 98, 0.14);
-  --color-zone-field: rgba(100, 112, 129, 0.16);
-  --color-zone-deck: rgba(100, 112, 129, 0.22);
+  --color-zone-monster: rgba(96, 90, 74, 0.24);
+  --color-zone-spell-trap: rgba(96, 90, 74, 0.24);
+  --color-zone-field: rgba(71, 85, 105, 0.26);
+  --color-zone-deck: rgba(71, 85, 105, 0.30);
   --color-splash-aura-primary: rgba(120, 114, 98, 0.06);
   --color-splash-aura-secondary: rgba(148, 163, 184, 0.14);
   --color-brand-flame-top: #dc2626;
@@ -188,6 +188,54 @@
   transform: scale(var(--motion-press-scale-x), var(--motion-press-scale-y));
 }
 
+.ygo-modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent-primary) transparent;
+}
+
+.ygo-modal-scroll::-webkit-scrollbar {
+  display: block;
+  width: 7px;
+  height: 7px;
+}
+
+.ygo-modal-scroll::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--color-surface-muted) 70%, transparent);
+  border-radius: 999px;
+}
+
+.ygo-modal-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-accent-primary), var(--color-accent-bright));
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.ygo-modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-primary);
+}
+
+.ygo-emphasis {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-accent-primary) 58%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.ygo-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 420ms var(--motion-ease-out),
+    transform 420ms var(--motion-ease-out);
+}
+
+.ygo-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @keyframes ygoMediaFade {
   0% {
     opacity: 0;
@@ -290,5 +338,11 @@
 
   .ui-pressable:active:not(:disabled) {
     transform: none !important;
+  }
+
+  .ygo-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

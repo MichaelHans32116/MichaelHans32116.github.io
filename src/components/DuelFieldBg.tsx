@@ -10,9 +10,19 @@ import adeCard from '../cards/mobile/ref-ade.webp'
 import angelicaCard from '../cards/mobile/ref-angelica.webp'
 import lyndonCard from '../cards/mobile/ref-lyndon.webp'
 import topcitCard from '../cards/mobile/topcit.webp'
+import { PortfolioPhase } from '../data'
 
 interface DuelFieldBgProps {
   variant?: 'splash' | 'arena'
+  activePhase?: PortfolioPhase
+}
+
+const PHASE_GLOW_MAP: Record<PortfolioPhase, string> = {
+  standby: 'rgba(59, 130, 246, 0.08)',
+  main: 'rgba(15, 118, 110, 0.09)',
+  battle: 'rgba(190, 24, 93, 0.085)',
+  main2: 'rgba(109, 40, 217, 0.085)',
+  end: 'rgba(180, 83, 9, 0.085)',
 }
 
 const DESKTOP_MONSTER_X = [310, 476, 642, 808, 974]
@@ -59,7 +69,10 @@ const SPLASH_CARD_SRCS = [
   dostCard,
 ]
 
-export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) => {
+export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({
+  variant = 'arena',
+  activePhase = 'standby',
+}) => {
   const isSplash = variant === 'splash'
   const [cardsReady, setCardsReady] = useState(0)
   const [isCompact, setIsCompact] = useState<boolean>(() => {
@@ -162,7 +175,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
       : 'duel-field-perspective-mobile opacity-[0.34]'
     : isSplash
       ? 'duel-field-perspective opacity-100'
-      : 'opacity-[0.26]'
+      : 'opacity-[0.36]'
 
   const maskValue =
     isSplash || isCompact
@@ -180,7 +193,7 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
       {/* Subtle Playmat Micro-Dot Grid */}
       <div
         className={`duel-field-grid absolute inset-0 ${
-          isSplash ? 'opacity-50' : 'opacity-20'
+          isSplash ? 'opacity-50' : 'opacity-28'
         }`}
       />
 
@@ -192,6 +205,16 @@ export const DuelFieldBg: React.FC<DuelFieldBgProps> = ({ variant = 'arena' }) =
             'radial-gradient(ellipse 75% 58% at 50% 45%, var(--color-splash-aura-secondary) 0%, var(--color-splash-aura-primary) 44%, transparent 78%)',
         }}
       />
+
+      {/* Subtle Phase-Tinted Atmosphere on Arena */}
+      {!isSplash && (
+        <div
+          className="absolute inset-0 transition-opacity duration-500"
+          style={{
+            background: `radial-gradient(ellipse 68% 52% at 50% 18%, ${PHASE_GLOW_MAP[activePhase]} 0%, transparent 72%)`,
+          }}
+        />
+      )}
 
       {/* Architectural Yu-Gi-Oh! Duel Field Zones Blueprint */}
       <div

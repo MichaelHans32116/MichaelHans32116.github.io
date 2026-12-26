@@ -23,7 +23,7 @@ export const ACHIEVEMENT_CARDS: DeckCardItem[] = [
     ygoSetCode: 'ACHV-002b',
     typeTag: 'Spell Card',
     title: 'DICT HackForGov 5 Nationals',
-    subtitle: '1st Runner-Up Nationwide · Team 0x0FFBY0N3',
+    subtitle: '1st Runner-Up Nationwide',
     cardEffect:
       'Placed 1st Runner-Up nationwide among 22+ teams at the DICT HackForGov 5 National Finals (Novotel Manila, QC). Representing Team 0x0FFBY0N3, tied #1 overall at 3,450 pts across 46 CTF challenges.',
     visualKind: 'screenshot',
@@ -35,7 +35,7 @@ export const ACHIEVEMENT_CARDS: DeckCardItem[] = [
       { src: hackforgovNationalsTimelineImg, label: 'Top 10 Teams Score Graph' },
     ],
     period: 'December 17, 2026',
-    roleOrIssuer: 'DICT CERT-PH · Novotel Manila Araneta City, QC',
+    roleOrIssuer: 'DICT CERT-PH',
     metricBadge: 'Natl 1st Runner-Up',
     details: {
       headingA: 'National Finals Stage',

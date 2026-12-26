@@ -41,6 +41,8 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     period: 'June – August 2026',
     roleOrIssuer: 'Lead UI/UX & Full-Stack Developer',
     metricBadge: 'Live Pilot',
+    missionEdge:
+      'Eliminates bid leaks and middleman markups by enforcing sealed-bid secrecy and PII masking inside PostgreSQL RLS instead of trusting frontend checks.',
     stack: [
       'Next.js 16',
       'React 19',
@@ -100,6 +102,8 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     period: 'Jan – Nov 2026 (Defended)',
     roleOrIssuer: 'Capstone Team Lead',
     metricBadge: 'AWS + YOLO11',
+    missionEdge:
+      'Replaces late manual field checks with solar Raspberry Pi + YOLO11 edge detection streaming live counts to an auto-scaled AWS backend.',
     stack: ['Python', 'YOLO11', 'Raspberry Pi', 'AWS EC2', 'AWS ALB & Auto Scaling', 'AWS RDS & S3', 'React Native'],
     details: {
       headingA: 'Why We Built It',
@@ -138,6 +142,8 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     period: 'June – August 2026',
     roleOrIssuer: 'IT Intern at Moriroku Philippines, Inc.',
     metricBadge: 'Outstanding',
+    missionEdge:
+      'Replaced slow paper gate slips with multi-stage digital approvals, compressed signatures, A6 printables, and instant QR guard-house scans.',
     stack: ['C#', 'ASP.NET Core', '.NET 8', 'MariaDB', 'Docker', 'QR Tracking', 'Digital Signatures'],
     details: {
       headingA: 'Why We Built It',
@@ -176,6 +182,8 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     period: 'June – August 2026',
     roleOrIssuer: 'Co-Builder at Moriroku Philippines, Inc.',
     metricBadge: '.NET 8 + MariaDB',
+    missionEdge:
+      'Unified scattered HR and Admin requests into one .NET 8 + Dapper service desk backed by 15 MariaDB stored procedures and JWT role scoping.',
     stack: ['C#', 'ASP.NET Core 8', 'Dapper', 'MariaDB', 'Docker', 'Nginx 1.27', 'JWT (HS256)', 'AWS EC2'],
     details: {
       headingA: 'Why We Built It',
@@ -214,6 +222,8 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     period: 'Dec 2025 – Apr 2026',
     roleOrIssuer: 'Project Manager & Full-Stack Developer',
     metricBadge: 'Web + Expo',
+    missionEdge:
+      'Eliminated duplicate data entry by serving both the Vercel web portal and Expo mobile app from a single .NET 8 REST API and normalized SQL Server core.',
     stack: ['C#', '.NET 8', 'SQL Server', 'React Native', 'Expo', 'JavaScript', 'Vercel'],
     details: {
       headingA: 'Why We Built It',
@@ -259,6 +269,8 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     period: '2025 – 2026',
     roleOrIssuer: 'Cloud Infrastructure & Collaborative QA',
     metricBadge: 'AWS 3s Recovery + 4 Sites',
+    missionEdge:
+      'Proved 3-second self-healing AWS instance recovery and 4-minute auto scale-out while keeping four collaborative Vercel/Azure builds shipping cleanly.',
     stack: ['AWS (EC2, ALB, ASG, S3)', 'Amazon Linux 2023', 'Microsoft Azure', 'SQL Server', 'Manual QA', 'Vercel'],
     details: {
       headingA: 'Cloud Resilience & Role Attribution',

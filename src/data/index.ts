@@ -10,6 +10,7 @@ export {
   LATEST_ACHIEVEMENT_SPOTLIGHT,
   PROFILE,
   STANDOUT_HIGHLIGHTS,
+  TOP_ACHIEVEMENT_SHOWCASE,
 } from './profile'
 export { PROJECT_CARDS, SIDE_WORK_ARCHIVE } from './projects'
 export { ACHIEVEMENT_CARDS } from './achievements'

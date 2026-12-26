@@ -111,10 +111,10 @@ export const ContactSection: React.FC = () => {
             <h1 className="font-editorial text-[2rem] leading-tight text-[var(--color-text-primary)] sm:text-[42px]">
               Your turn. Let&rsquo;s build.
             </h1>
-            <p className="max-w-md text-sm leading-relaxed text-[var(--color-text-secondary)]">
+            <p className="max-w-md text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
               Looking for a 600-hour OJT intern or help on a web or backend system? Send a message here and I&rsquo;ll get back to you.
             </p>
-            <div className="space-y-0.5 font-mono-tech text-xs text-[var(--color-text-muted)]">
+            <div className="space-y-0.5 font-mono-tech text-xs text-[var(--color-text-muted)] sm:text-[13px]">
               <p>{PROFILE.ojtWindow}</p>
               <p>{PROFILE.location}</p>
             </div>
@@ -180,14 +180,26 @@ export const ContactSection: React.FC = () => {
               </button>
             </div>
 
-            <div className="flex items-center gap-3 text-[var(--color-text-primary)]">
+            <div className="flex flex-wrap items-center gap-2.5 text-[var(--color-text-primary)]">
               <Phone className="h-4 w-4 shrink-0 text-[var(--color-accent-primary)]" />
               <a
                 href={`tel:${PROFILE.phoneTel}`}
-                className="font-mono-tech text-xs font-medium underline decoration-[var(--color-border-hover)] underline-offset-4 hover:decoration-[var(--color-accent-primary)]"
+                className="font-mono-tech text-xs font-medium underline decoration-[var(--color-border-hover)] underline-offset-4 hover:decoration-[var(--color-accent-primary)] sm:text-[13px]"
               >
                 {PROFILE.phone}
               </a>
+              <button
+                type="button"
+                onClick={() => copyValue('phone', PROFILE.phone)}
+                className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
+              >
+                {copiedField === 'phone' ? (
+                  <Check className="h-3 w-3 text-emerald-600" />
+                ) : (
+                  <Copy className="h-3 w-3" />
+                )}
+                <span>{copiedField === 'phone' ? 'Phone Copied' : 'Copy Phone'}</span>
+              </button>
             </div>
 
             <div className="pt-2">
@@ -209,17 +221,12 @@ export const ContactSection: React.FC = () => {
           onSubmit={handleSendContactMessage}
           className="space-y-4 rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] p-4 sm:p-7"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border-subtle)] pb-3">
-            <div className="flex min-w-0 items-center gap-2 text-xs">
-              <span className="font-mono-tech font-semibold text-[var(--color-text-muted)] uppercase">
-                To:
-              </span>
-              <span className="truncate font-mono-tech font-medium text-[var(--color-text-primary)]">
-                {PROFILE.emailPersonal}
-              </span>
-            </div>
-            <span className="rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--color-text-muted)]">
-              Direct to Inbox
+          <div className="flex min-w-0 items-center gap-2 border-b border-[var(--color-border-subtle)] pb-3 text-xs sm:text-[13px]">
+            <span className="font-mono-tech font-semibold text-[var(--color-text-muted)] uppercase">
+              To:
+            </span>
+            <span className="truncate font-mono-tech font-medium text-[var(--color-text-primary)]">
+              {PROFILE.emailPersonal}
             </span>
           </div>
 

@@ -391,10 +391,10 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
   return (
     <section id="tour-toolkit" className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-mono-tech text-xs font-semibold tracking-[0.14em] text-[var(--color-accent-primary)] uppercase">
+        <h2 className="text-2xl font-bold tracking-tight text-[var(--color-text-primary)] sm:text-3xl lg:text-[2rem]">
           Technical Toolkit
         </h2>
-        <span className="text-xs text-[var(--color-text-muted)]">
+        <span className="text-sm font-medium text-[var(--color-text-secondary)]">
           Tap any skill to inspect matching cards
         </span>
       </div>
@@ -546,7 +546,7 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
               </span>
             </div>
 
-            <p className="mt-3 text-[13px] leading-relaxed text-[var(--color-text-secondary)] sm:text-sm">
+            <p className="mt-3 text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] sm:text-[15.5px]">
               {activeProof.summary}
             </p>
 
@@ -559,10 +559,10 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
                   className="group flex w-full items-center justify-between gap-3 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/45 px-3 py-2.5 text-left transition hover:border-[var(--color-accent-primary)] hover:bg-[var(--color-surface-muted)]"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)]">
+                    <p className="truncate text-[14px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)] sm:text-[15px]">
                       {card.title}
                     </p>
-                    <p className="truncate font-mono-tech text-[11px] text-[var(--color-text-muted)]">
+                    <p className="truncate font-mono-tech text-[11px] text-[var(--color-text-muted)] sm:text-xs">
                       {card.subtitle}
                     </p>
                   </div>

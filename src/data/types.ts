@@ -39,6 +39,7 @@ export interface DeckCardItem {
   period: string
   roleOrIssuer: string
   metricBadge?: string
+  missionEdge?: string
   stack?: string[]
   details: {
     headingA: string
@@ -78,6 +79,23 @@ export interface StandoutHighlight {
   title: string
   metric: string
   issuer: string
+}
+
+export interface TopAchievementShowcaseItem {
+  id: string
+  cardId: string
+  shortLabel: string
+  title: string
+  subtitle: string
+  issuer: string
+  period: string
+  accent: string
+  primaryBadge: string
+  secondaryBadges: string[]
+  cardSummary: string
+  detailSegments: { text: string; highlight?: boolean }[]
+  photos: { src: string; alt: string; label: string }[]
+  externalLink?: { label: string; url: string }
 }
 
 export interface ExperiencePhotoHighlight {

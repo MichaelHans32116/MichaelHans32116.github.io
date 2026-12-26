@@ -13,7 +13,7 @@ export interface DuelDeckBoxCardProps {
   active?: boolean
   ctaLabel?: string
   compact?: boolean
-  onClick: () => void
+  onClick: (e: React.MouseEvent<HTMLButtonElement>) => void
 }
 
 export const DuelDeckBoxCard: React.FC<DuelDeckBoxCardProps> = ({
@@ -122,9 +122,9 @@ export const DuelDeckBoxCard: React.FC<DuelDeckBoxCardProps> = ({
       </div>
 
       {/* Deck title, count summary & tagline */}
-      <div className={compact ? 'px-2.5 py-2 sm:px-3 sm:py-2.5' : 'px-3.5 py-3'}>
+      <div className={compact ? 'px-3 py-2.5 sm:px-3.5 sm:py-3' : 'px-3.5 py-3'}>
         <div className="flex items-center justify-between gap-2">
-          <h3 className="truncate text-sm font-semibold text-[var(--color-text-primary)] sm:text-[15px]">
+          <h3 className="truncate text-sm font-semibold text-[var(--color-text-primary)] sm:text-[15.5px]">
             {title}
           </h3>
           {compact && (
@@ -137,14 +137,12 @@ export const DuelDeckBoxCard: React.FC<DuelDeckBoxCardProps> = ({
             />
           )}
         </div>
-        <p className="mt-0.5 font-mono-tech text-[11px] text-[var(--color-text-secondary)]">
+        <p className="mt-0.5 font-mono-tech text-[11px] text-[var(--color-text-secondary)] sm:text-xs">
           {countSummary}
         </p>
-        {!compact && (
-          <p className="mt-1 line-clamp-2 text-xs leading-snug text-[var(--color-text-muted)]">
-            {tagline}
-          </p>
-        )}
+        <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-[var(--color-text-muted)]">
+          {tagline}
+        </p>
       </div>
 
       {!compact && (

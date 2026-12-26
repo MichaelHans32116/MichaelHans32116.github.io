@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { RefreshCw, ZoomIn } from 'lucide-react'
+import { RefreshCw } from 'lucide-react'
 import { duelSfx } from '../audio'
 import frontCardUrl from '../cards/Michael Hans Magbojos-yugioh-card.jpeg'
 import backCardUrl from '../cards/back-image-yugioh.jpg'
@@ -131,21 +131,7 @@ export const HoloYugiohCard: React.FC<HoloYugiohCardProps> = ({
       </div>
 
       {onInspect && (
-        <div className="mt-2.5 flex items-center justify-center gap-2">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation()
-              duelSfx.playHover()
-              onInspect(cardRef.current)
-            }}
-            aria-label="Zoom Hero Ace Card"
-            className="ui-pressable inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] px-3 py-1.5 text-[11px] font-medium text-[var(--color-text-secondary)] shadow-xs hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
-          >
-            <ZoomIn className="h-3.5 w-3.5" />
-            <span>Zoom card</span>
-          </button>
-
+        <div className="mt-2.5 flex items-center justify-center gap-2.5">
           {flippable && showFlipButton && (
             <button
               type="button"
@@ -154,12 +140,15 @@ export const HoloYugiohCard: React.FC<HoloYugiohCardProps> = ({
                 triggerFlip()
               }}
               aria-label="Flip Ace card"
-              className="ui-pressable inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] px-3 py-1.5 text-[11px] font-medium text-[var(--color-text-secondary)] shadow-xs hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
+              className="ui-pressable inline-flex min-h-[36px] items-center gap-1.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] shadow-xs hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
-              <span>Flip</span>
+              <span>Flip Card</span>
             </button>
           )}
+          <span className="font-mono-tech text-[11px] text-[var(--color-text-muted)]">
+            Click card to zoom
+          </span>
         </div>
       )}
     </div>

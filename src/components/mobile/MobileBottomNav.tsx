@@ -303,54 +303,11 @@ export function MobileBottomNav({ activePhase, theme, onSelectPhase }: MobileBot
         </div>
       )}
 
-      {/* Bottom-center 5-dot phase progress pill */}
-      {!handOpen && (
-        <button
-          type="button"
-          onClick={() => {
-            triggerMicroHaptic(8)
-            duelSfx.playHover()
-            setHandOpen(true)
-          }}
-          aria-label={`Current phase ${activeMeta.code} ${activeMeta.label}. Tap to open navigation`}
-          data-no-phase-swipe="true"
-          className={`fixed left-1/2 bottom-[max(1.1rem,env(safe-area-inset-bottom))] z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border px-3 py-1.5 shadow-md backdrop-blur-md transition-opacity duration-200 ${
-            scrollingDown ? 'opacity-55' : 'opacity-100'
-          } ${
-            isLight
-              ? 'border-[#cbd5e1] bg-white/90 text-[#181a1f]'
-              : 'border-white/20 bg-[#0d1322]/90 text-slate-100'
-          }`}
-        >
-          <span className="flex items-center gap-1" aria-hidden="true">
-            {MOBILE_HAND_CARDS.map((card) => {
-              const isCurrent = card.id === activePhase
-              return (
-                <span
-                  key={card.id}
-                  style={isCurrent ? { backgroundColor: card.frameColor } : undefined}
-                  className={`h-1.5 rounded-full transition-all duration-200 ${
-                    isCurrent
-                      ? 'w-4'
-                      : isLight
-                        ? 'w-1.5 bg-slate-300'
-                        : 'w-1.5 bg-white/25'
-                  }`}
-                />
-              )
-            })}
-          </span>
-          <span className="font-mono-tech text-[10px] leading-none font-bold tracking-wider">
-            {activeMeta.code}
-          </span>
-        </button>
-      )}
-
       {/* Tucked Bottom-Right Duel Hand Stack Button */}
       {!handOpen && (
         <div
           className={`fixed right-3.5 bottom-[max(0.95rem,env(safe-area-inset-bottom))] z-40 transition-all duration-200 ${
-            scrollingDown ? 'scale-95 opacity-85' : 'scale-100 opacity-100'
+            scrollingDown ? 'scale-95 opacity-70' : 'scale-100 opacity-100'
           }`}
         >
           <button
@@ -438,16 +395,16 @@ export function MobileBottomNav({ activePhase, theme, onSelectPhase }: MobileBot
             {/* Layered stacked mini Yu-Gi-Oh! card backs peeking behind */}
             <span
               aria-hidden="true"
-              className="mobile-cardback-mini pointer-events-none absolute right-0 top-0 h-[70px] w-[52px] rotate-[7deg] rounded-[3px] border border-[#d4af37]/60 shadow-md"
+              className="mobile-cardback-mini pointer-events-none absolute right-0 top-0 h-[64px] w-[48px] rotate-[7deg] rounded-[3px] border border-[#d4af37]/60 shadow-md"
             />
             <span
               aria-hidden="true"
-              className="mobile-cardback-mini pointer-events-none absolute right-1 top-0.5 h-[70px] w-[52px] rotate-[2deg] rounded-[3px] border border-[#d4af37]/75 shadow-md"
+              className="mobile-cardback-mini pointer-events-none absolute right-1 top-0.5 h-[64px] w-[48px] rotate-[2deg] rounded-[3px] border border-[#d4af37]/75 shadow-md"
             />
 
             {/* Top face card showing current phase */}
             <span
-              className={`relative flex h-[72px] w-[58px] flex-col items-center justify-between overflow-hidden rounded-[3px] border pt-1 shadow-[0_10px_24px_rgba(0,0,0,0.34)] transition-transform active:scale-95 ${
+              className={`relative flex h-[66px] w-[54px] flex-col items-center justify-between overflow-hidden rounded-[3px] border pt-1 shadow-[0_10px_24px_rgba(0,0,0,0.34)] transition-transform active:scale-95 ${
                 isLight
                   ? 'border-[#475569] bg-white text-[#0f172a]'
                   : 'border-[#cbd5e1]/80 bg-[#0d1322] text-slate-100'
@@ -463,7 +420,7 @@ export function MobileBottomNav({ activePhase, theme, onSelectPhase }: MobileBot
                 {activeMeta.label}
               </span>
               <span
-                className="w-full py-[2.5px] text-center font-mono-tech text-[8.5px] leading-none font-bold tracking-wider text-white uppercase"
+                className="w-full py-[2px] text-center font-mono-tech text-[8px] leading-none font-bold tracking-wider text-white uppercase"
                 style={{ backgroundColor: activeMeta.frameColor }}
               >
                 TABS
