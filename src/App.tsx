@@ -359,7 +359,7 @@ export function App() {
         id="portfolio-topbar"
         className="sticky top-0 z-30 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-canvas)]/92 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3.5 py-2.5 sm:gap-4 sm:px-8 sm:py-3.5">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-8 sm:py-3.5">
           <button
             type="button"
             onClick={() => {
@@ -371,12 +371,12 @@ export function App() {
               }
             }}
             aria-label="Michael Hans Home"
-            className="flex items-center text-left transition hover:brightness-105 active:scale-[0.98]"
+            className="flex min-w-0 items-center text-left transition hover:brightness-105 active:scale-[0.98]"
           >
-            <YgoBrandEmblem />
+            <YgoBrandEmblem className="h-7 w-auto sm:h-9" />
           </button>
 
-          <div id="tour-controls" className="flex items-center gap-1.5 sm:gap-2">
+          <div id="tour-controls" className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {!isMobile && (
               <>
                 <button

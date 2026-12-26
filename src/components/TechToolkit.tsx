@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { duelSfx } from '../audio'
 import { DECK_CARDS, DeckCardItem } from '../data'
@@ -355,8 +355,11 @@ const SKILL_PROOFS: Record<string, SkillProofEntry> = {
 
 export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
   const [selectedSkill, setSelectedSkill] = useState<string>('C#')
+  const [activeCategory, setActiveCategory] = useState<string>(TOOLKIT_ROWS[0].category)
+  const proofPanelRef = useRef<HTMLDivElement>(null)
 
   const activeProof = SKILL_PROOFS[selectedSkill] ?? SKILL_PROOFS['C#']
+  const activeRow = TOOLKIT_ROWS.find((row) => row.category === activeCategory) ?? TOOLKIT_ROWS[0]
 
   const linkedCards = useMemo(() => {
     return activeProof.cardIds
@@ -372,6 +375,19 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
     return null
   }, [selectedSkill])
 
+  const handleSelectSkill = (toolName: string) => {
+    duelSfx.playHover()
+    setSelectedSkill(toolName)
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      window.requestAnimationFrame(() => {
+        const panel = proofPanelRef.current
+        if (panel && panel.getBoundingClientRect().top > window.innerHeight - 120) {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+        }
+      })
+    }
+  }
+
   return (
     <section id="tour-toolkit" className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -383,92 +399,177 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
         </span>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-6">
+      <div className="grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-6">
         {/* Left: Clickable Skill Buttons */}
-        <div id="tour-toolkit-skills" className="min-w-0 space-y-4 sm:space-y-5">
-          {TOOLKIT_ROWS.map((row) => (
-            <div key={row.category} className="space-y-2">
-              <h3 className="text-xs font-semibold tracking-wide text-[var(--color-text-primary)] sm:text-sm">
-                {row.category}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {row.items.map((tool) => {
-                  const isActive = tool.name === selectedSkill
-                  const proofCount = SKILL_PROOFS[tool.name]?.cardIds.length ?? 0
-                  return (
-                    <button
-                      key={tool.name}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => {
-                        duelSfx.playHover()
-                        setSelectedSkill(tool.name)
-                      }}
-                      className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 text-[12.5px] font-medium transition sm:px-3 sm:text-[13px] ${
-                        isActive
-                          ? 'border-[var(--color-accent-primary)] bg-[var(--color-action-primary-bg)] text-[var(--color-action-primary-fg)] shadow-sm'
-                          : 'border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]'
+        <div id="tour-toolkit-skills" className="min-w-0 space-y-3 sm:space-y-4">
+          {/* Mobile / Tablet: Category Tabs + Active Category Chips */}
+          <div className="space-y-3 lg:hidden">
+            <div
+              data-no-phase-swipe="true"
+              role="tablist"
+              aria-label="Skill categories"
+              className="flex gap-2 overflow-x-auto pb-1"
+            >
+              {TOOLKIT_ROWS.map((row) => {
+                const isTabActive = row.category === activeCategory
+                return (
+                  <button
+                    key={row.category}
+                    type="button"
+                    role="tab"
+                    aria-selected={isTabActive}
+                    onClick={() => {
+                      duelSfx.playHover()
+                      setActiveCategory(row.category)
+                      if (!row.items.some((item) => item.name === selectedSkill) && row.items[0]) {
+                        setSelectedSkill(row.items[0].name)
+                      }
+                    }}
+                    className={`ui-pressable inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold ${
+                      isTabActive
+                        ? 'border-[var(--color-accent-primary)] bg-[var(--color-action-primary-bg)] text-[var(--color-action-primary-fg)] shadow-xs'
+                        : 'border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)]'
+                    }`}
+                  >
+                    <span>{row.category}</span>
+                    <span
+                      className={`rounded-[2px] px-1 py-0.5 font-mono-tech text-[10px] leading-none ${
+                        isTabActive
+                          ? 'bg-white/20 text-current'
+                          : 'bg-[var(--color-surface-muted)] text-[var(--color-text-muted)]'
                       }`}
                     >
-                      {tool.icon}
-                      <span>{tool.name}</span>
-                      {proofCount > 0 && (
-                        <span
-                          className={`rounded-[2px] px-1 py-0.5 font-mono-tech text-[10px] leading-none ${
-                            isActive
-                              ? 'bg-white/20 text-current'
-                              : 'bg-[var(--color-surface-muted)] text-[var(--color-text-muted)]'
-                          }`}
-                        >
-                          {proofCount}
-                        </span>
-                      )}
-                    </button>
-                  )
-                })}
-              </div>
+                      {row.items.length}
+                    </span>
+                  </button>
+                )
+              })}
             </div>
-          ))}
+
+            <div className="flex flex-wrap gap-2">
+              {activeRow.items.map((tool) => {
+                const isActive = tool.name === selectedSkill
+                const proofCount = SKILL_PROOFS[tool.name]?.cardIds.length ?? 0
+                return (
+                  <button
+                    key={tool.name}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => handleSelectSkill(tool.name)}
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 text-[12.5px] font-medium transition ${
+                      isActive
+                        ? 'border-[var(--color-accent-primary)] bg-[var(--color-action-primary-bg)] text-[var(--color-action-primary-fg)] shadow-sm'
+                        : 'border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]'
+                    }`}
+                  >
+                    {tool.icon}
+                    <span>{tool.name}</span>
+                    {proofCount > 0 && (
+                      <span
+                        className={`rounded-[2px] px-1 py-0.5 font-mono-tech text-[10px] leading-none ${
+                          isActive
+                            ? 'bg-white/20 text-current'
+                            : 'bg-[var(--color-surface-muted)] text-[var(--color-text-muted)]'
+                        }`}
+                      >
+                        {proofCount}
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Desktop: Full stacked categories */}
+          <div className="hidden space-y-5 lg:block">
+            {TOOLKIT_ROWS.map((row) => (
+              <div key={row.category} className="space-y-2">
+                <h3 className="text-xs font-semibold tracking-wide text-[var(--color-text-primary)] sm:text-sm">
+                  {row.category}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {row.items.map((tool) => {
+                    const isActive = tool.name === selectedSkill
+                    const proofCount = SKILL_PROOFS[tool.name]?.cardIds.length ?? 0
+                    return (
+                      <button
+                        key={tool.name}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => {
+                          duelSfx.playHover()
+                          setSelectedSkill(tool.name)
+                          setActiveCategory(row.category)
+                        }}
+                        className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 text-[12.5px] font-medium transition sm:px-3 sm:text-[13px] ${
+                          isActive
+                            ? 'border-[var(--color-accent-primary)] bg-[var(--color-action-primary-bg)] text-[var(--color-action-primary-fg)] shadow-sm'
+                            : 'border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]'
+                        }`}
+                      >
+                        {tool.icon}
+                        <span>{tool.name}</span>
+                        {proofCount > 0 && (
+                          <span
+                            className={`rounded-[2px] px-1 py-0.5 font-mono-tech text-[10px] leading-none ${
+                              isActive
+                                ? 'bg-white/20 text-current'
+                                : 'bg-[var(--color-surface-muted)] text-[var(--color-text-muted)]'
+                            }`}
+                          >
+                            {proofCount}
+                          </span>
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Right: Dynamic Proof Panel updating cleanly on skill selection */}
-        <div
-          key={selectedSkill}
-          className="ygo-media-fade min-w-0 rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] p-4 sm:p-5 lg:sticky lg:top-20"
-        >
-          <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-3">
-            <div className="flex items-center gap-2 text-[var(--color-text-primary)]">
-              {activeIcon}
-              <h3 className="text-base font-semibold">{selectedSkill}</h3>
+        <div ref={proofPanelRef} className="min-w-0 lg:sticky lg:top-20">
+          <div
+            key={selectedSkill}
+            className="ygo-media-fade rounded-[3px] border border-[var(--color-border-subtle)] border-t-2 border-t-[var(--color-accent-primary)] bg-[var(--color-surface-elevated)] p-4 sm:p-5"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-3">
+              <div className="flex items-center gap-2 text-[var(--color-text-primary)]">
+                {activeIcon}
+                <h3 className="text-base font-semibold">{selectedSkill}</h3>
+              </div>
+              <span className="rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] px-2 py-0.5 font-mono-tech text-[10.5px] font-medium text-[var(--color-text-secondary)]">
+                {linkedCards.length} {linkedCards.length === 1 ? 'card' : 'cards'}
+              </span>
             </div>
-            <span className="rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] px-2 py-0.5 font-mono-tech text-[10.5px] font-medium text-[var(--color-text-secondary)]">
-              {linkedCards.length} {linkedCards.length === 1 ? 'card' : 'cards'}
-            </span>
-          </div>
 
-          <p className="mt-3 text-[13px] leading-relaxed text-[var(--color-text-secondary)] sm:text-sm">
-            {activeProof.summary}
-          </p>
+            <p className="mt-3 text-[13px] leading-relaxed text-[var(--color-text-secondary)] sm:text-sm">
+              {activeProof.summary}
+            </p>
 
-          <div className="mt-4 space-y-2">
-            {linkedCards.map((card) => (
-              <button
-                key={card.id}
-                type="button"
-                onClick={() => onOpenCard(card.id)}
-                className="group flex w-full items-center justify-between gap-3 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/45 px-3 py-2.5 text-left transition hover:border-[var(--color-accent-primary)] hover:bg-[var(--color-surface-muted)]"
-              >
-                <div className="min-w-0">
-                  <p className="truncate text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)]">
-                    {card.title}
-                  </p>
-                  <p className="truncate font-mono-tech text-[11px] text-[var(--color-text-muted)]">
-                    {card.subtitle}
-                  </p>
-                </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--color-text-muted)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--color-text-primary)]" />
-              </button>
-            ))}
+            <div className="mt-4 space-y-2">
+              {linkedCards.map((card) => (
+                <button
+                  key={card.id}
+                  type="button"
+                  onClick={() => onOpenCard(card.id)}
+                  className="group flex w-full items-center justify-between gap-3 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/45 px-3 py-2.5 text-left transition hover:border-[var(--color-accent-primary)] hover:bg-[var(--color-surface-muted)]"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)]">
+                      {card.title}
+                    </p>
+                    <p className="truncate font-mono-tech text-[11px] text-[var(--color-text-muted)]">
+                      {card.subtitle}
+                    </p>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--color-text-muted)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--color-text-primary)]" />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>

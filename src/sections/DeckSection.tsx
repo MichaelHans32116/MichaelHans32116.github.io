@@ -41,26 +41,46 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
       })),
     [],
   )
+  const isCarouselMode = deckFilter === 'all'
+
   const renderDeckShelf = (title: string, cards: DeckCardItem[]) => (
-    <section className="space-y-5 sm:space-y-6">
+    <section className="space-y-4 sm:space-y-6">
       <div className="flex items-baseline justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-2.5">
         <h2 className="font-editorial text-xl leading-snug text-[var(--color-text-primary)] sm:text-2xl">
           {title}
         </h2>
-        <span className="shrink-0 font-mono-tech text-xs text-[var(--color-text-muted)]">
-          {cards.length}
-        </span>
+        <div className="flex shrink-0 items-center gap-2 font-mono-tech text-xs text-[var(--color-text-muted)]">
+          {isCarouselMode && cards.length > 1 && (
+            <span className="text-[10.5px] opacity-80 md:hidden">Swipe →</span>
+          )}
+          <span>{cards.length}</span>
+        </div>
       </div>
 
-      <div className="flex flex-wrap justify-center gap-6 sm:gap-8 lg:gap-9">
+      <div
+        data-no-phase-swipe={isCarouselMode ? 'true' : undefined}
+        className={
+          isCarouselMode
+            ? '-mx-4 flex flex-nowrap snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:flex-wrap md:justify-center md:gap-8 md:overflow-visible md:px-0 md:pb-0 lg:gap-9'
+            : 'flex flex-wrap justify-center gap-6 sm:gap-8 lg:gap-9'
+        }
+      >
         {cards.map((card) => {
           const directLinks = card.links.filter((l) => !l.url.startsWith('mailto:'))
           return (
             <div
               key={card.id}
-              className="ygo-deck-slot flex w-[min(276px,82vw)] flex-col sm:w-[272px] lg:w-[296px]"
+              className={
+                isCarouselMode
+                  ? 'ygo-deck-slot flex w-[min(248px,74vw)] shrink-0 snap-start flex-col md:w-[272px] md:shrink md:snap-align-none lg:w-[296px]'
+                  : 'ygo-deck-slot flex w-[min(276px,82vw)] flex-col sm:w-[272px] lg:w-[296px]'
+              }
             >
-              <DeckCard item={card} onClick={(originEl) => onSelectCard(card, originEl)} />
+              <DeckCard
+                item={card}
+                allowHorizontalScroll={isCarouselMode}
+                onClick={(originEl) => onSelectCard(card, originEl)}
+              />
               <p className="mt-2.5 text-center text-sm leading-snug font-medium text-[var(--color-text-primary)]">
                 {card.title}
               </p>
@@ -117,13 +137,16 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
         </button>
       </div>
 
-      <div id="tour-deck-boxes">
+      <div
+        id="tour-deck-boxes"
+        className="sticky top-[var(--mobile-sticky-top,56px)] z-20 -mx-4 border-b border-[var(--color-border-subtle)]/80 bg-[var(--color-surface-canvas)]/92 px-4 py-2.5 backdrop-blur-md transition-[top] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] md:static md:z-auto md:mx-0 md:border-b-0 md:bg-transparent md:p-0 md:backdrop-blur-none"
+      >
         {/* Mobile: compact 1-row filter chips so cards stay immediately visible above the fold */}
         <div
           data-no-phase-swipe="true"
           role="tablist"
           aria-label="Mobile Deck Filters"
-          className="flex gap-2 overflow-x-auto pb-1 md:hidden"
+          className="flex gap-2 overflow-x-auto pb-0.5 md:hidden"
         >
           {(
             [
@@ -145,7 +168,7 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
                   duelSfx.playHover()
                   onChangeFilter(chip.id)
                 }}
-                className={`ui-pressable inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold ${
+                className={`ui-pressable inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold ${
                   isActive
                     ? 'border-[var(--color-text-primary)] bg-[var(--color-action-primary-bg)] text-[var(--color-action-primary-fg)] shadow-xs'
                     : 'border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)]'
@@ -242,21 +265,35 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
           renderDeckShelf('Monster Cards (Character References)', monsterCards)}
 
         {(deckFilter === 'all' || deckFilter === 'side') && (
-          <section className="space-y-5 border-t border-dashed border-[var(--color-border-hover)] pt-8 sm:space-y-6 sm:pt-10">
+          <section className="space-y-4 border-t border-dashed border-[var(--color-border-hover)] pt-8 sm:space-y-6 sm:pt-10">
             <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-2.5">
               <h2 className="font-editorial text-xl leading-snug text-[var(--color-text-primary)] sm:text-2xl">
                 Side Deck: Tools, Coursework &amp; Collaborations
               </h2>
-              <span className="shrink-0 font-mono-tech text-xs text-[var(--color-text-muted)]">
-                {SIDE_WORK_ARCHIVE.length}
-              </span>
+              <div className="flex shrink-0 items-center gap-2 font-mono-tech text-xs text-[var(--color-text-muted)]">
+                {isCarouselMode && SIDE_WORK_ARCHIVE.length > 1 && (
+                  <span className="text-[10.5px] opacity-80 md:hidden">Swipe →</span>
+                )}
+                <span>{SIDE_WORK_ARCHIVE.length}</span>
+              </div>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
+            <div
+              data-no-phase-swipe={isCarouselMode ? 'true' : undefined}
+              className={
+                isCarouselMode
+                  ? '-mx-4 flex flex-nowrap snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:flex-wrap md:justify-center md:gap-6 md:overflow-visible md:px-0 md:pb-0'
+                  : 'flex flex-wrap justify-center gap-5 sm:gap-6'
+              }
+            >
               {SIDE_WORK_ARCHIVE.map((item, idx) => (
                 <article
                   key={item.id}
-                  className="group relative flex w-[min(320px,88vw)] flex-col overflow-hidden rounded-[2px] border border-[var(--color-border-hover)] bg-[var(--color-surface-elevated)] p-2.5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[var(--color-accent-primary)] hover:shadow-lg sm:w-[290px] lg:w-[300px]"
+                  className={
+                    isCarouselMode
+                      ? 'group relative flex w-[min(296px,80vw)] shrink-0 snap-start flex-col overflow-hidden rounded-[2px] border border-[var(--color-border-hover)] bg-[var(--color-surface-elevated)] p-2.5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[var(--color-accent-primary)] hover:shadow-lg md:w-[290px] md:shrink md:snap-align-none lg:w-[300px]'
+                      : 'group relative flex w-[min(320px,88vw)] flex-col overflow-hidden rounded-[2px] border border-[var(--color-border-hover)] bg-[var(--color-surface-elevated)] p-2.5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[var(--color-accent-primary)] hover:shadow-lg sm:w-[290px] lg:w-[300px]'
+                  }
                 >
                   <div className="mb-2 flex items-center justify-between gap-2 rounded-[1px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] px-2.5 py-1">
                     <span className="truncate font-mono-tech text-[10px] font-semibold tracking-wider text-[var(--color-accent-primary)] uppercase">

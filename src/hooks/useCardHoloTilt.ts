@@ -2,12 +2,14 @@ import React, { useCallback, useRef, useState } from 'react'
 
 interface UseCardHoloTiltOptions {
   disableTilt?: boolean
+  allowHorizontalScroll?: boolean
   maxRotX?: number
   maxRotY?: number
 }
 
 export function useCardHoloTilt({
   disableTilt = false,
+  allowHorizontalScroll = false,
   maxRotX = 18,
   maxRotY = 20,
 }: UseCardHoloTiltOptions = {}) {
@@ -86,6 +88,12 @@ export function useCardHoloTilt({
       const dx = t.clientX - start.x
       const dy = t.clientY - start.y
       if (Math.abs(dy) > 24 && Math.abs(dy) > Math.abs(dx) * 1.4) {
+        scrollingRef.current = true
+        draggedRef.current = true
+        resetTilt()
+        return
+      }
+      if (allowHorizontalScroll && Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.25) {
         scrollingRef.current = true
         draggedRef.current = true
         resetTilt()

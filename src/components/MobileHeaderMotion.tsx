@@ -38,6 +38,11 @@ export function MobileHeaderMotion({ resetKey }: MobileHeaderMotionProps) {
     let state: HeaderScroll = { y: window.scrollY, anchor: window.scrollY, direction: 0, hidden: false }
     let frame = 0
 
+    const syncStickyOffset = (hidden: boolean) => {
+      const h = Math.round(header.getBoundingClientRect().height)
+      document.documentElement.style.setProperty('--mobile-sticky-top', hidden ? '0px' : `${h}px`)
+    }
+
     const applyHiddenState = (hidden: boolean, animated: boolean) => {
       header.classList.toggle('is-scroll-hidden', hidden)
       header.style.transition = animated
@@ -52,6 +57,7 @@ export function MobileHeaderMotion({ resetKey }: MobileHeaderMotionProps) {
         header.style.opacity = '1'
         header.style.pointerEvents = ''
       }
+      syncStickyOffset(hidden)
     }
 
     const resetVisible = () => {
@@ -61,6 +67,7 @@ export function MobileHeaderMotion({ resetKey }: MobileHeaderMotionProps) {
       header.style.transition = ''
       header.style.opacity = ''
       header.style.pointerEvents = ''
+      syncStickyOffset(false)
     }
 
     const update = () => {
@@ -109,6 +116,7 @@ export function MobileHeaderMotion({ resetKey }: MobileHeaderMotionProps) {
     return () => {
       window.cancelAnimationFrame(frame)
       resetVisible()
+      document.documentElement.style.removeProperty('--mobile-sticky-top')
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
       window.removeEventListener('mh-reveal-topbar', reveal)

@@ -63,6 +63,7 @@ interface DeckCardProps {
   onClick?: (originEl: HTMLElement | null) => void
   className?: string
   disableTilt?: boolean
+  allowHorizontalScroll?: boolean
 }
 
 export const DeckCard: React.FC<DeckCardProps> = ({
@@ -70,10 +71,12 @@ export const DeckCard: React.FC<DeckCardProps> = ({
   onClick,
   className = '',
   disableTilt = false,
+  allowHorizontalScroll = false,
 }) => {
   const noiseFilterId = useId().replace(/:/g, '')
   const { cardRef, interacting, tiltHandlers, consumeDragSuppression } = useCardHoloTilt({
     disableTilt,
+    allowHorizontalScroll,
     maxRotX: 14,
     maxRotY: 16,
   })
@@ -176,7 +179,9 @@ export const DeckCard: React.FC<DeckCardProps> = ({
           }
         }}
         aria-label={onClick ? `Inspect ${item.title}` : item.title}
-        className={`${disableTilt ? '' : 'holo-card touch-pan-y '}relative aspect-[59/86] w-full select-none overflow-hidden rounded-[2px] ${
+        className={`${
+          disableTilt ? '' : allowHorizontalScroll ? 'holo-card touch-manipulation ' : 'holo-card touch-pan-y '
+        }relative aspect-[59/86] w-full select-none overflow-hidden rounded-[2px] ${
           onClick ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-primary)]' : ''
         }`}
         style={{ boxShadow: 'var(--shadow-card-resting)' }}

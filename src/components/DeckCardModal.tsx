@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { Download, ExternalLink, Github, Lock, Smartphone, X, ZoomIn } from 'lucide-react'
 import { duelSfx } from '../audio'
 import { DeckCardItem } from '../data'
+import { useIsMobileViewport } from '../hooks/useIsMobileViewport'
 import { useModalDialog } from '../hooks/useModalDialog'
 import {
   captureOriginRect,
@@ -23,6 +24,7 @@ interface DeckCardModalProps {
 }
 
 export const DeckCardModal: React.FC<DeckCardModalProps> = ({ item, originRect = null, onClose }) => {
+  const isMobile = useIsMobileViewport()
   const [videoFailed, setVideoFailed] = useState(false)
   const [mediaIdx, setMediaIdx] = useState(0)
   const [cardZoomOrigin, setCardZoomOrigin] = useState<OriginRect | null>(null)
@@ -75,6 +77,20 @@ export const DeckCardModal: React.FC<DeckCardModalProps> = ({ item, originRect =
     if (!item || !modalRef.current || prefersReducedMotion()) return
     const dialogEl = modalRef.current
     gsap.killTweensOf(dialogEl)
+    if (isMobile) {
+      gsap.fromTo(
+        dialogEl,
+        { y: 44, opacity: 0.6 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: MOTION_DURATION_SEC.ui,
+          ease: MOTION_EASE.gsapOut,
+          clearProps: 'transform,opacity',
+        },
+      )
+      return
+    }
     if (originRect) {
       const targetRect = dialogEl.getBoundingClientRect()
       if (targetRect.width > 0 && targetRect.height > 0) {
@@ -108,13 +124,13 @@ export const DeckCardModal: React.FC<DeckCardModalProps> = ({ item, originRect =
         clearProps: 'transform,opacity',
       },
     )
-  }, [item?.id, modalRef, originRect])
+  }, [isMobile, item?.id, modalRef, originRect])
 
   if (!item || typeof document === 'undefined') return null
 
   return createPortal(
     <div
-      className="ygo-backdrop-in fixed inset-0 z-[80] flex items-center justify-center bg-black/68 p-3.5 backdrop-blur-sm sm:p-6"
+      className="ygo-backdrop-in fixed inset-0 z-[80] flex items-end justify-center bg-black/68 p-0 backdrop-blur-sm md:items-center md:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="deck-modal-title"
@@ -126,29 +142,70 @@ export const DeckCardModal: React.FC<DeckCardModalProps> = ({ item, originRect =
       <div
         ref={modalRef}
         tabIndex={-1}
-        className="relative flex max-h-[84dvh] w-[min(1160px,94vw)] flex-col overflow-y-auto overscroll-contain rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] shadow-2xl focus:outline-none md:grid md:h-[min(78dvh,680px)] md:grid-cols-[330px_1fr] md:grid-rows-[minmax(0,1fr)] md:overflow-hidden lg:grid-cols-[360px_1fr]"
+        className="relative flex max-h-[90dvh] w-full flex-col overflow-y-auto overscroll-contain rounded-t-[14px] rounded-b-none border border-x-0 border-b-0 border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] pb-[env(safe-area-inset-bottom)] shadow-2xl focus:outline-none md:grid md:h-[min(78dvh,680px)] md:max-h-none md:w-[min(1160px,94vw)] md:grid-cols-[330px_1fr] md:grid-rows-[minmax(0,1fr)] md:overflow-hidden md:rounded-[3px] md:border md:pb-0 lg:grid-cols-[360px_1fr]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-20 flex shrink-0 items-center justify-between gap-2 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)]/95 px-3.5 py-2 backdrop-blur-md md:hidden">
-          <span className="min-w-0 truncate text-xs font-semibold text-[var(--color-text-primary)]">
-            {item.title}
-          </span>
+        <div className="sticky top-0 z-20 shrink-0 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)]/96 px-4 pt-2 pb-3 backdrop-blur-md md:hidden">
+          <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-[var(--color-border-hover)]" aria-hidden="true" />
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              disabled={!cardFullUrl}
+              onClick={(e) => {
+                if (!cardFullUrl) return
+                duelSfx.playHover()
+                setCardZoomOrigin(captureOriginRect(e.currentTarget))
+                setCardZoomOpen(true)
+              }}
+              aria-label={cardFullUrl ? `Zoom ${item.title} card` : item.title}
+              className={`relative w-[50px] shrink-0 overflow-hidden rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] ${
+                cardFullUrl ? 'ui-pressable cursor-zoom-in' : ''
+              }`}
+            >
+              {cardFullUrl ? (
+                <img
+                  src={cardFullUrl}
+                  alt={item.title}
+                  className="aspect-[59/86] w-full object-cover object-top"
+                />
+              ) : (
+                <DeckCard item={item} disableTilt />
+              )}
+              {cardFullUrl && (
+                <span className="pointer-events-none absolute right-0.5 bottom-0.5 inline-flex h-4 w-4 items-center justify-center rounded-[2px] bg-black/70 text-white">
+                  <ZoomIn className="h-2.5 w-2.5" />
+                </span>
+              )}
+            </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              duelSfx.playHover()
-              onClose()
-            }}
-            className="ui-pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
-            aria-label="Close card details"
-          >
-            <X className="h-4 w-4" />
-          </button>
+            <div className="min-w-0 flex-1 space-y-0.5">
+              <h2
+                id={isMobile ? 'deck-modal-title' : undefined}
+                className="font-editorial text-lg leading-tight text-[var(--color-text-primary)]"
+              >
+                {item.title}
+              </h2>
+              <p className="truncate text-[11.5px] text-[var(--color-text-muted)]">
+                {item.roleOrIssuer}, {item.period}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                duelSfx.playHover()
+                onClose()
+              }}
+              className="ui-pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
+              aria-label="Close card details"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
-        <aside className="flex shrink-0 flex-col items-center justify-center border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/45 p-4 md:min-h-0 md:overflow-y-auto md:border-b-0 md:border-r md:p-7">
-          <div className="w-[min(210px,58vw)] sm:w-[236px] md:w-full">
+        <aside className="hidden shrink-0 flex-col items-center justify-center border-r border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/45 p-7 md:flex md:min-h-0 md:overflow-y-auto">
+          <div className="w-full">
             <DeckCard
               item={item}
               disableTilt
@@ -180,15 +237,15 @@ export const DeckCardModal: React.FC<DeckCardModalProps> = ({ item, originRect =
         </aside>
 
         <div className="min-h-0 flex-1 p-4 sm:p-7 lg:p-10 md:overflow-y-auto md:overscroll-contain">
-          <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-4 sm:pb-5">
+          <div className="hidden items-start justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-5 md:flex">
             <div className="min-w-0 flex-1 space-y-1">
               <h2
-                id="deck-modal-title"
-                className="font-editorial text-xl leading-snug text-[var(--color-text-primary)] sm:text-3xl"
+                id={!isMobile ? 'deck-modal-title' : undefined}
+                className="font-editorial text-3xl leading-snug text-[var(--color-text-primary)]"
               >
                 {item.title}
               </h2>
-              <p className="text-xs text-[var(--color-text-muted)] sm:text-sm">
+              <p className="text-sm text-[var(--color-text-muted)]">
                 {item.roleOrIssuer}, {item.period}
               </p>
             </div>
@@ -199,14 +256,47 @@ export const DeckCardModal: React.FC<DeckCardModalProps> = ({ item, originRect =
                 duelSfx.playHover()
                 onClose()
               }}
-              className="ui-pressable hidden h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)] md:inline-flex"
+              className="ui-pressable inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
               aria-label="Close card details"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="modal-follow-through mt-4 space-y-4 sm:mt-6 sm:space-y-6">
+          <div className="modal-follow-through space-y-4 sm:space-y-6 md:mt-6">
+            {(item.links.length > 0 || cardFullUrl) && (
+              <div className="flex flex-wrap items-center gap-2 md:hidden">
+                {item.links.map((link) => (
+                  <a
+                    key={`quick-${link.url}`}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ui-pressable inline-flex min-h-[38px] items-center gap-1.5 rounded-[2px] bg-[var(--color-action-primary-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--color-action-primary-fg)] transition hover:opacity-90"
+                  >
+                    {link.kind === 'github' && <Github className="h-3.5 w-3.5" />}
+                    {link.kind === 'live' && <ExternalLink className="h-3.5 w-3.5" />}
+                    {link.kind === 'mobile' && <Smartphone className="h-3.5 w-3.5" />}
+                    {link.kind === 'zip' && <Download className="h-3.5 w-3.5" />}
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+                {cardFullUrl && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      duelSfx.playHover()
+                      setCardZoomOrigin(captureOriginRect(e.currentTarget))
+                      setCardZoomOpen(true)
+                    }}
+                    className="ui-pressable inline-flex min-h-[38px] items-center gap-1.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-primary)]"
+                  >
+                    <ZoomIn className="h-3.5 w-3.5" />
+                    <span>Zoom Card</span>
+                  </button>
+                )}
+              </div>
+            )}
             {mediaList.length > 0 && (
               <MediaCarousel
                 slides={mediaList}
