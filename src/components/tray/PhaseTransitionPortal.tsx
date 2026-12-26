@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { MOTION_DURATION_SEC, MOTION_EASE } from '../../motion/tokens'
+import { MOTION_EASE } from '../../motion/tokens'
 import { PhaseCardItem, PortfolioPhase } from './phaseCards'
 import { PhaseCardVisual } from './PhaseCardVisual'
 
@@ -92,9 +92,9 @@ export function PhaseTransitionPortal({
     activeTimelineRef.current = tl
     startedAtRef.current = performance.now()
 
-    // Doherty Threshold (< 400ms): arc flight (~0.22s) -> immediate switch (~0.24s) -> fast iris reveal
-    tl.to(dimEl, { opacity: 0.9, duration: MOTION_DURATION_SEC.fast, ease: MOTION_EASE.gsapOut }, 0)
-      .to(raysEl, { opacity: 1, scale: 1, duration: 0.2, ease: MOTION_EASE.gsapOut }, 0.02)
+    // Slower, smoother arc flight (+400ms overall) with larger, clearer iris circle reveal
+    tl.to(dimEl, { opacity: 0.9, duration: 0.24, ease: MOTION_EASE.gsapOut }, 0)
+      .to(raysEl, { opacity: 1, scale: 1, duration: 0.32, ease: MOTION_EASE.gsapOut }, 0.02)
       .to(
         cardEl,
         {
@@ -104,7 +104,7 @@ export function PhaseTransitionPortal({
               y: arcMidY,
               scale: 1 + (targetScale - 1) * 0.56,
               rotateZ: arcBankZ,
-              duration: 0.11,
+              duration: 0.18,
               ease: 'power2.out',
             },
             {
@@ -112,16 +112,16 @@ export function PhaseTransitionPortal({
               y: dy,
               scale: targetScale,
               rotateZ: 0,
-              duration: 0.11,
+              duration: 0.18,
               ease: MOTION_EASE.gsapSpring,
             },
           ],
         },
         0,
       )
-      .to(cardEl, { scale: 2.15, opacity: 0, duration: 0.14, ease: MOTION_EASE.gsapAnticipate }, 'seal')
-      .to(raysEl, { opacity: 0, scale: 1.25, duration: 0.14, ease: MOTION_EASE.gsapAnticipate }, 'seal')
-      .to(irisEl, { opacity: 1, duration: 0.12, ease: MOTION_EASE.gsapInOut }, 'seal')
+      .to(cardEl, { scale: 2.15, opacity: 0, duration: 0.2, ease: MOTION_EASE.gsapAnticipate }, 'seal')
+      .to(raysEl, { opacity: 0, scale: 1.32, duration: 0.2, ease: MOTION_EASE.gsapAnticipate }, 'seal')
+      .to(irisEl, { opacity: 1, duration: 0.18, ease: MOTION_EASE.gsapInOut }, 'seal')
       .call(() => {
         if (phaseSwitched) return
         phaseSwitched = true
@@ -130,8 +130,8 @@ export function PhaseTransitionPortal({
       })
       .set(dimEl, { opacity: 0 })
       .set(ringEl, { opacity: 0.95 })
-      .to([maskCircleEl, ringEl], { attr: { r: maxR }, duration: 0.22, ease: MOTION_EASE.gsapInOut }, 'iris')
-      .to(ringEl, { opacity: 0, duration: 0.16, ease: MOTION_EASE.gsapOut }, 'iris+=0.06')
+      .to([maskCircleEl, ringEl], { attr: { r: maxR }, duration: 0.42, ease: 'power2.inOut' }, 'iris')
+      .to(ringEl, { opacity: 0, duration: 0.24, ease: MOTION_EASE.gsapOut }, 'iris+=0.18')
 
     return () => {
       tl.kill()
@@ -191,16 +191,21 @@ export function PhaseTransitionPortal({
           r={0}
           fill="none"
           stroke={isLight ? '#647081' : '#e2e8f0'}
-          strokeWidth="4"
+          strokeWidth="6"
+          style={{
+            filter: isLight
+              ? 'drop-shadow(0 0 8px rgba(100,112,129,0.55))'
+              : 'drop-shadow(0 0 12px rgba(226,232,240,0.75))',
+          }}
         />
       </svg>
 
       <div
         ref={raysRef}
-        className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-[min(540px,125vw)] w-[min(540px,125vw)] -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+        className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-[min(680px,145vw)] w-[min(680px,145vw)] -translate-x-1/2 -translate-y-1/2 items-center justify-center"
       >
         <div className="summon-rays absolute inset-0 rounded-full" />
-        <div className="summon-ring absolute h-[48%] w-[48%] rounded-full" />
+        <div className="summon-ring absolute h-[62%] w-[62%] rounded-full" />
       </div>
 
       <div

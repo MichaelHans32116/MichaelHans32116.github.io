@@ -68,6 +68,8 @@ export interface ExperienceHighlight {
   period: string
   badge: string
   points: string[]
+  cardId?: string
+  links?: DeckLink[]
 }
 
 export interface StandoutHighlight {

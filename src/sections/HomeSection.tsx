@@ -186,6 +186,16 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ onOpenCard, onGoContac
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                 </button>
 
+                <a
+                  href="https://github.com/Llenoxinn/H4G5-Nationals"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ui-pressable inline-flex min-h-[38px] items-center gap-1.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-canvas)] px-3.5 py-2 text-xs font-medium text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]"
+                >
+                  <Github className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent-primary)]" />
+                  <span>GitHub Writeups</span>
+                </a>
+
                 <button
                   type="button"
                   onClick={(e) => openSpotlightPhoto(0, e.currentTarget)}

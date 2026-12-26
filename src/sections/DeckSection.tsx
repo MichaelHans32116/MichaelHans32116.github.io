@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Download, ExternalLink, Github, Maximize2 } from 'lucide-react'
+import { Download, ExternalLink, Github, Maximize2, Smartphone } from 'lucide-react'
 import { DeckCard } from '../components/DeckCard'
 import { DuelDeckBoxCard } from '../components/DuelDeckBoxCard'
 import { ZoomLightbox } from '../components/ZoomLightbox'
@@ -53,17 +53,39 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
       </div>
 
       <div className="flex flex-wrap justify-center gap-6 sm:gap-8 lg:gap-9">
-        {cards.map((card) => (
-          <div
-            key={card.id}
-            className="ygo-deck-slot flex w-[min(276px,82vw)] flex-col sm:w-[272px] lg:w-[296px]"
-          >
-            <DeckCard item={card} onClick={(originEl) => onSelectCard(card, originEl)} />
-            <p className="mt-2.5 text-center text-sm leading-snug font-medium text-[var(--color-text-primary)]">
-              {card.title}
-            </p>
-          </div>
-        ))}
+        {cards.map((card) => {
+          const directLinks = card.links.filter((l) => !l.url.startsWith('mailto:'))
+          return (
+            <div
+              key={card.id}
+              className="ygo-deck-slot flex w-[min(276px,82vw)] flex-col sm:w-[272px] lg:w-[296px]"
+            >
+              <DeckCard item={card} onClick={(originEl) => onSelectCard(card, originEl)} />
+              <p className="mt-2.5 text-center text-sm leading-snug font-medium text-[var(--color-text-primary)]">
+                {card.title}
+              </p>
+              {directLinks.length > 0 && (
+                <div className="mt-1.5 flex flex-wrap items-center justify-center gap-1.5">
+                  {directLinks.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="ui-pressable inline-flex items-center gap-1 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] px-2 py-1 font-mono-tech text-[10.5px] font-medium text-[var(--color-accent-primary)] transition hover:border-[var(--color-accent-primary)] hover:text-[var(--color-text-primary)]"
+                    >
+                      {link.kind === 'github' && <Github className="h-3 w-3 shrink-0" />}
+                      {link.kind === 'live' && <ExternalLink className="h-3 w-3 shrink-0" />}
+                      {link.kind === 'mobile' && <Smartphone className="h-3 w-3 shrink-0" />}
+                      {link.kind === 'zip' && <Download className="h-3 w-3 shrink-0" />}
+                      <span>{link.label}</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          )
+        })}
       </div>
     </section>
   )

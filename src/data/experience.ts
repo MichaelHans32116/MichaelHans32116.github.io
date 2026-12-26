@@ -15,6 +15,7 @@ export const EXPERIENCE_HIGHLIGHTS: ExperienceHighlight[] = [
       'Teamed up for 32 hours on the HRAD Monitoring & Ticketing System (rated 1, Outstanding), wiring ASP.NET Core 8, Dapper, 15 MariaDB stored procedures, and JWT (HS256) auth.',
       'Covered 128 hours of daily plant IT ops and helpdesk support (rated 1, Outstanding), keeping DNS, Wi-Fi, Cat6/LAN runs, printers, office PCs, and local servers running smoothly.',
     ],
+    cardId: 'gatepass',
   },
   {
     id: 'exp-buildbid',
@@ -27,6 +28,11 @@ export const EXPERIENCE_HIGHLIGHTS: ExperienceHighlight[] = [
       'Took BuildBid to live pilot as a sealed-bid construction marketplace on Next.js 16, React 19, TypeScript, Tailwind v4, and Supabase PostgreSQL.',
       'Locked rival bid secrecy and private business contacts right inside SQL Row Level Security policies, then hammered them with automated probe scripts to be sure nothing leaked.',
       'Shipped Leaflet/PSGC supplier proximity search, Excel BOQ import via SheetJS, AI BOQ extraction, and GitHub Actions CI with Vitest.',
+    ],
+    cardId: 'buildbid',
+    links: [
+      { label: 'thebuildbid.com', url: 'https://thebuildbid.com', kind: 'live' },
+      { label: 'GitHub', url: 'https://github.com/MichaelHans32116/BuildBid', kind: 'github' },
     ],
   },
 ]

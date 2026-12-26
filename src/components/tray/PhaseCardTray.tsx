@@ -314,11 +314,23 @@ export function PhaseCardTray({
                       Phase Tray
                     </span>
                     <span
-                      className={`truncate border-l pl-2 ${
+                      className={`inline-flex items-center gap-1.5 truncate border-l pl-2 ${
                         isLight ? 'border-[#cbd5e1] text-[#4e5460]' : 'border-white/20 text-slate-300'
                       }`}
                     >
-                      {highlightedCard.code} {highlightedCard.label}
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: activeMeta.accent }}
+                      />
+                      <span className="font-semibold text-[var(--color-text-primary)]">
+                        Active: {activeMeta.code} {activeMeta.label}
+                      </span>
+                      {highlightedCard.id !== activeMeta.id && (
+                        <span className="opacity-75">
+                          · Preview: {highlightedCard.code} {highlightedCard.label}
+                        </span>
+                      )}
                     </span>
                   </div>
                   <span
@@ -346,6 +358,7 @@ export function PhaseCardTray({
                   </button>
 
                   <div
+                    onMouseLeave={() => setHighlightedIdx(activeIdx)}
                     onTouchStart={(e) => {
                       const t = e.touches[0]
                       trayTouchStartRef.current = { x: t.clientX, y: t.clientY }
@@ -369,13 +382,15 @@ export function PhaseCardTray({
                       const isCurrentPhase = item.id === activePhase
                       const customUrl = findCustomPhaseCardUrl(item.id)
 
-                      const cardStateClass = isLight
-                        ? isHighlighted
-                          ? '-translate-y-2 scale-[1.03] border-[#475569] shadow-[0_12px_28px_rgba(71,85,105,0.24)]'
-                          : 'border-[#cbd5e1] opacity-85 hover:-translate-y-1 hover:border-[#64748b] hover:opacity-100'
-                        : isHighlighted
-                          ? '-translate-y-2 scale-[1.03] border-[#e2e8f0] shadow-[0_0_26px_rgba(226,232,240,0.34)]'
-                          : 'border-white/15 opacity-80 hover:-translate-y-1 hover:border-slate-300/50 hover:opacity-100'
+                      const cardStateClass = isCurrentPhase
+                        ? 'opacity-100 -translate-y-1.5 scale-[1.02]'
+                        : isLight
+                          ? isHighlighted
+                            ? '-translate-y-2 scale-[1.03] border-[#475569] opacity-100 shadow-[0_12px_28px_rgba(71,85,105,0.24)]'
+                            : 'border-[#cbd5e1] opacity-85 hover:-translate-y-1 hover:border-[#64748b] hover:opacity-100'
+                          : isHighlighted
+                            ? '-translate-y-2 scale-[1.03] border-[#e2e8f0] opacity-100 shadow-[0_0_26px_rgba(226,232,240,0.34)]'
+                            : 'border-white/15 opacity-80 hover:-translate-y-1 hover:border-slate-300/50 hover:opacity-100'
 
                       return (
                         <button
@@ -385,9 +400,21 @@ export function PhaseCardTray({
                           }}
                           type="button"
                           tabIndex={isOpen ? 0 : -1}
+                          aria-current={isCurrentPhase ? 'page' : undefined}
+                          data-active={isCurrentPhase ? 'true' : 'false'}
                           onClick={() => commitPhase(item)}
                           onMouseEnter={() => setHighlightedIdx(cardIndex)}
-                          style={{ animationDelay: `${sliceIdx * 40}ms` }}
+                          style={{
+                            animationDelay: `${sliceIdx * 40}ms`,
+                            ...(isCurrentPhase
+                              ? {
+                                  borderColor: item.accent,
+                                  boxShadow: `0 0 0 2px ${item.accent}, 0 12px 26px ${
+                                    isLight ? 'rgba(15,23,42,0.22)' : 'rgba(226,232,240,0.28)'
+                                  }`,
+                                }
+                              : undefined),
+                          }}
                           className={`ygo-card-deal-in ui-pressable group relative flex w-[min(156px,46vw)] shrink-0 flex-col overflow-hidden rounded-[2px] border text-left sm:w-[148px] lg:w-[158px] ${cardStateClass}`}
                         >
                           <PhaseCardVisual

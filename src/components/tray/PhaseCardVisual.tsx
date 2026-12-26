@@ -25,6 +25,22 @@ export function PhaseCardVisual({
           className="h-[103%] w-full object-cover object-top"
           draggable={false}
         />
+        {isCurrentPhase && (
+          <>
+            <span
+              className="pointer-events-none absolute right-1.5 top-1.5 z-10 inline-flex items-center gap-1 rounded-[2px] border border-white/40 px-1.5 py-0.5 font-mono-tech text-[9px] font-bold tracking-wider text-white shadow-md backdrop-blur-xs"
+              style={{ backgroundColor: item.accent }}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
+              ACTIVE
+            </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[3px]"
+              style={{ backgroundColor: item.accent }}
+            />
+          </>
+        )}
       </div>
     )
   }
@@ -47,7 +63,14 @@ export function PhaseCardVisual({
         style={{ backgroundColor: item.accent }}
       >
         <span className="font-mono-tech">{item.code}</span>
-        <span>{isCurrentPhase ? 'ACTIVE' : 'PHASE'}</span>
+        {isCurrentPhase ? (
+          <span className="inline-flex items-center gap-1 rounded-[2px] bg-white/20 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-white">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" aria-hidden="true" />
+            ACTIVE
+          </span>
+        ) : (
+          <span className="opacity-80">PHASE</span>
+        )}
       </div>
 
       <div className="p-1.5">
@@ -87,6 +110,14 @@ export function PhaseCardVisual({
           {item.subtitle}
         </div>
       </div>
+
+      {isCurrentPhase && (
+        <span
+          aria-hidden="true"
+          className="h-[3px] w-full shrink-0"
+          style={{ backgroundColor: item.accent }}
+        />
+      )}
     </div>
   )
 }

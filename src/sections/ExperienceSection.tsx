@@ -1,4 +1,6 @@
 import React from 'react'
+import { ArrowUpRight, ExternalLink, Github } from 'lucide-react'
+import { duelSfx } from '../audio'
 import { EXPERIENCE_HIGHLIGHTS, OJT_EXPERIENCE_PHOTOS } from '../data'
 
 interface ExperienceSectionProps {
@@ -21,7 +23,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenCard
         {EXPERIENCE_HIGHLIGHTS.map((exp) => (
           <article
             key={exp.id}
-            className="rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] p-5 sm:p-7"
+            className="flex flex-col rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] p-5 sm:p-7"
           >
             <div className="space-y-1">
               <h2 className="text-base font-semibold text-[var(--color-text-primary)] sm:text-lg">
@@ -34,7 +36,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenCard
                 {exp.period}
               </p>
             </div>
-            <ul className="mt-4 space-y-2 text-[13px] leading-relaxed text-[var(--color-text-secondary)] sm:text-sm">
+            <ul className="mt-4 flex-1 space-y-2 text-[13px] leading-relaxed text-[var(--color-text-secondary)] sm:text-sm">
               {exp.points.map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--color-accent-primary)]" />
@@ -42,6 +44,43 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenCard
                 </li>
               ))}
             </ul>
+            {(exp.links?.length || exp.cardId) && (
+              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--color-border-subtle)] pt-4">
+                {exp.links?.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={
+                      link.kind === 'live'
+                        ? 'ui-pressable inline-flex min-h-[34px] items-center gap-1.5 rounded-[2px] bg-[var(--color-action-primary-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--color-action-primary-fg)] hover:opacity-90'
+                        : 'ui-pressable inline-flex min-h-[34px] items-center gap-1.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)]'
+                    }
+                  >
+                    {link.kind === 'github' ? (
+                      <Github className="h-3.5 w-3.5 shrink-0" />
+                    ) : (
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                    )}
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+                {exp.cardId && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      duelSfx.playHover()
+                      onOpenCard(exp.cardId!, e.currentTarget)
+                    }}
+                    className="ui-pressable inline-flex min-h-[34px] items-center gap-1.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:border-[var(--color-accent-primary)] hover:text-[var(--color-text-primary)]"
+                  >
+                    <span>Inspect Card</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                  </button>
+                )}
+              </div>
+            )}
           </article>
         ))}
       </div>
