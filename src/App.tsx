@@ -276,13 +276,13 @@ export function App() {
         const targetPhase = NAV_PHASES[idx].id
         if (targetPhase !== activePhase) {
           duelSfx.playHover()
-          switchPhase(targetPhase)
+          navigateWithIris(targetPhase)
         }
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [activePhase, activeStage, portfolioTourOpen, selectedCardModal, switchPhase, tourPromptOpen])
+  }, [activePhase, activeStage, navigateWithIris, portfolioTourOpen, selectedCardModal, tourPromptOpen])
 
   const currentPhaseIdx = NAV_PHASES.findIndex((p) => p.id === activePhase)
 
@@ -291,9 +291,9 @@ export function App() {
       const idx = NAV_PHASES.findIndex((p) => p.id === activePhase)
       if (idx === -1) return
       const next = NAV_PHASES[idx + delta]
-      if (next) switchPhase(next.id)
+      if (next) navigateWithIris(next.id)
     },
-    [activePhase, switchPhase],
+    [activePhase, navigateWithIris],
   )
 
   const { swipeHint, clearSwipeHint, swipeHandlers } = usePhaseSwipe({
@@ -309,6 +309,14 @@ export function App() {
       switchPhase(phase)
     },
     [clearSwipeHint, switchPhase],
+  )
+
+  const handleSelectPhaseFromMobile = useCallback(
+    (phase: PortfolioPhase) => {
+      clearSwipeHint()
+      navigateWithIris(phase)
+    },
+    [clearSwipeHint, navigateWithIris],
   )
 
   const startPortfolioTour = useCallback(() => {
@@ -544,7 +552,7 @@ export function App() {
           <MobileBottomNav
             activePhase={activePhase}
             theme={theme}
-            onSelectPhase={handleSelectPhaseFromTray}
+            onSelectPhase={handleSelectPhaseFromMobile}
           />
         ) : (
           <PhaseCardTray

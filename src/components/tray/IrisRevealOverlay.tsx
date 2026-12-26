@@ -68,15 +68,16 @@ export function IrisRevealOverlay({
     })
     timelineRef.current = tl
 
-    tl.to(svgEl, { opacity: 1, duration: 0.16, ease: MOTION_EASE.gsapInOut })
+    tl.to(svgEl, { opacity: 1, duration: 0.13, ease: MOTION_EASE.gsapInOut })
+      .set(ringEl, { opacity: 0.95 })
+      .to([maskCircleEl, ringEl], { attr: { r: 20 }, duration: 0.08, ease: 'power2.out' })
       .call(() => {
         if (committed) return
         committed = true
         onCommitRef.current(transition.phase, transition.deckFilter)
       })
-      .set(ringEl, { opacity: 0.95 })
-      .to([maskCircleEl, ringEl], { attr: { r: maxR }, duration: 0.48, ease: 'power2.inOut' }, 'iris')
-      .to(ringEl, { opacity: 0, duration: 0.24, ease: MOTION_EASE.gsapOut }, 'iris+=0.24')
+      .to([maskCircleEl, ringEl], { attr: { r: maxR }, duration: 0.46, ease: 'power2.inOut' }, 'iris')
+      .to(ringEl, { opacity: 0, duration: 0.24, ease: MOTION_EASE.gsapOut }, 'iris+=0.22')
 
     return () => {
       tl.kill()
