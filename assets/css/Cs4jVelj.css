@@ -1,0 +1,1 @@
+@keyframes zoomLightboxIn{0%{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}.zoom-lightbox-enter{transform-origin:var(--origin-x, 50%) var(--origin-y, 50%);animation:zoomLightboxIn var(--motion-duration-fast) var(--motion-ease-out) both}.zoom-lightbox-stage{touch-action:none}@media(prefers-reduced-motion:reduce){.zoom-lightbox-enter{animation:none!important}}
