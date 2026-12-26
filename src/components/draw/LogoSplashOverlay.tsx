@@ -1,5 +1,8 @@
 import React, { useId } from 'react'
 
+const OUTER_FLAME_POINTS =
+  '24,96 76,34 114,56 168,14 218,52 280,10 342,52 392,14 446,56 484,34 536,96 474,116 502,156 402,130 342,162 280,126 218,162 158,130 58,156 86,116'
+
 interface LogoSplashOverlayProps {
   leaving: boolean
   onDismiss: () => void
@@ -10,6 +13,8 @@ export const LogoSplashOverlay: React.FC<LogoSplashOverlayProps> = ({ leaving, o
   const flameId = `ygo-splash-flame-${uid}`
   const rimId = `ygo-splash-rim-${uid}`
   const silverId = `ygo-splash-silver-${uid}`
+  const clipId = `ygo-splash-clip-${uid}`
+  const sheenId = `ygo-splash-sheen-${uid}`
 
   return (
     <div
@@ -47,9 +52,19 @@ export const LogoSplashOverlay: React.FC<LogoSplashOverlayProps> = ({ leaving, o
                 <stop offset="55%" stopColor="#e2e8f0" />
                 <stop offset="100%" stopColor="#cbd5e1" />
               </linearGradient>
+              <linearGradient id={sheenId} x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+                <stop offset="35%" stopColor="#ffffff" stopOpacity="0.22" />
+                <stop offset="50%" stopColor="#ffffff" stopOpacity="0.78" />
+                <stop offset="65%" stopColor="#ffffff" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+              </linearGradient>
+              <clipPath id={clipId}>
+                <polygon points={OUTER_FLAME_POINTS} />
+              </clipPath>
             </defs>
             <polygon
-              points="24,96 76,34 114,56 168,14 218,52 280,10 342,52 392,14 446,56 484,34 536,96 474,116 502,156 402,130 342,162 280,126 218,162 158,130 58,156 86,116"
+              points={OUTER_FLAME_POINTS}
               fill={`url(#${flameId})`}
               stroke="var(--color-brand-stroke)"
               strokeWidth="8"
@@ -95,14 +110,12 @@ export const LogoSplashOverlay: React.FC<LogoSplashOverlayProps> = ({ leaving, o
             >
               MICHAEL HANS
             </text>
+            <g clipPath={`url(#${clipId})`} aria-hidden="true">
+              <g className="ygo-svg-sheen">
+                <polygon points="-140,-20 -20,-20 -95,190 -215,190" fill={`url(#${sheenId})`} />
+              </g>
+            </g>
           </svg>
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
-          >
-            <span className="ygo-logo-sheen pointer-events-none absolute inset-y-2 w-20 bg-gradient-to-r from-transparent via-white/75 to-transparent blur-[2px]" />
-          </div>
         </div>
       </div>
     </div>
