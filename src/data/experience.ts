@@ -47,7 +47,7 @@ export const OJT_EXPERIENCE_PHOTOS: ExperiencePhotoHighlight[] = [
   },
   {
     id: 'ojt-cert',
-    src: '/assets/achievements/moriroku-ojt.png',
+    src: '/assets/achievements/moriroku-ojt.webp',
     label: '248-Hour Certificate',
     caption: 'Moriroku Philippines, Inc. internship completion (Rated Outstanding)',
     cardId: 'gatepass',

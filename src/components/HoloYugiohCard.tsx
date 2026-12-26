@@ -106,6 +106,8 @@ export const HoloYugiohCard: React.FC<HoloYugiohCardProps> = ({
               srcSet={`${frontCardMobileUrl} 640w, ${frontCardUrl} 1388w`}
               sizes="(max-width: 767px) 78vw, 310px"
               alt="Michael Hans Magbojos Yu-Gi-Oh Developer Card"
+              fetchPriority="high"
+              decoding="async"
               className="card-crisp-img h-[103%] w-full object-cover object-top"
               draggable={false}
             />
@@ -118,6 +120,8 @@ export const HoloYugiohCard: React.FC<HoloYugiohCardProps> = ({
             <img
               src={backCardUrl}
               alt="Yu-Gi-Oh Card Back"
+              loading="lazy"
+              decoding="async"
               className="card-crisp-img h-full w-full object-cover"
               draggable={false}
             />

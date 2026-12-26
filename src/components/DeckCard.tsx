@@ -91,7 +91,7 @@ export const DeckCard: React.FC<DeckCardProps> = ({
   const renderBadgeArt = () => {
     const iconClass = 'h-[16cqi] w-[16cqi] text-[#cbd5e1]'
     let Icon = ClipboardCheck
-    if (item.id === 'hackforgov') Icon = ShieldCheck
+    if (item.id === 'hackforgov' || item.id === 'hackforgov-nationals') Icon = ShieldCheck
     else if (item.id === 'isite-java' || item.id === 'dost-scholar') Icon = Award
     else if (item.category === 'references') Icon = UserCheck
 
@@ -189,6 +189,8 @@ export const DeckCard: React.FC<DeckCardProps> = ({
               srcSet={mobileUrl ? `${mobileUrl} 640w, ${customUrl} 1388w` : undefined}
               sizes="(max-width: 767px) 82vw, 310px"
               alt={item.title}
+              loading="lazy"
+              decoding="async"
               className="card-crisp-img h-[103%] w-full object-cover object-top"
               draggable={false}
             />
@@ -201,6 +203,8 @@ export const DeckCard: React.FC<DeckCardProps> = ({
             <img
               src={templateUrl}
               alt=""
+              loading="lazy"
+              decoding="async"
               className="h-[103%] w-full object-cover object-top"
               draggable={false}
             />

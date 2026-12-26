@@ -1,14 +1,14 @@
-import buildbidHomeImg from '../images/buildbid/01-home.png'
-import buildbidQuotesImg from '../images/buildbid/05-compare-quotes.png'
-import gatepassCalendarImg from '../images/gatepass/03-gatepass-calendar-clean.png'
+import buildbidHomeImg from '../images/buildbid/01-home.webp'
+import buildbidQuotesImg from '../images/buildbid/05-compare-quotes.webp'
+import gatepassCalendarImg from '../images/gatepass/03-gatepass-calendar-clean.webp'
 import gatepassLoginImg from '../images/gatepass/01-gatepass-login.jpg'
 import gatepassScannerImg from '../images/gatepass/02-gatepass-qr-scanner.jpg'
 import hradDashboardImg from '../images/hrad/02-hrad-admin-dashboard.png'
-import hradLoginImg from '../images/hrad/01-hrad-login.png'
+import hradLoginImg from '../images/hrad/01-hrad-login.webp'
 import hradTicketImg from '../images/hrad/03-hrad-submit-ticket.png'
-import insectraAppImg from '../images/insectra-app/00-app-cardmaker-square.png'
+import insectraAppImg from '../images/insectra-app/00-app-cardmaker-square.webp'
 import insectraLiveHeroImg from '../images/insectra-web/00-live-hero-final.jpg'
-import insectraMapImg from '../images/insectra-web/03-expert-portal-map.png'
+import insectraMapImg from '../images/insectra-web/03-expert-portal-map.webp'
 import insectraSplashImg from '../images/insectra-web/00-brand-splash.jpg'
 import howconnectGroupImg from '../images/web/howconnect-group.jpg'
 import howconnectSystemImg from '../images/web/howconnect-system.jpg'
@@ -33,7 +33,7 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     cardEffect:
       'Sealed-bid construction marketplace (thebuildbid.com) connecting contractors and suppliers directly, keeping rival quotes and private business contacts locked inside PostgreSQL RLS.',
     visualKind: 'logo',
-    imageSrc: '/assets/cards/buildbid-logo.png',
+    imageSrc: '/assets/cards/buildbid-logo.webp',
     previewImages: [
       { src: buildbidHomeImg, label: 'Role Gateway' },
       { src: buildbidQuotesImg, label: 'Compare Quotes' },
@@ -85,7 +85,7 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     cardEffect:
       'Solar-powered Raspberry Pi trap running YOLO11 computer vision to count melon fruit flies in the field and stream telemetry to AWS EC2, ALB, Auto Scaling, RDS & S3 (insectra.app).',
     visualKind: 'logo',
-    imageSrc: '/assets/cards/insectra-logo.png',
+    imageSrc: '/assets/cards/insectra-logo.webp',
     previewImages: [
       { src: insectraLiveHeroImg, label: 'Live Website' },
       { src: insectraSplashImg, label: 'Brand Splash' },
@@ -129,7 +129,7 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     cardEffect:
       'Replaces manual plant gate slips with multi-stage supervisor approvals, digital signatures, A6 printables, fleet scheduling & QR guard-house scans in ASP.NET Core (.NET 8) and MariaDB.',
     visualKind: 'screenshot',
-    imageSrc: '/assets/projects/gatepass-system.png',
+    imageSrc: '/assets/projects/gatepass-system.webp',
     previewImages: [
       { src: gatepassCalendarImg, label: 'Fleet Calendar' },
       { src: gatepassScannerImg, label: 'QR Guard Scanner' },
@@ -205,10 +205,10 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     cardEffect:
       'Connects a Vercel web client and Expo React Native mobile app to one C# (.NET 8) REST backend and normalized SQL Server core for House of Worship Los Baños.',
     visualKind: 'screenshot',
-    imageSrc: '/assets/projects/howconnect-web.png',
+    imageSrc: '/assets/projects/howconnect-web.webp',
     previewImages: [
       { src: howconnectSystemImg, label: 'Events & Calendar' },
-      { src: '/assets/projects/howconnect-web.png', label: 'Web Portal' },
+      { src: '/assets/projects/howconnect-web.webp', label: 'Web Portal' },
       { src: howconnectGroupImg, label: 'HoW Connect Team' },
     ],
     period: 'Dec 2025 – Apr 2026',
@@ -249,12 +249,12 @@ export const PROJECT_CARDS: DeckCardItem[] = [
     cardEffect:
       'AWS Auto Scaling/ALB/Placement Group architecture (3-second self-healing recovery), Azure/SQL deployments, responsive UI fixes & QA across Salinlahi, Gabay Halaman, StarQueen PMTS & HanapLokal.',
     visualKind: 'screenshot',
-    imageSrc: '/assets/projects/salinlahi.png',
+    imageSrc: '/assets/projects/salinlahi.webp',
     previewImages: [
-      { src: '/assets/projects/salinlahi.png', label: 'Salinlahi' },
-      { src: '/assets/projects/gabay-halam.png', label: 'Gabay Halaman' },
-      { src: '/assets/projects/starqueen-web.png', label: 'StarQueen' },
-      { src: '/assets/projects/hanaplokal.png', label: 'HanapLokal' },
+      { src: '/assets/projects/salinlahi.webp', label: 'Salinlahi' },
+      { src: '/assets/projects/gabay-halam.webp', label: 'Gabay Halaman' },
+      { src: '/assets/projects/starqueen-web.webp', label: 'StarQueen' },
+      { src: '/assets/projects/hanaplokal.webp', label: 'HanapLokal' },
     ],
     period: '2025 – 2026',
     roleOrIssuer: 'Cloud Infrastructure & Collaborative QA',
@@ -287,7 +287,7 @@ export const SIDE_WORK_ARCHIVE: SideWorkItem[] = [
     title: 'ADVSTAT Regression Tool',
     role: 'Author, Web Utility',
     summary: 'Interactive linear regression calculator with plotted data controls.',
-    image: '/assets/projects/adv-stat-finals.png',
+    image: '/assets/projects/adv-stat-finals.webp',
     links: [{ label: 'Live Tool', url: 'https://adv-stat-finals.vercel.app/', kind: 'live' }],
   },
   {
@@ -295,7 +295,7 @@ export const SIDE_WORK_ARCHIVE: SideWorkItem[] = [
     title: 'Calphy Calculator',
     role: 'Co-Author, Physics 2 Web App',
     summary: 'Collaborative Physics 2 calculator and formula helper.',
-    image: '/assets/projects/calphy.png',
+    image: '/assets/projects/calphy.webp',
     links: [{ label: 'GitHub', url: 'https://github.com/divmendoza/CALPHY2_FinalProject', kind: 'github' }],
   },
   {
@@ -303,7 +303,7 @@ export const SIDE_WORK_ARCHIVE: SideWorkItem[] = [
     title: 'GradeApp',
     role: 'Co-Author (Main: Axel0Tell)',
     summary: 'Grade computation and academic tracking utility.',
-    image: '/assets/projects/gradeapp-github.png',
+    image: '/assets/projects/gradeapp-github.webp',
     links: [
       { label: 'GitHub', url: 'https://github.com/Axel0Tell/GradeApp', kind: 'github' },
       { label: 'ZIP', url: 'https://github.com/Axel0Tell/GradeApp/archive/refs/heads/main.zip', kind: 'zip' },
@@ -314,7 +314,7 @@ export const SIDE_WORK_ARCHIVE: SideWorkItem[] = [
     title: 'TerraSync',
     role: 'Co-Author, Weather Dashboard',
     summary: 'Collaborative weather monitoring site deployed on Vercel.',
-    image: '/assets/projects/terrasync.png',
+    image: '/assets/projects/terrasync.webp',
     links: [{ label: 'Live Site', url: 'https://terrasync-phi.vercel.app/', kind: 'live' }],
   },
   {
@@ -322,7 +322,7 @@ export const SIDE_WORK_ARCHIVE: SideWorkItem[] = [
     title: 'Real-Time Strategy Game w/ AI Tools',
     role: 'Author, Browser Prototype',
     summary: 'HTML/JS strategy game prototype.',
-    image: '/assets/projects/rts-ai-tools.png',
+    image: '/assets/projects/rts-ai-tools.webp',
     links: [{ label: 'GitHub', url: 'https://github.com/MichaelHans32116/Real-Time-Strategy-Game-w-AI-tools', kind: 'github' }],
   },
   {
@@ -330,7 +330,7 @@ export const SIDE_WORK_ARCHIVE: SideWorkItem[] = [
     title: 'Rock Paper Scissor Real',
     role: 'Author, Browser Game',
     summary: 'Interactive browser game build.',
-    image: '/assets/projects/rock-paper-scissor-real.png',
+    image: '/assets/projects/rock-paper-scissor-real.webp',
     links: [{ label: 'GitHub', url: 'https://github.com/MichaelHans32116/Rock-Paper-Scissor-Real', kind: 'github' }],
   },
   {
@@ -338,7 +338,7 @@ export const SIDE_WORK_ARCHIVE: SideWorkItem[] = [
     title: 'Japanese Occupation',
     role: 'Author, History Web Project',
     summary: 'Structured historical web site hosted on Vercel.',
-    image: '/assets/projects/japanese-occupation.png',
+    image: '/assets/projects/japanese-occupation.webp',
     links: [{ label: 'Live Site', url: 'https://japanese-occupation.vercel.app/', kind: 'live' }],
   },
 ]

@@ -30,11 +30,15 @@ export default defineConfig({
           if (id.includes('/src/components/walkthrough/')) return 'walkthrough-tour'
           if (id.includes('/src/components/DuelFieldBg')) return 'duel-field'
           if (
-            id.includes('/src/components/DeckCard') ||
             id.includes('/src/components/HoloYugiohCard') ||
-            id.includes('/src/components/MediaCarousel') ||
-            id.includes('/src/components/ZoomLightbox') ||
             id.includes('/src/hooks/useCardHoloTilt')
+          ) {
+            return 'ace-card'
+          }
+          if (
+            id.includes('/src/components/DeckCard') ||
+            id.includes('/src/components/MediaCarousel') ||
+            id.includes('/src/components/ZoomLightbox')
           ) {
             return 'card-viewer'
           }

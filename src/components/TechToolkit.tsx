@@ -245,7 +245,7 @@ const SKILL_PROOFS: Record<string, SkillProofEntry> = {
   },
   Python: {
     summary: 'Runs computer vision capture scripts on Raspberry Pi and the signature compression helper at Moriroku.',
-    cardIds: ['insectra', 'gatepass', 'hackforgov'],
+    cardIds: ['insectra', 'gatepass', 'hackforgov-nationals', 'hackforgov'],
   },
   SQL: {
     summary: 'My daily focus: normalized table schemas, stored procedures, views, and strict RLS privacy rules.',
@@ -273,7 +273,7 @@ const SKILL_PROOFS: Record<string, SkillProofEntry> = {
   },
   'JWT (HS256)': {
     summary: 'Stateless role-scoped authentication & session hardening inside Moriroku HRAD Ticketing and CTF web exploitation.',
-    cardIds: ['hrad', 'hackforgov'],
+    cardIds: ['hrad', 'hackforgov-nationals', 'hackforgov'],
   },
   'Next.js': {
     summary: 'Built the BuildBid marketplace frontend, routing, and API handlers.',
@@ -321,7 +321,7 @@ const SKILL_PROOFS: Record<string, SkillProofEntry> = {
   },
   Linux: {
     summary: 'Amazon Linux 2023 systemd deployments, Raspberry Pi IoT OS, and HackForGov 5 CTF forensics/binary triage.',
-    cardIds: ['hrad', 'collabs', 'insectra', 'hackforgov'],
+    cardIds: ['hrad', 'collabs', 'insectra', 'hackforgov-nationals', 'hackforgov'],
   },
   Docker: {
     summary: 'Containerized both .NET 8 systems and MariaDB instances with Docker Compose + Nginx reverse proxy.',

@@ -21,11 +21,11 @@ export const REFERENCE_CARDS: DeckCardItem[] = [
     cardEffect:
       'IT Senior Supervisor at Moriroku Philippines, Inc. (Laguna Technopark). Verified 248-hour Outstanding internship rating, GatePass & HRAD delivery. Contact: l.balois@moriroku.com.ph',
     visualKind: 'screenshot',
-    imageSrc: '/assets/achievements/moriroku-ojt.png',
+    imageSrc: '/assets/achievements/moriroku-ojt.webp',
     previewImages: [
       { src: sirLyndonImg, label: 'Sir Lyndon' },
       { src: ojtMorirokuTeamImg, label: 'Moriroku Team' },
-      { src: '/assets/achievements/moriroku-ojt.png', label: 'OJT Completion' },
+      { src: '/assets/achievements/moriroku-ojt.webp', label: 'OJT Completion' },
     ],
     period: 'June – August 2026',
     roleOrIssuer: 'IT Senior Supervisor, Moriroku Philippines, Inc.',
@@ -60,10 +60,10 @@ export const REFERENCE_CARDS: DeckCardItem[] = [
     cardEffect:
       'CodeChum–ISITE Java Competition Coach and InsecTra Capstone Panelist at FAITH Colleges. Can verify Top 6 national Java placement and full-stack IoT/AWS capstone defense.',
     visualKind: 'screenshot',
-    imageSrc: '/assets/achievements/ref-ade-photo.png',
+    imageSrc: '/assets/achievements/ref-ade-photo.webp',
     previewImages: [
       { src: codechumSirAdeImg, label: 'CodeChum Coaching' },
-      { src: '/assets/achievements/ref-ade-photo.png', label: 'Faculty Profile' },
+      { src: '/assets/achievements/ref-ade-photo.webp', label: 'Faculty Profile' },
     ],
     period: 'Academic Coaching & InsecTra Defense',
     roleOrIssuer: 'CodeChum–ISITE Coach & Capstone Panelist, FAITH Colleges',
@@ -98,8 +98,8 @@ export const REFERENCE_CARDS: DeckCardItem[] = [
     cardEffect:
       'Cybersecurity Specialist, HackForGov 5 (2026) Coach, and InsecTra Capstone Panelist at FAITH Colleges. Mentored CALABARZON #1 Individual Scorer & National Finals 1st Runner-Up run.',
     visualKind: 'screenshot',
-    imageSrc: '/assets/achievements/hackforgov-stage.jpg',
-    supportingImage: '/assets/achievements/hackforgov-stage.jpg',
+    imageSrc: '/assets/achievements/hackforgov-stage.webp',
+    supportingImage: '/assets/achievements/hackforgov-stage.webp',
     supportingCaption: 'With Coach Angelica Evangelista at HackForGov 5 CALABARZON',
     period: 'HackForGov 5 (2026) & InsecTra Defense',
     roleOrIssuer: 'Cybersecurity Specialist, HackForGov 5 Coach & Panelist',

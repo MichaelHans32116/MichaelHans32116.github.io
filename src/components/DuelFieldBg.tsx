@@ -4,7 +4,7 @@ import adAstraCard from '../cards/mobile/ad-astra.webp'
 import buildbidCard from '../cards/mobile/buildbid.webp'
 import dostCard from '../cards/mobile/dost-scholar.webp'
 import gatepassCard from '../cards/mobile/gatepass.webp'
-import hackforgovCard from '../cards/mobile/hackforgov.webp'
+import hackforgovNationalsCard from '../cards/mobile/hackforgov-nationals.webp'
 import insectraCard from '../cards/mobile/insectra.webp'
 import adeCard from '../cards/mobile/ref-ade.webp'
 import angelicaCard from '../cards/mobile/ref-angelica.webp'
@@ -36,7 +36,7 @@ const ST_SLOT_CARDS: Partial<Record<number, { src: string; label: string }>> = {
   0: { src: buildbidCard, label: 'BuildBid Continuous Trap' },
   1: { src: insectraCard, label: 'InsecTra Counter Trap' },
   2: { src: topcitCard, label: 'TOPCIT Continuous Spell' },
-  3: { src: hackforgovCard, label: 'HackForGov 5 Quick-Play Spell' },
+  3: { src: hackforgovNationalsCard, label: 'HackForGov 5 Nationals Spell' },
   4: { src: gatepassCard, label: 'Moriroku GatePass Counter Trap' },
 }
 
@@ -54,7 +54,7 @@ const SPLASH_CARD_SRCS = [
   buildbidCard,
   insectraCard,
   topcitCard,
-  hackforgovCard,
+  hackforgovNationalsCard,
   gatepassCard,
   dostCard,
 ]

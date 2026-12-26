@@ -1,4 +1,4 @@
-import buildbidHomeImg from '../images/buildbid/01-home.png'
+import buildbidHomeImg from '../images/buildbid/01-home.webp'
 import hackforgovNationalsScoreboardImg from '../images/web/hackforgov-nationals-scoreboard.jpg'
 import hackforgovNationalsSoloImg from '../images/web/hackforgov-nationals-solo.jpg'
 import hackforgovNationalsStageImg from '../images/web/hackforgov-nationals-stage.jpg'
@@ -10,7 +10,7 @@ export const DECK_BOX_COVERS = {
   projects: buildbidHomeImg,
   achievements: hackforgovNationalsStageImg,
   references: ojtMorirokuTeamImg,
-  side: '/assets/projects/salinlahi.png',
+  side: '/assets/projects/salinlahi.webp',
 } as const
 
 export const PROFILE = {
@@ -34,7 +34,7 @@ export const PROFILE = {
 }
 
 export const LATEST_ACHIEVEMENT_SPOTLIGHT = {
-  cardId: 'hackforgov',
+  cardId: 'hackforgov-nationals',
   eyebrow: 'Latest Achievement · Dec 17, 2026',
   title: 'DICT HackForGov 5 National Finals: 1st Runner-Up',
   metric: 'Tied #1 (3,450 pts) · 22+ Teams · Team 0x0FFBY0N3',
@@ -68,7 +68,7 @@ export const LATEST_ACHIEVEMENT_SPOTLIGHT = {
 export const STANDOUT_HIGHLIGHTS: StandoutHighlight[] = [
   {
     id: 'st-hackforgov-nationals',
-    cardId: 'hackforgov',
+    cardId: 'hackforgov-nationals',
     title: 'DICT HackForGov 5 National Finals: 1st Runner-Up',
     metric: 'Tied #1 (3,450 pts), 22+ Teams',
     issuer: 'DICT CERT-PH, Novotel Manila Araneta City (Dec 17, 2026)',

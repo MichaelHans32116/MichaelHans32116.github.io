@@ -22,6 +22,8 @@ export function PhaseCardVisual({
         <img
           src={customUrl}
           alt={`${item.label} tab preview card`}
+          loading="lazy"
+          decoding="async"
           className="h-[103%] w-full object-cover object-top"
           draggable={false}
         />
@@ -84,6 +86,8 @@ export function PhaseCardVisual({
           <img
             src={isLight ? item.previewLightSrc : item.previewDarkSrc}
             alt={`${item.label} tab preview card`}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover object-top transition duration-200 group-hover:scale-[1.04]"
             draggable={false}
           />

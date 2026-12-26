@@ -68,12 +68,29 @@ class DeckAudioEngine {
     return Math.min(BGM_MAX_GAIN, Math.pow(clamped, 1.65) * BGM_MAX_GAIN * boost)
   }
 
+  private canBackgroundPreload(): boolean {
+    if (this.bgmMuted || this.bgmVolume <= 0 || typeof window === 'undefined') return false
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } }
+    return nav.connection?.saveData !== true
+  }
+
+  private getTrackSrc(trackId: BgmTrackId): string {
+    return (BGM_TRACKS.find((t) => t.id === trackId) ?? BGM_TRACKS[0]).src
+  }
+
   private warmAssets(): void {
-    // Only warm the small SFX and splash payloads via fetch() to avoid heavy BGM fetches on load
+    // Only warm the small SFX and splash payloads via fetch() first, then quietly warm standby BGM
     for (const url of SFX_URLS) {
       void this.fetchRaw(url)
     }
-    void this.fetchRaw(SPLASH_INTRO_SRC)
+    void this.fetchRaw(SPLASH_INTRO_SRC).finally(() => {
+      if (!this.canBackgroundPreload()) return
+      window.setTimeout(() => {
+        if (this.canBackgroundPreload()) {
+          void this.fetchRaw(this.getTrackSrc(PHASE_BGM_MAP.standby))
+        }
+      }, 700)
+    })
   }
 
   private fetchRaw(url: string): Promise<ArrayBuffer | null> {
@@ -289,6 +306,9 @@ class DeckAudioEngine {
     const onReady = () => {
       if (this.bgmMuted || this.bgmVolume <= 0) return
       if (this.inSplashStage && !this.userPickedLoopOnSplash) {
+        if (this.canBackgroundPreload()) {
+          void this.loadBuffer(this.getTrackSrc(PHASE_BGM_MAP.standby))
+        }
         if (this.splashPending && !this.splashEnded) {
           this.playSplashIntro()
         }
@@ -561,6 +581,18 @@ class DeckAudioEngine {
         this.loopPlaying = true
         this.loopPending = false
         source.start(0)
+        if (
+          meta.id === PHASE_BGM_MAP.standby &&
+          this.bgmMode === 'auto-phase' &&
+          this.currentPhase === 'standby' &&
+          this.canBackgroundPreload()
+        ) {
+          window.setTimeout(() => {
+            if (this.canBackgroundPreload() && this.currentPhase === 'standby') {
+              void this.fetchRaw(this.getTrackSrc(PHASE_BGM_MAP.main))
+            }
+          }, 1200)
+        }
       } catch {
         this.loopPlaying = false
       }
