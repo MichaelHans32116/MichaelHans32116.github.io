@@ -7,7 +7,9 @@ export const ContactSection: React.FC = () => {
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null)
   const [contactName, setContactName] = useState('')
   const [contactEmail, setContactEmail] = useState('')
+  const [contactSubject, setContactSubject] = useState('')
   const [contactMessage, setContactMessage] = useState('')
+  const [contactHoney, setContactHoney] = useState('')
   const [contactSending, setContactSending] = useState(false)
   const [contactStatus, setContactStatus] = useState<'idle' | 'sent' | 'error'>('idle')
   const [contactNotice, setContactNotice] = useState<string | null>(null)
@@ -27,12 +29,21 @@ export const ContactSection: React.FC = () => {
     e.preventDefault()
     const cleanName = contactName.trim()
     const cleanEmail = contactEmail.trim()
+    const cleanSubject = contactSubject.trim()
     const cleanMsg = contactMessage.trim()
     if (!cleanName || !cleanEmail || !cleanMsg) {
       setContactStatus('error')
       setContactNotice('Please fill out your name, email, and message first.')
       return
     }
+
+    if (contactHoney.trim()) {
+      setContactStatus('sent')
+      setContactNotice(`Message sent to ${PROFILE.emailPersonal}. I'll reply soon.`)
+      return
+    }
+
+    const resolvedSubject = cleanSubject || `Portfolio Inquiry from ${cleanName}`
 
     setContactSending(true)
     setContactStatus('idle')
@@ -49,8 +60,11 @@ export const ContactSection: React.FC = () => {
         body: JSON.stringify({
           name: cleanName,
           email: cleanEmail,
+          subject: resolvedSubject,
           message: cleanMsg,
-          _subject: `Portfolio Inquiry from ${cleanName}`,
+          _subject: resolvedSubject,
+          _replyto: cleanEmail,
+          _honey: contactHoney,
           _template: 'table',
           _captcha: 'false',
         }),
@@ -63,6 +77,13 @@ export const ContactSection: React.FC = () => {
         resp.ok && (payload?.success === true || payload?.success === 'true')
 
       if (!isAccepted) {
+        if (payload?.message && /activat/i.test(payload.message)) {
+          setContactStatus('error')
+          setContactNotice(
+            `FormSubmit sent an activation email to ${PROFILE.emailPersonal}. Check Gmail (including Spam) and click "Activate Form" once to enable direct delivery.`,
+          )
+          return
+        }
         throw new Error(payload?.message || `HTTP ${resp.status}`)
       }
 
@@ -70,6 +91,7 @@ export const ContactSection: React.FC = () => {
       setContactNotice(`Message sent to ${PROFILE.emailPersonal}. I'll reply soon.`)
       setContactName('')
       setContactEmail('')
+      setContactSubject('')
       setContactMessage('')
     } catch {
       setContactStatus('error')
@@ -187,36 +209,80 @@ export const ContactSection: React.FC = () => {
           onSubmit={handleSendContactMessage}
           className="space-y-4 rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] p-4 sm:p-7"
         >
-          <div className="space-y-1.5">
-            <label
-              htmlFor="contact-name"
-              className="block font-mono-tech text-xs font-medium text-[var(--color-text-secondary)]"
-            >
-              Name
-            </label>
-            <input
-              id="contact-name"
-              type="text"
-              value={contactName}
-              onChange={(e) => setContactName(e.target.value)}
-              placeholder="Your name..."
-              className="w-full rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/55 px-3.5 py-2.5 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent-primary)] focus:outline-none sm:text-sm"
-            />
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border-subtle)] pb-3">
+            <div className="flex min-w-0 items-center gap-2 text-xs">
+              <span className="font-mono-tech font-semibold text-[var(--color-text-muted)] uppercase">
+                To:
+              </span>
+              <span className="truncate font-mono-tech font-medium text-[var(--color-text-primary)]">
+                {PROFILE.emailPersonal}
+              </span>
+            </div>
+            <span className="rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--color-text-muted)]">
+              Direct to Inbox
+            </span>
+          </div>
+
+          <input
+            type="text"
+            name="_honey"
+            value={contactHoney}
+            onChange={(e) => setContactHoney(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label
+                htmlFor="contact-name"
+                className="block font-mono-tech text-xs font-medium text-[var(--color-text-secondary)]"
+              >
+                Your Name
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                value={contactName}
+                onChange={(e) => setContactName(e.target.value)}
+                placeholder="e.g. Maria Santos (HR / Team Lead)"
+                className="w-full rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/55 px-3.5 py-2.5 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent-primary)] focus:outline-none sm:text-sm"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="contact-email"
+                className="block font-mono-tech text-xs font-medium text-[var(--color-text-secondary)]"
+              >
+                Your Email (for reply)
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                value={contactEmail}
+                onChange={(e) => setContactEmail(e.target.value)}
+                placeholder="e.g. you@company.com"
+                className="w-full rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/55 px-3.5 py-2.5 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent-primary)] focus:outline-none sm:text-sm"
+              />
+            </div>
           </div>
 
           <div className="space-y-1.5">
             <label
-              htmlFor="contact-email"
+              htmlFor="contact-subject"
               className="block font-mono-tech text-xs font-medium text-[var(--color-text-secondary)]"
             >
-              Email
+              Subject
             </label>
             <input
-              id="contact-email"
-              type="email"
-              value={contactEmail}
-              onChange={(e) => setContactEmail(e.target.value)}
-              placeholder="Your email..."
+              id="contact-subject"
+              type="text"
+              value={contactSubject}
+              onChange={(e) => setContactSubject(e.target.value)}
+              placeholder="e.g. OJT Internship Inquiry / Interview Schedule"
               className="w-full rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/55 px-3.5 py-2.5 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent-primary)] focus:outline-none sm:text-sm"
             />
           </div>
@@ -233,7 +299,7 @@ export const ContactSection: React.FC = () => {
               rows={5}
               value={contactMessage}
               onChange={(e) => setContactMessage(e.target.value)}
-              placeholder="Your message..."
+              placeholder="Write your message, role details, or schedule..."
               className="w-full resize-y rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]/55 px-3.5 py-2.5 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent-primary)] focus:outline-none sm:text-sm"
             />
           </div>
@@ -264,7 +330,8 @@ export const ContactSection: React.FC = () => {
               href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
                 PROFILE.emailPersonal,
               )}&su=${encodeURIComponent(
-                `Portfolio Inquiry${contactName.trim() ? ` from ${contactName.trim()}` : ''}`,
+                contactSubject.trim() ||
+                  `Portfolio Inquiry${contactName.trim() ? ` from ${contactName.trim()}` : ''}`,
               )}&body=${encodeURIComponent(contactMessage.trim())}`}
               target="_blank"
               rel="noreferrer"
