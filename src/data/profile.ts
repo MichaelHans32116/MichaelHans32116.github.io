@@ -24,7 +24,7 @@ export const PROFILE = {
   role: 'Cybersecurity & Full-Stack Software Developer',
   location: 'Calamba City, Laguna, Philippines',
   school: 'FAITH Colleges, BS Information Technology (4th Year, 95.36% GWA)',
-  ojtWindow: 'Available for 600-hour OJT (Dec 2026 – Apr 2027)',
+  ojtWindow: 'Available for 600-hour OJT (Dec 2026 - Apr 2027)',
   emailPersonal: 'magbojosmichaelhans@gmail.com',
   emailSchool: 's2023101036@firstasia.edu.ph',
   phone: '09947140891',

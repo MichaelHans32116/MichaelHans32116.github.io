@@ -201,7 +201,7 @@ export const AboutSection: React.FC = () => {
   return (
     <div className="space-y-10 sm:space-y-12">
       <section className="space-y-2.5 border-b border-[var(--color-border-subtle)] pb-5 sm:pb-6">
-        <h1 className="font-editorial text-[2rem] leading-tight text-[var(--color-text-primary)] sm:text-[42px]">
+        <h1 className="font-editorial text-[2rem] leading-[1.15] text-[var(--color-text-primary)] sm:text-[2.5rem]">
           Outside the IDE.
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-[15px]">

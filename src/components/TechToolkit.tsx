@@ -534,7 +534,7 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
         <div ref={proofPanelRef} className="min-w-0 lg:sticky lg:top-20">
           <div
             key={selectedSkill}
-            className="ygo-media-fade rounded-[3px] border border-[var(--color-border-subtle)] border-t-2 border-t-[var(--color-accent-primary)] bg-[var(--color-surface-elevated)] p-4 sm:p-5"
+            className="ygo-media-fade rounded-[3px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] p-4 sm:p-5"
           >
             <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-3">
               <div className="flex items-center gap-2 text-[var(--color-text-primary)]">
@@ -562,7 +562,7 @@ export const TechToolkit: React.FC<TechToolkitProps> = ({ onOpenCard }) => {
                     <p className="truncate text-[14px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)] sm:text-[15px]">
                       {card.title}
                     </p>
-                    <p className="truncate font-mono-tech text-[11px] text-[var(--color-text-muted)] sm:text-xs">
+                    <p className="truncate text-xs text-[var(--color-text-muted)] sm:text-[13px]">
                       {card.subtitle}
                     </p>
                   </div>

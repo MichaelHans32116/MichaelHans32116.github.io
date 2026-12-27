@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ArrowRight, FileDown, Github, Linkedin, Mail, Phone } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, FileDown, Github, Linkedin, Mail, Phone } from 'lucide-react'
 import { duelSfx } from '../audio'
 import { backCardUrl, frontCardUrl, HoloYugiohCard } from '../components/HoloYugiohCard'
 import { TechToolkit } from '../components/TechToolkit'
@@ -27,6 +27,12 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
   const educationReveal = useScrollReveal<HTMLElement>(0.1)
   const toolkitReveal = useScrollReveal<HTMLDivElement>(0.08)
 
+  const getEducationCardId = (honor: string): string | null => {
+    if (honor.includes('DOST-SEI')) return 'dost-scholar'
+    if (honor.includes('Ad Astra')) return 'ad-astra'
+    return null
+  }
+
   return (
     <div className="space-y-12 sm:space-y-16 lg:space-y-[4.5rem]">
       <section className="grid items-center gap-6 sm:gap-10 lg:grid-cols-[312px_1fr] lg:gap-12">
@@ -50,7 +56,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
               {PROFILE.heroHeadline}
             </p>
 
-            <h1 className="font-editorial text-[1.75rem] leading-[1.2] text-[var(--color-text-primary)] sm:text-[2.25rem] lg:text-[2.45rem]">
+            <h1 className="font-editorial text-[1.65rem] leading-[1.22] text-[var(--color-text-primary)] sm:text-[2.1rem] lg:text-[2.3rem]">
               {PROFILE.heroHook}
             </h1>
 
@@ -151,27 +157,44 @@ export const HomeSection: React.FC<HomeSectionProps> = ({
 
         <div className="grid gap-5 md:grid-cols-[1.2fr_1fr] md:gap-8">
           <div className="space-y-1.5">
-            <h3 className="font-editorial text-2xl leading-snug text-[var(--color-text-primary)] sm:text-[1.7rem]">
+            <h3 className="text-xl font-bold leading-snug tracking-tight text-[var(--color-text-primary)] sm:text-[1.4rem]">
               {EDUCATION_INFO.institution}
             </h3>
             <p className="text-sm text-[var(--color-text-secondary)] sm:text-base">
               {EDUCATION_INFO.degree}
             </p>
-            <p className="text-xs text-[var(--color-text-muted)] sm:text-[13.5px]">
+            <p className="text-sm text-[var(--color-text-muted)]">
               {EDUCATION_INFO.location}
             </p>
-            <p className="font-mono-tech text-xs text-[var(--color-accent-primary)] sm:text-[13px]">
+            <p className="pt-1 text-sm font-semibold text-[var(--color-accent-primary)] sm:text-[15px]">
               {PROFILE.ojtWindow}
             </p>
           </div>
 
-          <ul className="space-y-2.5 text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] sm:text-[15px]">
-            {EDUCATION_INFO.honors.map((h) => (
-              <li key={h} className="flex items-start gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--color-accent-primary)]" />
-                <span>{h}</span>
-              </li>
-            ))}
+          <ul className="space-y-2.5 text-[14px] leading-relaxed text-[var(--color-text-secondary)] sm:text-[15.5px]">
+            {EDUCATION_INFO.honors.map((h) => {
+              const cardId = getEducationCardId(h)
+              return (
+                <li key={h} className="flex items-start gap-2.5">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[var(--color-accent-primary)]" />
+                  {cardId ? (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        duelSfx.playHover()
+                        onOpenCard(cardId, e.currentTarget)
+                      }}
+                      className="group text-left font-semibold text-[var(--color-text-primary)] underline decoration-[var(--color-border-hover)] underline-offset-4 transition hover:decoration-[var(--color-text-primary)]"
+                    >
+                      <span>{h}</span>
+                      <ArrowUpRight className="ml-1 inline h-3.5 w-3.5 shrink-0 translate-y-[-1px] text-[var(--color-text-muted)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--color-text-primary)]" />
+                    </button>
+                  ) : (
+                    <span>{h}</span>
+                  )}
+                </li>
+              )
+            })}
           </ul>
         </div>
       </section>

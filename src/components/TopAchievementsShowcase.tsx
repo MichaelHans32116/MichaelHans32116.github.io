@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Github, Maximize2 } from 'lucide-react'
 import { duelSfx } from '../audio'
-import { STANDOUT_HIGHLIGHTS, TOP_ACHIEVEMENT_SHOWCASE, TopAchievementShowcaseItem } from '../data'
+import { TOP_ACHIEVEMENT_SHOWCASE, TopAchievementShowcaseItem } from '../data'
 import { captureOriginRect, MOTION_EASE, OriginRect, prefersReducedMotion } from '../motion/tokens'
 import { ZoomLightbox } from './ZoomLightbox'
 
@@ -10,8 +10,6 @@ interface TopAchievementsShowcaseProps {
   onOpenCard: (cardId: string, originEl?: HTMLElement | null) => void
   onViewAllAchievements: () => void
 }
-
-const SHOWCASE_CARD_IDS = new Set(TOP_ACHIEVEMENT_SHOWCASE.map((item) => item.cardId))
 
 const LaurelSprig: React.FC<{ side: 'left' | 'right' }> = ({ side }) => (
   <svg
@@ -40,9 +38,6 @@ export const TopAchievementsShowcase: React.FC<TopAchievementsShowcaseProps> = (
 
   const activeItem = TOP_ACHIEVEMENT_SHOWCASE[activeIdx] ?? TOP_ACHIEVEMENT_SHOWCASE[0]
   const [leadPhoto, ...galleryPhotos] = activeItem.photos
-  const remainingHighlights = STANDOUT_HIGHLIGHTS.filter(
-    (item) => !SHOWCASE_CARD_IDS.has(item.cardId),
-  )
 
   useLayoutEffect(() => {
     if (!hasMountedRef.current) {
@@ -343,31 +338,6 @@ export const TopAchievementsShowcase: React.FC<TopAchievementsShowcaseProps> = (
           </div>
         </div>
       </article>
-
-      {/* Remaining Achievements List */}
-      <div className="divide-y divide-[var(--color-border-subtle)] border-y border-[var(--color-border-subtle)]">
-        {remainingHighlights.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={(e) => onOpenCard(item.cardId, e.currentTarget)}
-            className="ui-pressable group flex w-full flex-col gap-1.5 py-4 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:py-4.5"
-          >
-            <div className="min-w-0">
-              <p className="text-[15px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)] sm:text-[16.5px]">
-                {item.title}
-              </p>
-              <p className="text-xs text-[var(--color-text-muted)] sm:text-[13.5px]">
-                {item.issuer}
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-2 font-mono-tech text-xs font-medium text-[var(--color-accent-primary)] sm:text-[13px] sm:text-[var(--color-text-secondary)]">
-              <span>{item.metric}</span>
-              <ArrowUpRight className="h-4 w-4 opacity-50 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-            </div>
-          </button>
-        ))}
-      </div>
 
       <ZoomLightbox
         open={zoomState !== null}

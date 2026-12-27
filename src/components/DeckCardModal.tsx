@@ -392,7 +392,7 @@ export const DeckCardModal: React.FC<DeckCardModalProps> = ({
 
               {/* Understated editorial project takeaway */}
               {item.missionEdge && (
-                <p className="border-l-2 border-[var(--color-text-primary)]/40 pl-3.5 text-[14.5px] leading-relaxed font-medium text-[var(--color-text-primary)] sm:text-[15.5px]">
+                <p className="text-[14.5px] leading-relaxed font-semibold text-[var(--color-text-primary)] sm:text-[15.5px]">
                   {item.missionEdge}
                 </p>
               )}

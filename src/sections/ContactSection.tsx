@@ -108,13 +108,13 @@ export const ContactSection: React.FC = () => {
       <div className="grid gap-7 sm:gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
         <div className="space-y-5 sm:space-y-6">
           <div className="space-y-2.5 sm:space-y-3">
-            <h1 className="font-editorial text-[2rem] leading-tight text-[var(--color-text-primary)] sm:text-[42px]">
+            <h1 className="font-editorial text-[2rem] leading-[1.15] text-[var(--color-text-primary)] sm:text-[2.5rem]">
               Your turn. Let&rsquo;s build.
             </h1>
             <p className="max-w-md text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
               Looking for a 600-hour OJT intern or help on a web or backend system? Send a message here and I&rsquo;ll get back to you.
             </p>
-            <div className="space-y-0.5 font-mono-tech text-xs text-[var(--color-text-muted)] sm:text-[13px]">
+            <div className="space-y-0.5 text-sm font-medium text-[var(--color-text-secondary)]">
               <p>{PROFILE.ojtWindow}</p>
               <p>{PROFILE.location}</p>
             </div>
@@ -245,7 +245,7 @@ export const ContactSection: React.FC = () => {
             <div className="space-y-1.5">
               <label
                 htmlFor="contact-name"
-                className="block font-mono-tech text-xs font-medium text-[var(--color-text-secondary)]"
+                className="block text-xs font-semibold text-[var(--color-text-secondary)] sm:text-[13px]"
               >
                 Your Name
               </label>
@@ -262,7 +262,7 @@ export const ContactSection: React.FC = () => {
             <div className="space-y-1.5">
               <label
                 htmlFor="contact-email"
-                className="block font-mono-tech text-xs font-medium text-[var(--color-text-secondary)]"
+                className="block text-xs font-semibold text-[var(--color-text-secondary)] sm:text-[13px]"
               >
                 Your Email (for reply)
               </label>
@@ -280,7 +280,7 @@ export const ContactSection: React.FC = () => {
           <div className="space-y-1.5">
             <label
               htmlFor="contact-subject"
-              className="block font-mono-tech text-xs font-medium text-[var(--color-text-secondary)]"
+              className="block text-xs font-semibold text-[var(--color-text-secondary)] sm:text-[13px]"
             >
               Subject
             </label>
@@ -297,7 +297,7 @@ export const ContactSection: React.FC = () => {
           <div className="space-y-1.5">
             <label
               htmlFor="contact-message"
-              className="block font-mono-tech text-xs font-medium text-[var(--color-text-secondary)]"
+              className="block text-xs font-semibold text-[var(--color-text-secondary)] sm:text-[13px]"
             >
               Message
             </label>

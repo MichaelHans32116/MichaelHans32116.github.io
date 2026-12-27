@@ -30,7 +30,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenCard
   return (
     <div className="space-y-10 sm:space-y-14">
       <div className="space-y-2 border-b border-[var(--color-border-subtle)] pb-5 sm:pb-6">
-        <h1 className="font-editorial text-3xl text-[var(--color-text-primary)] sm:text-4xl">
+        <h1 className="font-editorial text-[2rem] leading-[1.15] text-[var(--color-text-primary)] sm:text-[2.5rem]">
           Experience &amp; Field Record
         </h1>
         <p className="text-sm text-[var(--color-text-secondary)] sm:text-base">
@@ -53,7 +53,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenCard
               <p className="text-sm font-medium text-[var(--color-text-secondary)] sm:text-[15px]">
                 {exp.company}, {exp.location}
               </p>
-              <p className="font-mono-tech text-xs text-[var(--color-text-muted)] sm:text-[13px]">
+              <p className="text-xs font-medium text-[var(--color-text-muted)] sm:text-sm">
                 {exp.period}
               </p>
             </div>
@@ -113,7 +113,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenCard
         className="ygo-reveal space-y-4 border-t border-[var(--color-border-subtle)] pt-8 sm:space-y-5"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-mono-tech text-xs font-semibold tracking-[0.14em] text-[var(--color-accent-primary)] uppercase sm:text-[13px]">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--color-text-primary)] sm:text-[1.75rem]">
             Moriroku Philippines OJT Moments
           </h2>
           <span className="text-xs text-[var(--color-text-muted)] sm:text-[13px]">

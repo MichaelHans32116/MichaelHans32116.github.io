@@ -87,7 +87,7 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
   const renderDeckShelf = (title: string, cards: DeckCardItem[]) => (
     <section className="space-y-4 sm:space-y-6">
       <div className="flex items-baseline justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-2.5">
-        <h2 className="font-editorial text-xl leading-snug text-[var(--color-text-primary)] sm:text-[1.65rem]">
+        <h2 className="font-editorial text-2xl leading-snug text-[var(--color-text-primary)] sm:text-[1.75rem]">
           {title}
         </h2>
         <div className="flex shrink-0 items-center gap-2 font-mono-tech text-xs text-[var(--color-text-muted)] sm:text-[13px]">
@@ -155,10 +155,10 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
   return (
     <div className="space-y-8 sm:space-y-12">
       <div className="space-y-1.5 border-b border-[var(--color-border-subtle)] pb-5">
-        <h1 className="font-editorial text-3xl text-[var(--color-text-primary)] sm:text-4xl">
+        <h1 className="font-editorial text-[2rem] leading-[1.15] text-[var(--color-text-primary)] sm:text-[2.5rem]">
           The Deck / Credentials
         </h1>
-        <p className="font-mono-tech text-xs text-[var(--color-text-muted)] sm:text-[13px]">
+        <p className="text-sm font-medium text-[var(--color-text-secondary)] sm:text-base">
           {DECK_CARDS.length} Main Deck Cards, {SIDE_WORK_ARCHIVE.length} Side Deck Utilities &amp; Collabs
         </p>
       </div>
@@ -341,7 +341,7 @@ export const DeckSection: React.FC<DeckSectionProps> = ({
         {(deckFilter === 'all' || deckFilter === 'side') && (
           <section className="space-y-4 border-t border-dashed border-[var(--color-border-hover)] pt-8 sm:space-y-6 sm:pt-10">
             <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--color-border-subtle)] pb-2.5">
-              <h2 className="font-editorial text-xl leading-snug text-[var(--color-text-primary)] sm:text-[1.65rem]">
+              <h2 className="font-editorial text-2xl leading-snug text-[var(--color-text-primary)] sm:text-[1.75rem]">
                 Side Deck: Tools, Coursework &amp; Collaborations
               </h2>
               <div className="flex shrink-0 items-center gap-2 font-mono-tech text-xs text-[var(--color-text-muted)] sm:text-[13px]">

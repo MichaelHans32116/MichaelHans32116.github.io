@@ -48,13 +48,6 @@ export const DuelDeckBoxCard: React.FC<DuelDeckBoxCardProps> = ({
           : 'border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] shadow-sm hover:border-[var(--color-border-hover)] hover:shadow-md'
       }`}
     >
-      {/* Top accent strip */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2.5px] opacity-90"
-        style={{ backgroundColor: accent }}
-      />
-
       {/* Deck art backdrop + centered 3D Deck Box */}
       <div
         className={`relative w-full overflow-hidden border-b border-[var(--color-border-subtle)] bg-[#0c101a] ${

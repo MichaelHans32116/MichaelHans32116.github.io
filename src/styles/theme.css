@@ -7,9 +7,9 @@
   --color-surface-muted: #eeebe2;
   --color-border-subtle: #dedad0;
   --color-border-hover: #b8b1a2;
-  --color-text-primary: #181a1f;
-  --color-text-secondary: #3f4551;
-  --color-text-muted: #555c68;
+  --color-text-primary: #111318;
+  --color-text-secondary: #2b303b;
+  --color-text-muted: #4b5260;
   --color-accent-primary: #525e6e;
   --color-accent-bright: #94a3b8;
   --color-accent-glow: rgba(148, 163, 184, 0.36);
@@ -26,8 +26,8 @@
   --color-action-primary-bg: #181a1f;
   --color-action-primary-fg: #ffffff;
   --shadow-card-resting: 0 18px 40px -16px rgba(17, 24, 39, 0.24);
-  --font-family-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-family-editorial: 'EB Garamond', Georgia, serif;
+  --font-family-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-editorial: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --font-family-card-title: 'Cinzel', Georgia, serif;
   --font-family-card-body: 'EB Garamond', Georgia, serif;
@@ -52,9 +52,9 @@
   --color-surface-muted: #181d29;
   --color-border-subtle: #242b3a;
   --color-border-hover: #3b455b;
-  --color-text-primary: #eef0f5;
-  --color-text-secondary: #b6bfce;
-  --color-text-muted: #8f99ab;
+  --color-text-primary: #f3f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #9aa5b8;
   --color-accent-primary: #cbd5e1;
   --color-accent-bright: #f1f5f9;
   --color-accent-glow: rgba(203, 213, 225, 0.34);
@@ -93,6 +93,7 @@
 
   body {
     overflow-x: clip;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     background-color: var(--color-surface-canvas);
     color: var(--color-text-primary);
     transition: background-color 220ms ease, color 220ms ease;
@@ -105,8 +106,8 @@
 
 .font-editorial {
   font-family: var(--font-family-editorial);
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 @keyframes ygoPhaseBannerSlash {
