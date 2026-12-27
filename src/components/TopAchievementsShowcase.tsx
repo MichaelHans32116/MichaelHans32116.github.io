@@ -35,6 +35,7 @@ export const TopAchievementsShowcase: React.FC<TopAchievementsShowcaseProps> = (
 
   const panelRef = useRef<HTMLElement>(null)
   const hasMountedRef = useRef(false)
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null)
 
   const activeItem = TOP_ACHIEVEMENT_SHOWCASE[activeIdx] ?? TOP_ACHIEVEMENT_SHOWCASE[0]
   const [leadPhoto, ...galleryPhotos] = activeItem.photos
@@ -64,6 +65,11 @@ export const TopAchievementsShowcase: React.FC<TopAchievementsShowcaseProps> = (
     if (idx === activeIdx) return
     duelSfx.playFlip()
     setActiveIdx(idx)
+  }
+
+  const stepCard = (delta: -1 | 1) => {
+    const len = TOP_ACHIEVEMENT_SHOWCASE.length
+    selectCard((activeIdx + delta + len) % len)
   }
 
   const openPhoto = (
@@ -104,128 +110,141 @@ export const TopAchievementsShowcase: React.FC<TopAchievementsShowcaseProps> = (
         </button>
       </div>
 
-      {/* Mobile: Clean selectable tabs so nothing clips narrow viewports */}
-      <div
-        data-no-phase-swipe="true"
-        role="tablist"
-        aria-label="Top 4 Achievements"
-        className="flex gap-2 overflow-x-auto pb-1 md:hidden"
-      >
-        {TOP_ACHIEVEMENT_SHOWCASE.map((item, idx) => {
-          const isCurrent = idx === activeIdx
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={isCurrent}
-              onClick={() => selectCard(idx)}
-              className={`ui-pressable inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold ${
-                isCurrent
-                  ? 'border-[var(--color-accent-primary)] bg-[var(--color-action-primary-bg)] text-[var(--color-action-primary-fg)] shadow-xs'
-                  : 'border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)]'
-              }`}
-            >
-              <span className="font-mono-tech text-[10.5px] opacity-75">{idx + 1}.</span>
-              <span>{item.shortLabel}</span>
-            </button>
-          )
-        })}
-      </div>
-
-      {/* Desktop / Tablet: Interactive 4-Card Fanned Deck Stage (3 visible + 4th tucked behind) */}
-      <div className="relative mx-auto hidden min-h-[348px] items-center justify-center overflow-x-clip py-7 md:flex lg:min-h-[364px]">
-        <button
-          type="button"
-          onClick={() =>
-            selectCard(
-              (activeIdx - 1 + TOP_ACHIEVEMENT_SHOWCASE.length) %
-                TOP_ACHIEVEMENT_SHOWCASE.length,
-            )
-          }
-          aria-label="Previous achievement card"
-          className="ui-pressable absolute left-1 top-1/2 z-40 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[2px] border border-[var(--color-border-hover)] bg-[var(--color-surface-elevated)]/92 text-[var(--color-text-primary)] shadow-md backdrop-blur-xs transition hover:border-[var(--color-text-primary)] lg:left-2"
+      {/* Responsive Interactive 4-Card Fanned Deck Stage (Mobile + Desktop, Swipe & Tap Enabled) */}
+      <div className="space-y-3 md:space-y-0">
+        <div
+          data-no-phase-swipe="true"
+          onTouchStart={(e) => {
+            const touch = e.touches[0]
+            if (!touch) return
+            touchStartRef.current = { x: touch.clientX, y: touch.clientY }
+          }}
+          onTouchEnd={(e) => {
+            const start = touchStartRef.current
+            touchStartRef.current = null
+            const touch = e.changedTouches[0]
+            if (!start || !touch) return
+            const dx = touch.clientX - start.x
+            const dy = touch.clientY - start.y
+            if (Math.abs(dx) >= 38 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+              stepCard(dx < 0 ? 1 : -1)
+            }
+          }}
+          className="relative -mx-4 flex min-h-[276px] items-center justify-center overflow-x-clip px-4 py-5 sm:-mx-8 sm:px-8 md:mx-0 md:min-h-[348px] md:px-0 md:py-7 lg:min-h-[364px]"
         >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
+          <button
+            type="button"
+            onClick={() => stepCard(-1)}
+            aria-label="Previous achievement card"
+            className="ui-pressable absolute left-1.5 top-1/2 z-40 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-[2px] border border-[var(--color-border-hover)] bg-[var(--color-surface-elevated)]/92 text-[var(--color-text-primary)] shadow-md backdrop-blur-xs transition hover:border-[var(--color-text-primary)] md:h-10 md:w-10 lg:left-2"
+          >
+            <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
+          </button>
 
-        {TOP_ACHIEVEMENT_SHOWCASE.map((item, idx) => {
-          const len = TOP_ACHIEVEMENT_SHOWCASE.length
-          const rel = (idx - activeIdx + len) % len
-          const isCenter = rel === 0
-          const isRight = rel === 1
-          const isLeft = rel === len - 1
-          const isBack = !isCenter && !isRight && !isLeft
+          {TOP_ACHIEVEMENT_SHOWCASE.map((item, idx) => {
+            const len = TOP_ACHIEVEMENT_SHOWCASE.length
+            const rel = (idx - activeIdx + len) % len
+            const isCenter = rel === 0
+            const isRight = rel === 1
+            const isLeft = rel === len - 1
+            const isBack = !isCenter && !isRight && !isLeft
 
-          const transformClass = isCenter
-            ? 'z-30 translate-x-0 translate-y-0 rotate-0 scale-100 opacity-100 shadow-[0_28px_70px_-14px_rgba(15,23,42,0.24)]'
-            : isRight
-              ? 'z-10 translate-x-[48%] translate-y-7 rotate-[12deg] scale-[0.88] opacity-80 shadow-lg hover:translate-y-4 hover:opacity-100'
-              : isLeft
-                ? 'z-10 -translate-x-[48%] translate-y-7 -rotate-[12deg] scale-[0.88] opacity-80 shadow-lg hover:translate-y-4 hover:opacity-100'
-                : 'pointer-events-none z-0 translate-x-0 translate-y-8 rotate-0 scale-[0.8] opacity-0'
+            const transformClass = isCenter
+              ? 'z-30 translate-x-0 translate-y-0 rotate-0 scale-100 opacity-100 shadow-[0_22px_56px_-14px_rgba(15,23,42,0.26)] md:shadow-[0_28px_70px_-14px_rgba(15,23,42,0.24)]'
+              : isRight
+                ? 'z-10 translate-x-[34%] translate-y-4 rotate-[10deg] scale-[0.86] opacity-75 shadow-md md:translate-x-[48%] md:translate-y-7 md:rotate-[12deg] md:scale-[0.88] md:opacity-80 md:shadow-lg hover:translate-y-3 md:hover:translate-y-4 hover:opacity-100'
+                : isLeft
+                  ? 'z-10 -translate-x-[34%] translate-y-4 -rotate-[10deg] scale-[0.86] opacity-75 shadow-md md:-translate-x-[48%] md:translate-y-7 md:-rotate-[12deg] md:scale-[0.88] md:opacity-80 md:shadow-lg hover:translate-y-3 md:hover:translate-y-4 hover:opacity-100'
+                  : 'pointer-events-none z-0 translate-x-0 translate-y-8 rotate-0 scale-[0.8] opacity-0'
 
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => selectCard(idx)}
-              aria-pressed={isCenter}
-              aria-hidden={isBack || undefined}
-              tabIndex={isBack ? -1 : 0}
-              className={`absolute flex w-[min(430px,56vw)] flex-col justify-between rounded-[6px] border bg-[var(--color-surface-elevated)] p-5 text-left transition-all duration-[350ms] ease-[cubic-bezier(0.34,1.28,0.64,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-primary)] lg:w-[460px] lg:p-6 ${
-                isCenter
-                  ? 'border-[var(--color-border-hover)] ring-1 ring-[var(--color-accent-primary)]/25'
-                  : 'cursor-pointer border-[var(--color-border-subtle)]'
-              } ${transformClass}`}
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-[var(--color-action-primary-bg)] bg-[var(--color-action-primary-bg)] px-2.5 py-1 font-mono-tech text-[10.5px] font-bold tracking-[0.06em] text-[var(--color-action-primary-fg)] uppercase shadow-xs">
-                  <LaurelSprig side="left" />
-                  <span>{item.primaryBadge}</span>
-                  <LaurelSprig side="right" />
-                </span>
-                {item.secondaryBadges.map((badge) => (
-                  <span
-                    key={badge}
-                    className="inline-flex items-center rounded-[3px] border border-[var(--color-border-hover)] bg-[var(--color-surface-canvas)] px-2.5 py-1 font-mono-tech text-[10px] font-semibold tracking-wider text-[var(--color-text-primary)] uppercase"
-                  >
-                    {badge}
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => selectCard(idx)}
+                aria-pressed={isCenter}
+                aria-hidden={isBack || undefined}
+                tabIndex={isBack ? -1 : 0}
+                className={`absolute flex w-[min(272px,74vw)] flex-col justify-between rounded-[6px] border bg-[var(--color-surface-elevated)] p-3.5 text-left transition-all duration-[350ms] ease-[cubic-bezier(0.34,1.28,0.64,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-primary)] sm:w-[320px] sm:p-4 md:w-[min(430px,56vw)] md:p-5 lg:w-[460px] lg:p-6 ${
+                  isCenter
+                    ? 'border-[var(--color-border-hover)] ring-1 ring-[var(--color-accent-primary)]/25'
+                    : 'cursor-pointer border-[var(--color-border-subtle)]'
+                } ${transformClass}`}
+              >
+                <div className="flex flex-wrap items-center gap-1.5 md:gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-[3px] border border-[var(--color-action-primary-bg)] bg-[var(--color-action-primary-bg)] px-2 py-0.5 font-mono-tech text-[9.5px] font-bold tracking-[0.06em] text-[var(--color-action-primary-fg)] uppercase shadow-xs md:gap-1.5 md:px-2.5 md:py-1 md:text-[10.5px]">
+                    <LaurelSprig side="left" />
+                    <span>{item.primaryBadge}</span>
+                    <LaurelSprig side="right" />
                   </span>
-                ))}
-              </div>
-
-              <div className="mt-4 flex items-center gap-3.5">
-                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-[4px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]">
-                  <img
-                    src={item.photos[0].src}
-                    alt={item.title}
-                    className="h-full w-full object-cover object-top"
-                    draggable={false}
-                  />
+                  {item.secondaryBadges.map((badge) => (
+                    <span
+                      key={badge}
+                      className="inline-flex items-center rounded-[3px] border border-[var(--color-border-hover)] bg-[var(--color-surface-canvas)] px-2 py-0.5 font-mono-tech text-[9px] font-semibold tracking-wider text-[var(--color-text-primary)] uppercase md:px-2.5 md:py-1 md:text-[10px]"
+                    >
+                      {badge}
+                    </span>
+                  ))}
                 </div>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-editorial text-xl leading-tight text-[var(--color-text-primary)] lg:text-[22px]">
-                    {item.title}
-                  </h3>
+
+                <div className="mt-3 flex items-center gap-2.5 md:mt-4 md:gap-3.5">
+                  <div className="h-11 w-11 shrink-0 overflow-hidden rounded-[4px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] md:h-14 md:w-14">
+                    <img
+                      src={item.photos[0].src}
+                      alt={item.title}
+                      className="h-full w-full object-cover object-top"
+                      draggable={false}
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-editorial text-[15.5px] leading-snug text-[var(--color-text-primary)] md:text-xl lg:text-[22px]">
+                      {item.title}
+                    </h3>
+                  </div>
                 </div>
-              </div>
 
-              <p className="mt-3 line-clamp-3 text-[14px] leading-relaxed text-[var(--color-text-secondary)]">
-                {item.cardSummary}
-              </p>
-            </button>
-          )
-        })}
+                <p className="mt-2.5 line-clamp-3 text-[12.5px] leading-relaxed text-[var(--color-text-secondary)] md:mt-3 md:text-[14px]">
+                  {item.cardSummary}
+                </p>
+              </button>
+            )
+          })}
 
-        <button
-          type="button"
-          onClick={() => selectCard((activeIdx + 1) % TOP_ACHIEVEMENT_SHOWCASE.length)}
-          aria-label="Next achievement card"
-          className="ui-pressable absolute right-1 top-1/2 z-40 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[2px] border border-[var(--color-border-hover)] bg-[var(--color-surface-elevated)]/92 text-[var(--color-text-primary)] shadow-md backdrop-blur-xs transition hover:border-[var(--color-text-primary)] lg:right-2"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
+          <button
+            type="button"
+            onClick={() => stepCard(1)}
+            aria-label="Next achievement card"
+            className="ui-pressable absolute right-1.5 top-1/2 z-40 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-[2px] border border-[var(--color-border-hover)] bg-[var(--color-surface-elevated)]/92 text-[var(--color-text-primary)] shadow-md backdrop-blur-xs transition hover:border-[var(--color-text-primary)] md:h-10 md:w-10 lg:right-2"
+          >
+            <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
+          </button>
+        </div>
+
+        {/* Mobile pagination dots & counter */}
+        <div className="flex items-center justify-center gap-2 md:hidden">
+          <div className="flex items-center gap-1.5">
+            {TOP_ACHIEVEMENT_SHOWCASE.map((item, idx) => {
+              const isCurrent = idx === activeIdx
+              return (
+                <button
+                  key={`dot-${item.id}`}
+                  type="button"
+                  onClick={() => selectCard(idx)}
+                  aria-label={`Select ${item.shortLabel}`}
+                  aria-pressed={isCurrent}
+                  className={`h-1.5 rounded-full transition-all duration-200 ${
+                    isCurrent
+                      ? 'w-5 bg-[var(--color-text-primary)]'
+                      : 'w-1.5 bg-[var(--color-border-hover)]'
+                  }`}
+                />
+              )
+            })}
+          </div>
+          <span className="font-mono-tech text-[11px] font-medium text-[var(--color-text-muted)]">
+            {activeIdx + 1} / {TOP_ACHIEVEMENT_SHOWCASE.length}
+          </span>
+        </div>
       </div>
 
       {/* Smooth Animated Detail Drawer Below (Pic 3 style, NO redundant Zoom Photos button) */}
@@ -288,13 +307,6 @@ export const TopAchievementsShowcase: React.FC<TopAchievementsShowcaseProps> = (
           <div className="flex flex-col justify-between gap-5">
             <div className="space-y-3">
               <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2 md:hidden">
-                  <span className="inline-flex items-center gap-1.5 rounded-[3px] bg-[var(--color-action-primary-bg)] px-2.5 py-1 font-mono-tech text-[10px] font-bold tracking-[0.06em] text-[var(--color-action-primary-fg)] uppercase">
-                    <LaurelSprig side="left" />
-                    <span>{activeItem.primaryBadge}</span>
-                    <LaurelSprig side="right" />
-                  </span>
-                </div>
                 <h3 className="font-editorial text-2xl leading-snug text-[var(--color-text-primary)] sm:text-[1.75rem]">
                   {activeItem.title}
                 </h3>
