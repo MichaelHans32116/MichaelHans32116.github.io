@@ -127,7 +127,7 @@ export function App() {
 
   const enteredViaHashRef = useRef(Boolean(initialHashRef.current))
   const isMobile = useIsMobileViewport()
-  const { theme, themeFlipDir, toggleTheme } = useThemeMode()
+  const { theme, themeFlipDir, themeFlipKey, toggleTheme } = useThemeMode()
   const {
     sfxEnabled,
     bgmMuted,
@@ -513,7 +513,7 @@ export function App() {
   if (activeStage === 'draw') {
     return (
       <>
-        <ThemeFlipOverlay direction={themeFlipDir} />
+        <ThemeFlipOverlay direction={themeFlipDir} flipKey={themeFlipKey} />
         <Suspense fallback={null}>
           <DrawPhase
             onEnterPortfolio={handleEnterPortfolio}
@@ -539,7 +539,7 @@ export function App() {
     <div className="relative flex min-h-screen flex-col bg-[var(--color-surface-canvas)] text-[var(--color-text-primary)]">
       <DuelFieldBg variant="arena" activePhase={activePhase} />
       <MobileHeaderMotion resetKey={activePhase} />
-      <ThemeFlipOverlay direction={themeFlipDir} />
+      <ThemeFlipOverlay direction={themeFlipDir} flipKey={themeFlipKey} />
       <IrisRevealOverlay
         transition={irisTransition}
         isLight={theme === 'light'}

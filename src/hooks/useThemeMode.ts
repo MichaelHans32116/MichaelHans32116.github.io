@@ -14,6 +14,7 @@ export function useThemeMode() {
     }
   })
   const [themeFlipDir, setThemeFlipDir] = useState<ThemeFlipDirection>(null)
+  const [themeFlipKey, setThemeFlipKey] = useState(0)
 
   const swapTimerRef = useRef<number | null>(null)
   const endTimerRef = useRef<number | null>(null)
@@ -37,27 +38,29 @@ export function useThemeMode() {
 
   const toggleTheme = useCallback(() => {
     duelSfx.playFlip()
+    const nextTheme: ThemeMode = theme === 'light' ? 'dark' : 'light'
+    const nextDir: ThemeFlipDirection = nextTheme === 'dark' ? 'to-dark' : 'to-light'
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     if (prefersReduced) {
-      setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
+      setTheme(nextTheme)
       return
     }
 
     if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current)
     if (endTimerRef.current) window.clearTimeout(endTimerRef.current)
 
-    const nextDir = theme === 'light' ? 'to-dark' : 'to-light'
     setThemeFlipDir(nextDir)
+    setThemeFlipKey((k) => k + 1)
     swapTimerRef.current = window.setTimeout(() => {
-      setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
-    }, 310)
+      setTheme(nextTheme)
+    }, 370)
     endTimerRef.current = window.setTimeout(() => {
       setThemeFlipDir(null)
-    }, 640)
+    }, 790)
   }, [theme])
 
-  return { theme, themeFlipDir, toggleTheme }
+  return { theme, themeFlipDir, themeFlipKey, toggleTheme }
 }
